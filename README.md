@@ -7,7 +7,9 @@ Two free surgical training simulators that run in an ordinary web browser, built
 | Endoscopic sinus surgery | https://ent-surgical-simulators.github.io/ent-simulators/sinus/ | [`sinus/index.html`](sinus/index.html) |
 | Temporal bone drilling | https://ent-surgical-simulators.github.io/ent-simulators/temporal-bone/ | [`temporal-bone/index.html`](temporal-bone/index.html) |
 
-**Version 1.0.0** — a fixed snapshot (24 December 2026) of the simulators described in the manuscripts below. It is provided so that editors, reviewers and readers can use exactly the version that was evaluated, and it will not be changed during review.
+**Version 1.1.0** (1 January 2027) adds realistic rendering to the temporal bone simulator: lighting with soft shadows, bone colour and surface texture, and tan air-cell walls. It is on by default and can be switched off with the Realistic box. Anatomy, drilling, exercises and scoring are unchanged, and the sinus simulator is unchanged.
+
+**Version 1.0.0** (24 December 2026), the exact version described in the manuscripts below, is kept unchanged in [`v1.0.0/`](v1.0.0/) (online at https://ent-surgical-simulators.github.io/ent-simulators/v1.0.0/) and as the v1.0.0 release.
 
 Each simulator is a single self-contained HTML file with its anatomical volume embedded. It runs in any browser with WebGL 2 on a computer or tablet and works offline once loaded: download the file and open it, or use the links above.
 
@@ -18,7 +20,7 @@ Each simulator is a single self-contained HTML file with its anatomical volume e
 
 ## How to cite
 
-> Hasan Z. Browser-based ENT surgical simulators (version 1.0.0) [software]. 2026. Available from: https://github.com/ent-surgical-simulators/ent-simulators
+> Hasan Z. Browser-based ENT surgical simulators (version 1.1.0) [software]. 2027. Available from: https://github.com/ent-surgical-simulators/ent-simulators
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff).
 
