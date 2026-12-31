@@ -122,7 +122,7 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
   <div class="grp"><span>Burr</span><div class="seg" id="btype"><button data-v="0" aria-pressed="true" title="Cutting (tungsten carbide) burr (C)">Cutting</button><button data-v="1" title="Diamond burr (V)">Diamond</button></div>
     <select id="bsize" aria-label="Burr diameter" title="Burr diameter ([ and ])"></select></div>
   <div class="grp"><span>Speed</span><input type="range" id="rpm" min="10" max="80" step="5" value="60" aria-label="Burr speed"><b id="rpmV" style="font-weight:500;font-size:14px;width:62px">60k rpm</b></div>
-  <div class="grp"><span>View</span><select id="stereo" aria-label="Stereo mode"><option value="0">Mono</option><option value="1">Stereo: red-cyan</option><option value="2">Stereo: side by side</option></select></div>
+  <div class="grp"><span>View</span><select id="stereo" aria-label="Stereo mode"><option value="0">Mono</option><option value="1">Stereo: red-cyan</option><option value="2">Stereo: side by side</option></select><label style="display:flex;gap:5px;align-items:center;font-size:13px" title="Realistic lighting, shadows and bone texture"><input type="checkbox" id="cine" checked>Realistic</label></div>
   <div class="sp"></div>
   <button class="btn" id="undo" title="Undo the last stroke (Z)">Undo</button>
   <button class="btn" id="reset" title="Start this exercise again">Reset</button>
@@ -275,7 +275,7 @@ const RULE={dura:{exp:'exposed',inj:'torn — CSF leak risk',sev:3,diamondOk:tru
  iac:{inj:'opened — CSF leak, risk to the VII/VIII nerves',sev:4},oss:{inj:'touched with a spinning burr — risk of sensorineural hearing loss',sev:3}};
 /* ---------------- state ---------------- */
 let occ,sd8,sid,zone,rem,remPre,coarse,CX,CY,CZ;
-const st={ex:0,btype:0,bsizeI:2,rpm:60,irr:true,suc:true,hi:false,guide:false,stereo:0,touchMove:false,
+const st={cine:true,ex:0,btype:0,bsizeI:2,rpm:60,irr:true,suc:true,hi:false,guide:false,stereo:0,touchMove:false,
  cam:{T:[0,0,0],F:[-1,0,0],R:[0,1,0],U:[0,0,1],mag:6},rot:{pat:0,view:90},T0:null,
  burr:{p:null,on:false,contact:false,vis:false,n:[1,0,0]},ptr:{x:0,y:0,in:false,down:false,btn:0},
  water:0,dust:0,blood:0,bloodP:[0,0,0],bleedRate:0,heat:0,
@@ -292,6 +292,9 @@ async function loadVolume(){
  $('#lbar').style.width='70%';
  occ=buf.subarray(0,N);sd8=buf.subarray(N,2*N);sid=buf.subarray(2*N,3*N);zone=buf.subarray(3*N,4*N);
  rem=new Uint8Array(N);remPre=new Uint8Array(N);
+ {const a=new Float32Array(N),b=new Float32Array(N);for(let i=0;i<N;i++)a[i]=occ[i];const k=[1,4,6,4,1];
+  const pass=(src,dst,st,len)=>{for(let i=0;i<N;i++){const c=Math.floor(i/st)%len;let s=0,w=0;for(let j=-2;j<=2;j++){const cc=c+j;if(cc<0||cc>=len)continue;s+=src[i+j*st]*k[j+2];w+=k[j+2]}dst[i]=s/w}};
+  pass(a,b,1,NX);pass(b,a,NX,NY);pass(a,b,NX*NY,NZ);occS=new Uint8Array(N);for(let i=0;i<N;i++)occS[i]=b[i]}
  // coarse 4^3 occupancy (dilated by one voxel) for empty-space skipping on the GPU
  CX=Math.ceil(NX/4);CY=Math.ceil(NY/4);CZ=Math.ceil(NZ/4);coarse=new Uint8Array(CX*CY*CZ);
  const sdTh=SD0+Math.round(0.6/SDS);
@@ -366,7 +369,7 @@ const VSH=`#version 300 es
 in vec2 a;out vec2 vUv;void main(){vUv=a*.5+.5;gl_Position=vec4(a,0,1);}`;
 const FSH=`#version 300 es
 precision highp float;precision highp sampler3D;
-uniform sampler3D uOcc,uSd,uRem,uZone,uCoarse;
+uniform sampler3D uOcc,uSd,uRem,uZone,uCoarse,uOccS;
 uniform vec3 uOrg,uDim;uniform float uSp;
 uniform vec3 uE,uF,uR,uU;uniform float uHalf,uEyeOff;
 uniform vec4 uVp;uniform vec2 uRes;
@@ -374,6 +377,7 @@ uniform vec3 uBurr,uShaft;uniform float uBurrR,uBurrOn,uBurrType,uSpin,uShowBurr
 uniform float uHi,uGuide,uWet,uWater,uDust,uTime,uDepth0;uniform ivec2 uGZ;
 uniform vec4 uBlood;uniform vec4 uInj[8];uniform int uNInj;
 uniform vec3 uCol[18];uniform vec4 uTint[18];uniform vec4 uHiC[18];
+uniform float uCine;
 in vec2 vUv;out vec4 o;
 const float SDLO=${SDLO.toFixed(3)},SDHI=${SDHI.toFixed(3)};
 vec3 tc(vec3 p){return ((p-uOrg)/uSp+.5)/uDim;}
@@ -381,11 +385,16 @@ float boneT(vec3 u){return min(1.,texture(uOcc,u).r*1.12)*(1.-texture(uRem,u).r)
 float sdT(vec3 u){return texture(uSd,u).r*(SDHI-SDLO)+SDLO;}
 float strF(float s){return clamp(.5-(s+.12)/(uSp*1.2),0.,1.);}   // drawn 0.12 mm inside its true surface, so a thin shell of bone still shows
 float field(vec3 p){vec3 v=(p-uOrg)/uSp;vec3 m=min(v+.5,uDim-.5-v);float e=clamp(min(min(m.x,m.y),m.z)-.3,0.,1.);if(e<=0.)return 0.;vec3 u=(v+.5)/uDim;return max(boneT(u),strF(sdT(u)))*mix(.35,1.,e);}
+float fieldS(vec3 p){vec3 v=(p-uOrg)/uSp;vec3 m=min(v+.5,uDim-.5-v);float e=clamp(min(min(m.x,m.y),m.z)-.3,0.,1.);if(e<=0.)return 0.;vec3 u=(v+.5)/uDim;return max(min(1.,texture(uOccS,u).r*1.12)*(1.-texture(uRem,u).r),strF(sdT(u)))*mix(.35,1.,e);}
 float h13(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 float nz(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
  return mix(mix(mix(h13(i),h13(i+vec3(1,0,0)),f.x),mix(h13(i+vec3(0,1,0)),h13(i+vec3(1,1,0)),f.x),f.y),
             mix(mix(h13(i+vec3(0,0,1)),h13(i+vec3(1,0,1)),f.x),mix(h13(i+vec3(0,1,1)),h13(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fbm(vec3 p){return .5*nz(p)+.25*nz(p*2.03)+.125*nz(p*4.1);}
+vec3 tone(vec3 c){if(uCine<.5)return c;c*=1.16;float L=dot(c,vec3(.3,.55,.15));float Lc=L<.68?L:.68+(L-.68)/(1.+(L-.68)*2.2);c*=Lc/max(L,1e-4);float l=dot(c,vec3(.3,.55,.15));return clamp(mix(vec3(l),c,.96),0.,1.);}
+const mat3 RM=mat3(.48,-.62,.62, .84,.53,-.12, -.25,.58,.78);
+vec3 nGrad(vec3 p,float f){p=RM*p+f*1.7;float d=.4/f;float c0=nz(p*f);return transpose(RM)*(vec3(nz((p+vec3(d,0,0))*f)-c0,nz((p+vec3(0,d,0))*f)-c0,nz((p+vec3(0,0,d))*f)-c0)/d);}
+float softShadow(vec3 p,vec3 L){float acc=0.,tt=.5;for(int i=0;i<9;i++){acc+=smoothstep(.3,.7,field(p+L*tt))*(.5+.06*float(i));tt*=1.48;}return exp(-acc*.85);}
 vec2 boxI(vec3 ro,vec3 rd){vec3 lo=uOrg-.5*uSp,hi=uOrg+(uDim-.5)*uSp;vec3 iv=1./rd;vec3 t0=(lo-ro)*iv,t1=(hi-ro)*iv;vec3 tn=min(t0,t1),tf=max(t0,t1);
  return vec2(max(max(tn.x,tn.y),tn.z),min(min(tf.x,tf.y),tf.z));}
 float sph(vec3 ro,vec3 rd,vec3 c,float r){vec3 oc=ro-c;float b=dot(oc,rd),cc=dot(oc,oc)-r*r,h=b*b-cc;if(h<0.)return -1.;return -b-sqrt(h);}
@@ -402,7 +411,7 @@ void main(){
  vec3 rd=normalize(fp-E),ro=E;
  rd+=vec3(equal(rd,vec3(0)))*1e-6;
  vec2 bi=boxI(ro,rd);
- float t=max(bi.x,0.),tEnd=bi.y,h=uSp*.5;bool hit=false;bool face=false;
+ float t=max(bi.x,0.)+uSp*.5*h13(vec3(gl_FragCoord.xy,7.)),tEnd=bi.y,h=uSp*.5;bool hit=false;bool face=false;
  if(tEnd>t){
   for(int i=0;i<1400;i++){
    if(t>tEnd)break;
@@ -440,14 +449,15 @@ void main(){
  vec3 n;
  if(face){vec3 lo=uOrg-.5*uSp,hi=uOrg+(uDim-.5)*uSp;vec3 dl=abs(p-lo),dh=abs(p-hi);n=vec3(0);float m=1e9;
   if(dl.x<m){m=dl.x;n=vec3(-1,0,0);}if(dh.x<m){m=dh.x;n=vec3(1,0,0);}if(dl.y<m){m=dl.y;n=vec3(0,-1,0);}if(dh.y<m){m=dh.y;n=vec3(0,1,0);}if(dl.z<m){m=dl.z;n=vec3(0,0,-1);}if(dh.z<m){m=dh.z;n=vec3(0,0,1);}}
- else{float e=uSp*.9;n=-normalize(vec3(field(p+vec3(e,0,0))-field(p-vec3(e,0,0)),field(p+vec3(0,e,0))-field(p-vec3(0,e,0)),field(p+vec3(0,0,e))-field(p-vec3(0,0,e)))+1e-6);}
+ else{float e=uSp*.9;n=-normalize(vec3(field(p+vec3(e,0,0))-field(p-vec3(e,0,0)),field(p+vec3(0,e,0))-field(p-vec3(0,e,0)),field(p+vec3(0,0,e))-field(p-vec3(0,0,e)))+1e-6);
+  if(uCine>.5){float e2=uSp*1.6;vec3 n2=-normalize(vec3(fieldS(p+vec3(e2,0,0))-fieldS(p-vec3(e2,0,0)),fieldS(p+vec3(0,e2,0))-fieldS(p-vec3(0,e2,0)),fieldS(p+vec3(0,0,e2))-fieldS(p-vec3(0,0,e2)))+1e-6);n=normalize(n*.15+n2*.85);}}
  float bnv=boneT(u),sdv=sdT(u),sv=strF(sdv);
  ivec3 vox=ivec3(clamp(floor((p-uOrg)/uSp+.5),vec3(0),uDim-1.));
  int id=int(texelFetch(uSd,vox,0).g*255.+.5);
  float remv=texture(uRem,tc(p+n*.2)).r;
  float ao=1.-.55*(.5*field(p+n*.45)+.3*field(p+n*1.1)+.2*field(p+n*2.2));
  bool strc=sv>bnv&&id>0;
- vec3 base;float gloss=.15;float otic=0.;
+ vec3 base;float gloss=.15;float otic=0.;float bumpK=.15;float drl=0.;
  // how much of the space just outside this surface is a natural air space (cells, antrum, attic, middle ear); averaged so edges are smooth
  vec3 tq=normalize(cross(n,abs(n.x)<.9?vec3(1,0,0):vec3(0,1,0)));float airF=0.;
  for(int k=0;k<4;k++){vec3 q=p+n*(k<2?.35+.35*float(k):.5)+(k==2?tq*.3:k==3?-tq*.3:vec3(0));int z=int(texelFetch(uZone,ivec3(clamp(floor((q-uOrg)/uSp+.5),vec3(0),uDim-1.)),0).r*255.+.5);airF+=(z>=2&&z<=5)?.25:0.;}
@@ -467,16 +477,23 @@ void main(){
  }else{
   // bone as in a cadaveric temporal bone: warm cream; dense yellow otic capsule around the labyrinth; freshly drilled bone paler and smoother
   float v=fbm(p*2.2);base=vec3(.93,.84,.67)*(.93+.1*v);
-  float drl=clamp(remv*2.,0.,1.);
+  drl=clamp(remv*2.,0.,1.);
+  if(uCine>.5){float blot=fbm(p*.45+11.);base=mix(vec3(.97,.89,.79),vec3(.95,.81,.70),smoothstep(.35,.8,blot))*(.96+.06*v);
+   float mask=smoothstep(.38,.75,fbm(p*.7+4.));
+   float spk=smoothstep(.62,.78,nz(p*3.6+2.))*mask;base=mix(base,vec3(.88,.60,.52),spk*.6);
+   float spk2=smoothstep(.70,.90,nz(p*6.5+5.))*(.3+.7*mask);base=mix(base,vec3(.80,.49,.42),spk2*.7);
+   float pit=smoothstep(.88,.94,nz(p*10.+9.));base*=1.-.15*pit;
+   bumpK=1.;}
   if(id>=8&&id<=13&&sdv<3.){otic=pow(clamp(1.-sdv/3.,0.,1.),.7);base=mix(base,vec3(.96,.81,.46)*(.97+.03*nz(p*4.)),otic*.9);}
-  base=mix(base,vec3(.97,.91,.78)*(.97+.04*nz(p*9.)),drl*(1.-.85*otic));
+  base=mix(base,(uCine>.5?vec3(.98,.89,.78):vec3(.97,.91,.78))*(.97+.04*nz(p*9.)),drl*(1.-.85*otic));
   float pores=smoothstep(.86,.9,nz(p*6.))*(1.-clamp(remv*3.,0.,1.))*(1.-otic);base*=1.-.12*pores;
   // the natural (undrilled) walls of air spaces (air cells, antrum, attic, middle ear) are darker and browner than drilled bone
   // natural walls of the air spaces are lined with pink, vascular mucosa (deeper red in the antrum, attic and middle ear); the burr drills straight through it to bone
   if(airF>0.){float nat=1.-drl;float deep=clamp(cav2*1.6-.15,0.,1.);   // more enclosed spaces (the antrum) look deeper red
    vec3 muc=mix(vec3(.95,.62,.62),vec3(.88,.36,.40),deep)*(.9+.22*fbm(p*3.1+5.));
+   if(uCine>.5)muc=mix(vec3(.90,.73,.60),vec3(.74,.53,.41),deep)*(.9+.2*fbm(p*3.1+5.));
    float ves=smoothstep(.022,0.,abs(nz(p*1.7+9.)-.5))*smoothstep(.35,.6,nz(p*.9+3.))*.5;
-   muc=mix(muc,vec3(.64,.14,.17),ves);
+   muc=mix(muc,uCine>.5?vec3(.62,.32,.27):vec3(.64,.14,.17),ves*(uCine>.5?.6:1.));
    muc=mix(muc,vec3(.95,.82,.48),smoothstep(.5,.85,otic)*.8);   // the yellow dome of the lateral canal shows through the thin mucosa
    base=mix(base,muc,.88*nat*smoothstep(0.,1.,airF)*(1.-.35*smoothstep(.5,.85,otic)));}
   // thin bone shows the structure beneath: blue line of a canal, colour of sigmoid, dura, nerve
@@ -485,6 +502,7 @@ void main(){
   if(uGuide>.5){int z=int(texelFetch(uZone,ivec3(clamp(floor((p-n*.35-uOrg)/uSp+.5),vec3(0),uDim-1.)),0).r*255.+.5);
    if(z>=uGZ.x&&z<=uGZ.y){float s=.5+.5*sin(dot(p,vec3(2.2,1.7,2.9))*3.);base=mix(base,vec3(.35,.95,.45),.32+.12*s);}}
   gloss=.12+.5*drl+.25*otic;
+  bumpK*=mix(1.,.3,drl)*(1.-.6*otic)*(1.-.75*clamp(airF,0.,1.));
  }
  // dust, water, blood
  float cav=clamp(remv*3.,0.,1.);
@@ -497,13 +515,27 @@ void main(){
  float spec=pow(max(dot(reflect(rd,n),-rd),0.),strc?40.:60.)*(gloss*.3+wet*.22);
  float kOcc=strc?(id>=15?.45:.7):mix(.7,1.2,airF)*(1.-.45*otic);
  float aoBig=1.-clamp(cav2*kOcc,0.,.9);
+ if(uCine>.5){
+  // micro-relief: fine stucco of cortical bone (0.1 mm) over gentle 0.3 mm undulation; drilled bone and wet lining stay smoother
+  vec3 nb=n;if(bumpK>.01){vec3 g=nGrad(p,3.3)*.28+nGrad(p,1.5)*.6+nGrad(p,.7)*1.;g-=n*dot(g,n);nb=normalize(n-g*.075*bumpK);}
+  vec3 kL=normalize(-rd-uR*.55+uU*.65);           // key light from the upper left of the view
+  float sh=softShadow(p+n*.6,kL);
+  float dk=max(dot(nb,kL),0.),df=max(dot(nb,-rd),0.);
+  float wetK=clamp(wet*.6+gloss*.8,0.,1.);
+  vec3 hv=normalize(kL-rd);float shin=mix(14.,90.,wetK);
+  float sk=pow(max(dot(nb,hv),0.),shin)*(.06+.5*wetK)*sh;
+  float sc2=pow(max(dot(reflect(rd,nb),-rd),0.),80.)*wet*.12;      // small coaxial glint from the microscope light when wet
+  float aoC=pow(clamp(ao,0.,1.),1.3);
+  float aoB=pow(clamp(aoBig,0.,1.),1.1);
+  col=(base*(vec3(.19,.15,.12)+vec3(1.,.96,.91)*.80*dk*sh+vec3(1.,.96,.92)*.36*df)*aoC+vec3(1.,.97,.92)*(sk+sc2))*aoB;
+ }else
  col=(base*(.18+.9*dif)*ao+vec3(1.,.98,.95)*spec)*aoBig;
  if(uWater>.05){float k=uWater*(.25+.75*cav);float ca=nz(p*2.5+vec3(uTime*.6,uTime*.4,0.));col=mix(col,col*vec3(.78,.88,.95)+vec3(.04,.06,.07),k*.6);col+=vec3(.9,.95,1.)*pow(ca,8.)*k*.6;}
  col*=light*mix(1.,.72,clamp((t-uDepth0-2.)/28.,0.,1.));
- o=vec4(col,1);
+ o=vec4(tone(col),1);
 }`;
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
-let prog,U={},TX={};
+let prog,U={},TX={},occS;
 function initGL(){
  prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VSH));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FSH));gl.linkProgram(prog);
  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));
@@ -522,7 +554,8 @@ function initGL(){
  TX.rem=mk(2,gl.RED,gl.R8,NX,NY,NZ,rem,true);
  TX.zone=mk(3,gl.RED,gl.R8,NX,NY,NZ,zone,false);
  TX.coarse=mk(4,gl.RED,gl.R8,CX,CY,CZ,coarse,false);
- gl.uniform1i(U.uOcc,0);gl.uniform1i(U.uSd,1);gl.uniform1i(U.uRem,2);gl.uniform1i(U.uZone,3);gl.uniform1i(U.uCoarse,4);
+ TX.occS=mk(6,gl.RED,gl.R8,NX,NY,NZ,occS,true);
+ gl.uniform1i(U.uOcc,0);gl.uniform1i(U.uSd,1);gl.uniform1i(U.uRem,2);gl.uniform1i(U.uZone,3);gl.uniform1i(U.uCoarse,4);gl.uniform1i(U.uOccS,6);
  gl.uniform3f(U.uOrg,...ORG);gl.uniform3f(U.uDim,NX,NY,NZ);gl.uniform1f(U.uSp,SP);
  const col=new Float32Array(54),tint=new Float32Array(72),hic=new Float32Array(72);
  for(const k in S){const s=S[k],i=+k;col.set(s.col,3*i);tint.set(s.tint,4*i);hic.set([...s.hi,s.rng],4*i)}
@@ -548,6 +581,7 @@ function draw(){
  gl.uniform1f(U.uWet,st.irr?1:Math.min(1,st.water*2));gl.uniform1f(U.uWater,Math.max(0,st.water-.25)/.75);gl.uniform1f(U.uDust,st.dust);gl.uniform1f(U.uTime,performance.now()/1000);
  gl.uniform4f(U.uBlood,...st.bloodP,st.blood);gl.uniform1f(U.uDepth0,st.depth0||WD-12);
  const inj=new Float32Array(32);const L=st.inj.slice(-8);L.forEach((v,i)=>inj.set(v,4*i));gl.uniform4fv(U.uInj,inj);gl.uniform1i(U.uNInj,L.length);
+ gl.uniform1f(U.uCine,st.cine?1:0);
  const eyes=st.stereo===0?[[0,0,0,w,h,[1,1,1]]]:st.stereo===1?[[-1.4,0,0,w,h,[1,0,0]],[1.4,0,0,w,h,[0,1,1]]]:[[-1.4,0,0,w/2,h,[1,1,1]],[1.4,w/2,0,w/2,h,[1,1,1]]];
  gl.clearColor(0,0,0,1);gl.colorMask(true,true,true,true);gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);
  for(const [off,x,y,vw,vh,m] of eyes){
@@ -702,6 +736,8 @@ function buildUI(){
  $('#bsize').onchange=e=>{st.bsizeI=+e.target.value;hudUpdate()};
  $('#rpm').oninput=e=>{st.rpm=+e.target.value;$('#rpmV').textContent=st.rpm+'k rpm';hudUpdate()};
  $('#stereo').onchange=e=>{st.stereo=+e.target.value;st.dirty=true};
+ $('#cine').onchange=e=>{st.cine=e.target.checked;st.dirty=true};
+ window.__setCine=v=>{st.cine=!!v;$('#cine').checked=!!v;st.dirty=true};
  const tg=(id,key,f)=>{$(id).onclick=()=>{st[key]=!st[key];$(id).setAttribute('aria-pressed',st[key]);if(f)f();st.dirty=true}};
  tg('#irr','irr');tg('#suc','suc');tg('#hiBtn','hi',()=>{$('#hiLeg').hidden=!st.hi});tg('#guide','guide');
  tg('#tMode','touchMove',()=>mon.classList.toggle('move',st.touchMove));
