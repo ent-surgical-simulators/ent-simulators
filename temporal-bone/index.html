@@ -111,6 +111,30 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
 }
 @media (max-width:700px){#tower{left:6px;right:6px;transform:none;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:none;bottom:6px;scrollbar-width:none}#tower .btn{min-height:34px;padding:0 9px;font-size:13px;flex:none}#hBL,#hBR{bottom:48px;font-size:12.5px}}
 @media (max-width:560px){h1 small{display:none}.seg button{padding:0 8px}#hiLeg{display:none!important}#hTR{display:none}}
+#cust{position:fixed;inset:0;z-index:40;background:rgba(6,9,12,.86);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(3vh,12px) max(3vw,12px)}
+.cBox{max-width:860px;width:100%;background:#11161c;border:1px solid #2a3440;border-radius:12px;padding:clamp(16px,2.4vw,26px);color:#e6edf3}
+.cTop{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.cTop h2{margin:0;font:600 24px/1.1 "Barlow Semi Condensed",Barlow,sans-serif}
+.cLede{margin:5px 0 0;color:#b6c2cd;font-size:14px;max-width:76ch}
+.cBar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:14px 0 12px}
+.cBar label{display:flex;gap:6px;align-items:center;font-size:14px;color:#c3ced9}
+.cGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
+.cG{background:#0b0f14;border:1px solid #222c37;border-radius:10px;padding:10px 12px}
+.cG h3{margin:0 0 4px;font:600 15px "Barlow Semi Condensed",Barlow,sans-serif;color:#ffc24a}
+.cR{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px;align-items:center;padding:5px 0;border-top:1px solid #18202a}
+.cR>label{font-size:13.5px;line-height:1.25}
+.cR select{min-height:38px;font-size:13px;width:100%;padding:0 6px;background:var(--bg);border:1px solid var(--line);border-radius:9px}
+.cR select.set{border-color:#3d7fbf;background:#0f1d2c}
+.tag{display:inline-block;font-size:10.5px;padding:0 5px;border-radius:6px;margin-left:5px;vertical-align:1px;border:1px solid;white-space:nowrap}
+.tag.c{color:#8fd3a0;border-color:#2f6b43}.tag.u{color:#f0c46a;border-color:#7a5d22}.tag.r{color:#ff9a8c;border-color:#7d2f27}
+.cFoot{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}
+.cDiff{flex:1 1 240px;font-size:14px;color:#c3ced9}.cDiff b{color:var(--tip);font-weight:600}.cDiff small{display:block;color:var(--mut);font-size:12px}
+.cShare{display:flex;gap:6px;flex:1 1 320px}.cShare input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:9px;min-height:40px;padding:0 10px;font:13px ui-monospace,monospace;color:#c3ced9}
+.cGo{border-color:#3d7fbf!important;background:#13263a!important;min-height:44px!important;padding:0 22px!important;font-size:15px!important}
+#boneInfo table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}#boneInfo td{padding:3px 4px;border-bottom:1px solid var(--line);vertical-align:top}#boneInfo td:first-child{color:var(--mut)}
+#boneInfo details{font-size:13.5px;margin-top:6px}#boneInfo summary{cursor:pointer;color:#cfd7df;font-weight:600;min-height:28px}
+.diffL{color:var(--tip)}
+@media(max-width:560px){.cR{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 </head><body>
@@ -119,10 +143,11 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
 <header>
   <h1>Temporal bone drilling simulator<small>OpenEar Zeta · right ear · bone only</small></h1>
   <div class="grp"><span>Exercise</span><select id="ex" aria-label="Exercise"></select></div>
+  <div class="grp"><span>Bone</span><select id="boneSel" aria-label="Bone"><option value="0">Specimen</option><option value="1">Custom</option></select><button class="btn" id="custBtn" title="Choose the anatomy: pneumatisation, Körner's septum, sigmoid, tegmen, facial recess, facial nerve and jugular bulb">Customise</button></div>
   <div class="grp"><span>Burr</span><div class="seg" id="btype"><button data-v="0" aria-pressed="true" title="Cutting (tungsten carbide) burr (C)">Cutting</button><button data-v="1" title="Diamond burr (V)">Diamond</button></div>
     <select id="bsize" aria-label="Burr diameter" title="Burr diameter ([ and ])"></select></div>
   <div class="grp"><span>Speed</span><input type="range" id="rpm" min="10" max="80" step="5" value="60" aria-label="Burr speed"><b id="rpmV" style="font-weight:500;font-size:14px;width:62px">60k rpm</b></div>
-  <div class="grp"><span>View</span><select id="stereo" aria-label="Stereo mode"><option value="0">Mono</option><option value="1">Stereo: red-cyan</option><option value="2">Stereo: side by side</option></select><label style="display:flex;gap:5px;align-items:center;font-size:13px" title="Realistic lighting, shadows and bone texture"><input type="checkbox" id="cine" checked>Realistic</label></div>
+  <div class="grp"><span>View</span><select id="stereo" aria-label="Stereo mode"><option value="0">Mono</option><option value="1">Stereo: red-cyan</option><option value="2">Stereo: side by side</option></select></div>
   <div class="sp"></div>
   <button class="btn" id="undo" title="Undo the last stroke (Z)">Undo</button>
   <button class="btn" id="reset" title="Start this exercise again">Reset</button>
@@ -157,6 +182,10 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
     <div id="ask" hidden><div><p id="askT"></p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="askNo">Cancel</button><button class="btn pri" id="askYes">Switch</button></div></div></div>
   </section>
   <aside>
+    <section>
+      <h2>This bone <span id="boneDiff" style="font:500 13px Barlow;color:var(--mut)"></span></h2>
+      <div id="boneInfo"></div>
+    </section>
     <section>
       <h2>Exercise <span id="exPct" style="font:500 13px Barlow;color:var(--mut)"></span></h2>
       <div id="exGoal" class="goal"></div>
@@ -202,6 +231,12 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
     </section>
   </aside>
 </main>
+<div id="cust" hidden role="dialog" aria-modal="true" aria-labelledby="custH"><div class="cBox">
+ <div class="cTop"><div><h2 id="custH">Custom temporal bone</h2><p class="cLede">Reshape the specimen to the anatomy you want to practise on, or leave a setting on Random to draw it at roughly its real frequency. The nerve, labyrinth, cochlea, ossicles and ear canal never move: the sigmoid, tegmen, bulb and chorda move round them, and the guide, scoring and warnings follow. Tags show how common each variant is.</p></div><button class="btn" id="custX">Close</button></div>
+ <div class="cBar"><label>Preset <select id="custPre" aria-label="Preset"></select></label><button class="btn" id="custRnd">All random</button><button class="btn" id="custSpec">As the specimen</button></div>
+ <div id="custBody" class="cGrid"></div>
+ <div class="cFoot"><div class="cDiff" id="custDiff" aria-live="polite"></div><div class="cShare"><input id="custLinkTxt" readonly aria-label="Link to this bone"><button class="btn" id="custCopy">Copy link</button></div><button class="btn" id="custNew" title="Draw the settings left on Random again">New draw</button><button class="btn cGo" id="custGo">Build bone</button></div>
+</div></div>
 <div id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introT"><div class="iBox">
  <h1 id="introT">Temporal bone drilling simulator</h1>
  <p class="iLede">Drill a real cadaveric right temporal bone (bone only) under an operating microscope. Work through a cortical mastoidectomy, the antrum, skeletonising the sigmoid and tegmen and a posterior tympanotomy, then practise a labyrinthectomy or a cochleostomy for a cochlear implant. The facial nerve, chorda, sigmoid, jugular bulb, dura, carotid, labyrinth and ossicles are no-drill zones: thin the bone over them until they show through, without exposing them.</p>
@@ -219,6 +254,7 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
     <li>Choose <b>Stereo</b> under <b>View</b> if you have red-cyan glasses, or for a side-by-side pair.</li></ul>
    <h3>Field</h3><ul><li><kbd>I</kbd> irrigation and <kbd>O</kbd> suction (both on to start). Without them, bone dust, water and heat build up.</li>
     <li><kbd>H</kbd> highlights the critical structures through the bone. <kbd>G</kbd> shows the bone to remove in this step.</li></ul>
+   <h3>Anatomy</h3><ul><li><b>Customise</b> (next to <b>Bone</b>) reshapes the specimen: pneumatisation, Körner's septum, sigmoid, tegmen, facial recess, facial nerve and jugular bulb, or a teaching preset. The link it gives opens the same bone for anyone.</li></ul>
   </section>
   <section class="iPhone"><h2>Phone and tablet: touch</h2>
    <h3>Drill</h3><ul>
@@ -282,6 +318,198 @@ const st={cine:true,ex:0,btype:0,bsizeI:2,rpm:60,irr:true,suc:true,hi:false,guid
  t0:0,time:0,running:false,vol:0,events:[],exposures:0,injuries:0,inj:[],contactT:{},lastAlert:0,
  stroke:null,undo:[],cnt:{},probeT:{},antrum:0,recess:0,breach:0,meEnter:0,cochHit:null,svHit:false,cochBurrOk:true,dirty:true,lastProbe:0};
 const BURRS=[[6,5,4,3,2,1.5,1],[5,4,3,2,1.5,1,0.6]];
+/* ---------------- custom temporal bone: reshape the one specimen to a chosen anatomy ----------------
+   OV = {pneu, korner, sig, teg, jb, jbDeh, fnDeh, recess} (option indices; undefined = drawn at its real frequency).
+   Works in place on the four volume arrays and moves META's probe points and landmarks with the bone. Order: pneumatisation
+   and Körner's septum on the specimen's own cells, then the smooth warps (sigmoid, tegmen, bulb, chorda), then dehiscences. */
+function tbCustom(occ,sd8,sid,zone,M,OV,seed,dbg){
+ const [NX,NY,NZ]=M.dims,SP=M.sp,O=M.origin,N=NX*NY*NZ,NXY=NX*NY;
+ const [SDLO,SDHI]=M.sdRange,SDS=(SDHI-SDLO)/255,SD0=Math.round(-SDLO/SDS);
+ const vi=(x,y,z)=>x+NX*(y+NY*z),isStr=i=>sd8[i]<SD0,sdmm=i=>sd8[i]*SDS+SDLO;
+ const mm2v=(p,k)=>(p-O[k])/SP,v2mm=(v,k)=>O[k]+v*SP;
+ const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+ // random draws for anything left on Random (one stream per setting, so fixing one leaves the others as they were)
+ const rng=k=>{let a=(Math.imul((seed|0)+k*7919,0x9E3779B1)^0x5bd1e995)>>>0||k;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+ const pick=(k,ps)=>{const r=rng(k)();let c=0;for(let i=0;i<ps.length;i++){c+=ps[i];if(r<c)return i}return ps.length-1};
+ const F=TB_FIELDS,V={};F.forEach((f,k)=>{V[f.k]=OV[f.k]!==undefined?OV[f.k]:pick(k+1,f.p)});
+ const info={set:V,notes:{}};
+ const PROT=new Uint8Array(32);for(const k of[5,6,7,8,9,10,11,12,13,14,15,16,17])PROT[k]=1;
+ const nb=[1,-1,NX,-NX,NXY,-NXY];
+ const inner=i=>{const x=i%NX,y=((i/NX)|0)%NY,z=(i/NXY)|0;return x>0&&y>0&&z>0&&x<NX-1&&y<NY-1&&z<NZ-1};
+ const bfs=(seedTest,passTest,K)=>{const d=new Uint8Array(N).fill(255);let q=[];for(let i=0;i<N;i++)if(seedTest(i)){d[i]=0;q.push(i)}
+  for(let s=1;s<=K&&q.length;s++){const nq=[];for(const i of q){if(!inner(i))continue;for(const o of nb){const j=i+o;if(d[j]===255&&passTest(j)){d[j]=s;nq.push(j)}}}q=nq}return d};
+ const cen=test=>{let a=0,b=0,c=0,n=0;for(let i=0;i<N;i++)if(test(i)){a+=i%NX;b+=((i/NX)|0)%NY;c+=(i/NXY)|0;n++}return n?[v2mm(a/n,0),v2mm(b/n,1),v2mm(c/n,2)]:null};
+ // measurements reported before and after
+ const measure=()=>{const r={};
+  // sigmoid to ear canal: at each level through the canal, the gap between the sigmoid's front and the canal's back wall
+  let best=1e9;for(let z=0;z<NZ;z++){let eMin=1e9,sMax=-1e9;for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const i=vi(x,y,z);if(zone[i]===1)eMin=Math.min(eMin,y);else if(isStr(i)&&sid[i]===3)sMax=Math.max(sMax,y)}
+   if(eMin<1e9&&sMax>-1e9)best=Math.min(best,(eMin-sMax)*SP)}r.sigEac=best<1e9?+best.toFixed(1):null;
+  // bulb dome to the cochlea (scala tympani) and the bulb's highest point
+  let jbTop=-1,stLow=1e9;for(let i=0;i<N;i++){if(!isStr(i))continue;const z=(i/NXY)|0;if(sid[i]===4)jbTop=Math.max(jbTop,z);else if(sid[i]===12)stLow=Math.min(stLow,z)}
+  r.jbToCoch=jbTop>=0?+((stLow-jbTop)*SP).toFixed(1):null;
+  // tegmen height over the antrum: lowest middle fossa dura in the columns above the antrum
+  const ac=cen(i=>zone[i]===3);if(ac){const ax=Math.round(mm2v(ac[0],0)),ay=Math.round(mm2v(ac[1],1));let lo=1e9;
+   for(let y=ay-12;y<=ay+12;y++)for(let x=ax-10;x<=ax+10;x++)for(let z=0;z<NZ;z++){const i=vi(x,y,z);if(isStr(i)&&sid[i]===1){lo=Math.min(lo,z);break}}
+   r.tegOverAntrum=lo<1e9?+(v2mm(lo,2)-ac[2]).toFixed(1):null}
+  return r};
+ info.before=measure();
+ /* 1. pneumatisation: 0 sclerotic, 1 diploic, 2 as the specimen, 3 hyperpneumatised */
+ if(V.pneu===3){
+  const dOut=bfs(i=>zone[i]===0&&occ[i]<60&&!isStr(i),()=>true,7),dSoft=bfs(i=>zone[i]===1||zone[i]===2||zone[i]===4,()=>true,4);
+  let n=0;for(let it=0;it<2;it++){const g=[];
+   for(let i=0;i<N;i++){if(occ[i]<60||isStr(i)||dOut[i]<7||dSoft[i]<4)continue;const zc=zone[i];if(zc>=13||zc===1)continue;if(sdmm(i)<1.0)continue;if(!inner(i))continue;
+    for(const o of nb){const j=i+o;if(zone[j]===5&&occ[j]<60){g.push(i);break}}}
+   for(const i of g){occ[i]=0;zone[i]=5}n+=g.length}
+  info.notes.pneu=`cell walls thinned (${(n*SP**3/1000).toFixed(2)} mL of septa removed)`}
+ else if(V.pneu<=1){
+  const G=V.pneu===0?8:12;   // air kept within 2 mm (sclerotic) or 3 mm (diploic) of the middle ear and antrum
+  const keep=bfs(i=>zone[i]>=2&&zone[i]<=4,j=>zone[j]===5&&occ[j]<128,G);
+  const fill=new Uint8Array(N);let n=0;
+  // the lumen inside the sinus and bulb walls is not an air cell: leave it (enclosed by the vessel in most directions)
+  const lumen=i=>{const k=sid[i];if((k!==3&&k!==4&&k!==1&&k!==2)||sdmm(i)>.9)return false;const x=i%NX,y=((i/NX)|0)%NY,z=(i/NXY)|0;let hit=0;
+   for(const [dx,dy,dz] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){for(let s=1;s<=6;s++){const X=x+dx*s,Y=y+dy*s,Z=z+dz*s;if(X<0||Y<0||Z<0||X>=NX||Y>=NY||Z>=NZ)break;const j=vi(X,Y,Z);if(isStr(j)&&sid[j]===k){hit++;break}}}return hit>=5};
+  for(let i=0;i<N;i++)if(zone[i]===5&&keep[i]===255&&!(sid[i]>=15&&sid[i]<=17&&sdmm(i)<1.5)&&!lumen(i)){fill[i]=1;n++}
+  // the new bone joins the teaching zone of the bone around it (so the expert cavity still covers it)
+  const lab=new Uint8Array(N);let q=[];
+  for(let i=0;i<N;i++){if(!fill[i]||!inner(i))continue;for(const o of nb){const j=i+o;if(!fill[j]&&occ[j]>=128&&(zone[j]===0||zone[j]>=10)){lab[i]=zone[j]||255;q.push(i);break}}}
+  while(q.length){const nq=[];for(const i of q){if(!inner(i))continue;for(const o of nb){const j=i+o;if(fill[j]&&!lab[j]){lab[j]=lab[i];nq.push(j)}}}q=nq}
+  const h=(i,k)=>{let v=Math.imul(i^k,2654435761);v^=v>>>15;return(v>>>0)/4294967296};
+  for(let i=0;i<N;i++)if(fill[i]){occ[i]=V.pneu===0?255:Math.round(150+28*h(i,7));zone[i]=lab[i]===255?0:lab[i]}
+  for(let pass=0;pass<2;pass++)for(let i=0;i<N;i++){if(!fill[i]||!inner(i))continue;for(const o of nb){const j=i+o;if(!fill[j]&&occ[j]>=60&&occ[j]<occ[i]&&!isStr(j)&&(zone[j]===0||zone[j]>=10)){occ[j]=occ[i];if(pass===0)fill[j]=2}}}
+  info.notes.pneu=`${(n*SP**3/1000).toFixed(2)} mL of air cells ${V.pneu===0?'filled with dense bone':'filled with marrow (diploic) bone'}`}
+ /* 2. Körner's septum: a thin, gently wavy bony plate lateral to the antrum (petrosquamous lamina), through the cells */
+ if(V.korner){const ac=cen(i=>zone[i]===3);if(ac){const xk0=M.lsccLat+5.6;let n=0;
+  const y0=ac[1]-11,y1=ac[1]+5,z0=ac[2]-(V.korner===2?7:-.5),z1=ac[2]+8;
+  for(let z=Math.max(1,Math.floor(mm2v(z0,2)));z<=Math.min(NZ-2,Math.ceil(mm2v(z1,2)));z++)for(let y=Math.max(1,Math.floor(mm2v(y0,1)));y<=Math.min(NY-2,Math.ceil(mm2v(y1,1)));y++){
+   const Y=v2mm(y,1),Z=v2mm(z,2),xk=xk0+.6*Math.sin(Y*.45)+.45*Math.cos(Z*.55)+.1*(Z-ac[2]);
+   for(let x=Math.floor(mm2v(xk-.6,0));x<=Math.ceil(mm2v(xk+.6,0));x++){const i=vi(x,y,z);if(Math.abs(v2mm(x,0)-xk)>.4)continue;if(zone[i]===5&&occ[i]<128){occ[i]=235;zone[i]=v2mm(x,0)>M.lsccLat+4.5?10:11;n++}}}
+  info.notes.korner=`${V.korner===2?'complete':'upper (partial)'} plate about 0.8 mm thick, ${(xk0-ac[0]).toFixed(1)} mm lateral to the antrum`}}
+ /* smooth warps along one axis: content moves by S (mm) at and behind the moving structure's leading edge, fading to zero
+    before the nearest protected structure in that column, so the labyrinth, facial nerve, ossicles and canal never move */
+ const AX=[[1,NX,0],[NX,NY,1],[NXY,NZ,2]];
+ let protD=null;
+ const protMask=()=>{if(protD)return protD;const m=new Uint8Array(N);for(let i=0;i<N;i++)if((isStr(i)&&PROT[sid[i]])||zone[i]===1)m[i]=1;
+  // dilate by 1 mm (box, separable)
+  const R=4,tmp=new Uint8Array(N);
+  for(const [st,len] of [[1,NX],[NX,NY],[NXY,NZ]]){tmp.fill(0);
+   for(let i=0;i<N;i++){if(!m[i])continue;const c=Math.floor(i/st)%len;for(let d=-R;d<=R;d++){const cc=c+d;if(cc<0||cc>=len)continue;tmp[i+d*st]=1}}m.set(tmp)}
+  return protD=m};
+ const minF2=(A,W,H,r)=>{const T=new Float32Array(W*H),Out=new Float32Array(W*H);
+  for(let b=0;b<H;b++)for(let a=0;a<W;a++){let m=1e9;for(let d=-r;d<=r;d++){const aa=a+d;if(aa<0||aa>=W)continue;m=Math.min(m,A[b*W+aa])}T[b*W+a]=m}
+  for(let b=0;b<H;b++)for(let a=0;a<W;a++){let m=1e9;for(let d=-r;d<=r;d++){const bb=b+d;if(bb<0||bb>=H)continue;m=Math.min(m,T[bb*W+a])}Out[b*W+a]=m}return Out};
+ const blur2=(A,W,H,sig,rmax)=>{const r=rmax||Math.ceil(sig*2.5),k=[];let s=0;for(let d=-r;d<=r;d++){const v=Math.exp(-d*d/(2*sig*sig));k.push(v);s+=v}for(let j=0;j<k.length;j++)k[j]/=s;
+  const T=new Float32Array(W*H),Out=new Float32Array(W*H);
+  for(let b=0;b<H;b++)for(let a=0;a<W;a++){let v=0,ws=0;for(let d=-r;d<=r;d++){const aa=a+d;if(aa<0||aa>=W)continue;v+=A[b*W+aa]*k[d+r];ws+=k[d+r]}T[b*W+a]=v/ws}
+  for(let b=0;b<H;b++)for(let a=0;a<W;a++){let v=0,ws=0;for(let d=-r;d<=r;d++){const bb=b+d;if(bb<0||bb>=H)continue;v+=T[bb*W+a]*k[d+r];ws+=k[d+r]}Out[b*W+a]=v/ws}return Out};
+ function colWarp(axis,dir,moveIds,sReq,margin,limK,fadeFree,corrIds,extraProt){
+  if(!(sReq>0))return null;const pm=protMask();
+  const [sA,L]=[AX[axis][0],AX[axis][1]],others=[0,1,2].filter(k=>k!==axis),[s1,L1]=[AX[others[0]][0],AX[others[0]][1]],[s2,L2]=[AX[others[1]][0],AX[others[1]][1]];
+  const C=L1*L2,A=new Float32Array(C),has=new Float32Array(C);
+  const mv=new Uint8Array(32);for(const k of moveIds)mv[k]=1;const cr=new Uint8Array(32);for(const k of corrIds)cr[k]=1;const ex=new Uint8Array(32);for(const k of extraProt||[])ex[k]=1;
+  for(let b=0;b<L2;b++)for(let a=0;a<L1;a++){const base=a*s1+b*s2;let e=-1;
+   if(dir>0){for(let t=L-1;t>=0;t--){const i=base+t*sA;if(isStr(i)&&mv[sid[i]]){e=t;break}}}else{for(let t=0;t<L;t++){const i=base+t*sA;if(isStr(i)&&mv[sid[i]]){e=t;break}}}
+   if(e>=0){A[b*L1+a]=e;has[b*L1+a]=1}}
+  const sg=1.5/SP,hb=blur2(has,L1,L2,sg),Ab=blur2(A.map((v,k)=>v*has[k]),L1,L2,sg);
+  const Af=new Float32Array(C),B=new Float32Array(C),lim=new Float32Array(C),S=new Float32Array(C);
+  for(let c=0;c<C;c++){if(hb[c]<.02){Af[c]=-1;continue}Af[c]=Ab[c]/hb[c];const a=c%L1,b=(c/L1)|0,base=a*s1+b*s2,t0=Math.round(Af[c]);let t=t0+dir,found=-1;
+   for(let k=0;k<fadeFree/SP;k++,t+=dir){if(t<0||t>=L)break;const i=base+t*sA;if(pm[i]||(isStr(i)&&ex[sid[i]])){found=t;break}}
+   B[c]=found>=0?found:t0+dir*fadeFree/SP;const gap=Math.abs(B[c]-Af[c])*SP;lim[c]=limK*Math.max(0,gap-margin)}
+  const Sr=new Float32Array(C);for(let c=0;c<C;c++)Sr[c]=has[c]?sReq:0;
+  const sg2=1.0/SP,rr=Math.ceil(sg2*2.5),Lm=minF2(lim.map((v,c)=>Af[c]<0?0:v),L1,L2,rr);
+  const Sb=blur2(Sr,L1,L2,sg);for(let c=0;c<C;c++)S[c]=Math.min(Sb[c],Lm[c]);
+  const Sc=blur2(S,L1,L2,sg2,rr);for(let c=0;c<C;c++)S[c]=Af[c]<0?0:Math.min(Sc[c],lim[c]);
+  dbg&&dbg.push({axis,S:Array.from(S),lim:Array.from(lim),L1,L2});
+  // w at output position t (voxels): 1 up to the new edge, linear fade to 0 at B
+  const W=(c,t)=>{const s=S[c]/SP,a=Af[c],b=B[c],rl=s+3/SP,re=dir>0?Math.min(1,t/rl):Math.min(1,(L-1-t)/rl);
+   if(dir>0){const e=a+s;return re*(t<=e?1:t>=b?0:(b-t)/(b-e))}const e=a-s;return re*(t>=e?1:t<=b?0:(t-b)/(e-b))};
+  const J=(c,t)=>{const s=S[c]/SP,a=Af[c],b=B[c],e=a+dir*s,w=W(c,t);return w>0&&w<1?1+s/Math.abs(b-e):1};
+  const co=new Float32Array(L),cs=new Float32Array(L),ci=new Uint8Array(L),cz=new Uint8Array(L);
+  for(let c=0;c<C;c++){if(S[c]<.01)continue;const a=c%L1,b=(c/L1)|0,base=a*s1+b*s2,s=S[c]/SP;
+   for(let t=0;t<L;t++){let ts=t-dir*s*W(c,t);ts=Math.max(0,Math.min(L-1,ts));const t0=Math.min(L-2,Math.floor(ts)),f=ts-t0,i0=base+t0*sA,i1=i0+sA,ir=f<.5?i0:i1;
+    co[t]=occ[i0]*(1-f)+occ[i1]*f;let sdv=sd8[i0]*(1-f)+sd8[i1]*f;ci[t]=sid[ir];cz[t]=zone[ir];
+    const mmv=sdv*SDS+SDLO;if(mmv>0&&cr[ci[t]])sdv=(mmv/J(c,t)-SDLO)/SDS;cs[t]=sdv}
+   for(let t=0;t<L;t++){const i=base+t*sA;occ[i]=Math.round(co[t]);sd8[i]=Math.max(0,Math.min(255,Math.round(cs[t])));sid[i]=ci[t];zone[i]=cz[t]}}
+  protD=null;   // structures may have moved next to protected ones: recompute if another warp follows
+  // move a point (voxel coordinates) with the warp: solve t_new - dir*s*w(t_new) = t_old
+  const mapV=p=>{const a=Math.round(p[others[0]]),b=Math.round(p[others[1]]);if(a<0||b<0||a>=L1||b>=L2)return p;const c=b*L1+a;if(S[c]<.01)return p;
+   const s=S[c]/SP;let t=p[axis];for(let k=0;k<12;k++)t=p[axis]+dir*s*W(c,t);const q=p.slice();q[axis]=t;return q};
+  let smax=0;for(let c=0;c<C;c++)smax=Math.max(smax,S[c]);
+  return{mapV,smax}}
+ const moveMeta=mv=>{if(!mv)return;const toV=p=>[mm2v(p[0],0),mm2v(p[1],1),mm2v(p[2],2)],toM=v=>[+v2mm(v[0],0).toFixed(2),+v2mm(v[1],1).toFixed(2),+v2mm(v[2],2).toFixed(2)];
+  for(const k in M.probes)M.probes[k]=M.probes[k].map(a=>{const q=mv.mapV([a[0],a[1],a[2]]);return[Math.round(q[0]),Math.round(q[1]),Math.round(q[2]),a[3],a[4],a[5]]});
+  M.frCen=toM(mv.mapV(toV(M.frCen)));M.coch=toM(mv.mapV(toV(M.coch)));for(const k in M.landmarks)M.landmarks[k]=toM(mv.mapV(toV(M.landmarks[k])));
+  if(M.sigLine)M.sigLine=M.sigLine.map(p=>toM(mv.mapV(toV(p))))};
+ /* 3. sigmoid sinus forward (anterior, +y) by 0 / 2 / 4 mm, with the bulb; fades out before the canal, labyrinth and nerve */
+ const SIGMM=[0,2,4][V.sig];if(SIGMM){const r=colWarp(1,1,[3,4],SIGMM,1.0,.55,12,[2,3,4]);moveMeta(r);info.notes.sig=`moved forward up to ${r.smax.toFixed(1)} mm`}
+ /* 4. low tegmen: middle fossa dura down (-z) by 0 / 2 / 4 mm, fading out before the ossicles, canals and the sigmoid */
+ const TEGMM=[0,2,4][V.teg];if(TEGMM){const r=colWarp(2,-1,[1],TEGMM,1.0,.55,12,[1],[3]);moveMeta(r);info.notes.teg=`lowered up to ${r.smax.toFixed(1)} mm`}
+ /* 5. high jugular bulb: the dome up (+z) by 0 / 2 / 4 mm (as far as the cochlea and nerve allow) */
+ const JBMM=[0,2,4][V.jb];if(JBMM){const r=colWarp(2,1,[4],JBMM,.5,.85,8,[4,3]);moveMeta(r);info.notes.jb=`dome raised up to ${r.smax.toFixed(1)} mm`}
+ /* 6. facial recess width: move the chorda (and the bone round it) towards or away from the facial nerve, by a share of the
+       local gap, so the recess narrows to ~60% or widens to ~140% along its length; the nerve itself stays put */
+ if(V.recess!==1){const kk=V.recess===0?-.48:.45;let cmin=[1e9,1e9,1e9],cmax=[-1,-1,-1];
+  for(let i=0;i<N;i++)if(isStr(i)&&sid[i]===7){const p=[i%NX,((i/NX)|0)%NY,(i/NXY)|0];for(let k=0;k<3;k++){cmin[k]=Math.min(cmin[k],p[k]);cmax[k]=Math.max(cmax[k],p[k])}}
+  if(cmax[0]>=0){const pad=12,bx=[Math.max(1,cmin[0]-pad),Math.max(1,cmin[1]-pad),Math.max(1,cmin[2]-pad)],ex=[Math.min(NX-2,cmax[0]+pad),Math.min(NY-2,cmax[1]+pad),Math.min(NZ-2,cmax[2]+pad)];
+   const bw=ex[0]-bx[0]+1,bh=ex[1]-bx[1]+1,bd=ex[2]-bx[2]+1,BN=bw*bh*bd,li=(x,y,z)=>(x-bx[0])+bw*((y-bx[1])+bh*(z-bx[2]));
+   // chamfer distances (3-4-5, in voxels x3) to the chorda and to the facial nerve inside the box
+   const cham=test=>{const D=new Float32Array(BN).fill(1e9);for(let z=bx[2];z<=ex[2];z++)for(let y=bx[1];y<=ex[1];y++)for(let x=bx[0];x<=ex[0];x++)if(test(vi(x,y,z)))D[li(x,y,z)]=0;
+    const off=[];for(let dz=-1;dz<=1;dz++)for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const n=Math.abs(dx)+Math.abs(dy)+Math.abs(dz);if(n)off.push([dx,dy,dz,n===1?3:n===2?4:5])}
+    const fw=off.filter(o=>o[2]<0||(o[2]===0&&(o[1]<0||(o[1]===0&&o[0]<0)))),bk=off.filter(o=>!fw.includes(o));
+    for(let z=0;z<bd;z++)for(let y=0;y<bh;y++)for(let x=0;x<bw;x++){const k=x+bw*(y+bh*z);let m=D[k];for(const [dx,dy,dz,w] of fw){const X=x+dx,Y=y+dy,Z=z+dz;if(X<0||Y<0||Z<0||X>=bw||Y>=bh||Z>=bd)continue;const v=D[X+bw*(Y+bh*Z)]+w;if(v<m)m=v}D[k]=m}
+    for(let z=bd-1;z>=0;z--)for(let y=bh-1;y>=0;y--)for(let x=bw-1;x>=0;x--){const k=x+bw*(y+bh*z);let m=D[k];for(const [dx,dy,dz,w] of bk){const X=x+dx,Y=y+dy,Z=z+dz;if(X<0||Y<0||Z<0||X>=bw||Y>=bh||Z>=bd)continue;const v=D[X+bw*(Y+bh*Z)]+w;if(v<m)m=v}D[k]=m}
+    for(let k=0;k<BN;k++)D[k]*=SP/3;return D};
+   const dct=cham(i=>isStr(i)&&sid[i]===7),dfn=cham(i=>isStr(i)&&sid[i]===6),dkeep=cham(i=>zone[i]===1||(isStr(i)&&sid[i]>=15&&sid[i]<=17));   // the canal and ossicles stay put too
+   // per level: the direction from the nerve to the chorda and the gap between them
+   const dirZ=[],gapZ=[];for(let z=bx[2];z<=ex[2];z++){let c=[0,0,0],f=[0,0,0],g=1e9;
+    for(let y=bx[1];y<=ex[1];y++)for(let x=bx[0];x<=ex[0];x++){const i=vi(x,y,z);if(!isStr(i))continue;if(sid[i]===7){c[0]+=x;c[1]+=y;c[2]++;g=Math.min(g,dfn[li(x,y,z)])}else if(sid[i]===6){f[0]+=x;f[1]+=y;f[2]++}}
+    if(c[2]&&f[2]){let dx=c[0]/c[2]-f[0]/f[2],dy=c[1]/c[2]-f[1]/f[2];const l=Math.hypot(dx,dy)||1;dirZ.push([dx/l,dy/l]);gapZ.push(g)}else{dirZ.push(null);gapZ.push(0)}}
+   const zc0=v2mm(cmin[2],2),zc1=v2mm(cmax[2],2);const sv=[];
+   for(let k=0;k<dirZ.length;k++){let dx=0,dy=0,g=0,n=0;for(let j=k-3;j<=k+3;j++){if(j<0||j>=dirZ.length||!dirZ[j])continue;dx+=dirZ[j][0];dy+=dirZ[j][1];g+=gapZ[j];n++}
+    const Z=v2mm(bx[2]+k,2),ramp=sm((Z-(zc0+1))/1.5)*(1-sm((Z-(zc1-4))/3));
+    if(!n){sv.push([0,0]);continue}const l=Math.hypot(dx,dy)||1;const mag=kk*(g/n)*ramp;sv.push([dx/l*mag,dy/l*mag])}
+   const o0=occ.slice(0),s0=sd8.slice(0),i0=sid.slice(0),z0=zone.slice(0);   // sample from the unwarped copy
+   const smp=(fx,fy,fz)=>{const x0=Math.floor(fx),y0=Math.floor(fy),z0_=Math.floor(fz),tx=fx-x0,ty=fy-y0,tz=fz-z0_;let a=0,b=0;
+    for(let k=0;k<8;k++){const dx=k&1,dy=(k>>1)&1,dz=k>>2,w=(dx?tx:1-tx)*(dy?ty:1-ty)*(dz?tz:1-tz),i=vi(x0+dx,y0+dy,z0_+dz);a+=w*o0[i];b+=w*s0[i]}
+    const ir=vi(Math.round(fx),Math.round(fy),Math.round(fz));if(i0[ir]===7&&s0[ir]*SDS+SDLO<.35)b=s0[ir];   // the thin chorda moves whole (nearest voxel), so it doesn't thin out or break
+    return[a,b,ir]};
+   const vAt=(x,y,z)=>{const k=z-bx[2];if(k<0||k>=sv.length)return[0,0];const l=li(x,y,z),w=sm((3.9-dct[l])/3.4)*Math.max(0,Math.min(1,(dfn[l]-.3)/.6))*Math.max(0,Math.min(1,(dkeep[l]-.9)/.8));return[sv[k][0]*w,sv[k][1]*w]};
+   const keepSd=i=>{const k=i0[i];return(k===6||(k>=15&&k<=17))&&s0[i]*SDS+SDLO<1.5};
+   let moved=0;for(let z=bx[2];z<=ex[2];z++)for(let y=bx[1];y<=ex[1];y++)for(let x=bx[0];x<=ex[0];x++){const v=vAt(x,y,z);if(Math.abs(v[0])+Math.abs(v[1])<.004)continue;
+    const fx=x-v[0]/SP,fy=y-v[1]/SP;if(fx<1||fy<1||fx>NX-2||fy>NY-2)continue;const [a,b,ir]=smp(fx,fy,z),i=vi(x,y,z);occ[i]=Math.round(a);moved++;
+    // the nerve's and ossicles' own distance field stays as it was (they don't move), so their surfaces don't bulge or shrink
+    if(keepSd(i))continue;sd8[i]=Math.round(b);sid[i]=i0[ir];zone[i]=z0[ir]}
+   const gAfter=[];for(let z=bx[2];z<=ex[2];z++){let g=1e9;for(let y=bx[1];y<=ex[1];y++)for(let x=bx[0];x<=ex[0];x++){const i=vi(x,y,z);if(isStr(i)&&sid[i]===7)g=Math.min(g,dfn[li(x,y,z)])}gAfter.push(g)}
+   const mvp=p=>{const x=Math.round(p[0]),y=Math.round(p[1]),z=Math.round(p[2]);if(x<bx[0]||y<bx[1]||z<bx[2]||x>ex[0]||y>ex[1]||z>ex[2])return p;const v=vAt(x,y,z);return[p[0]+v[0]/SP,p[1]+v[1]/SP,p[2]]};
+   M.probes.ct=M.probes.ct.map(a=>{const q=mvp(a);return[Math.round(q[0]),Math.round(q[1]),Math.round(q[2]),a[3],a[4],a[5]]});
+   {const p=[mm2v(M.frCen[0],0),mm2v(M.frCen[1],1),mm2v(M.frCen[2],2)],x=Math.round(p[0]),y=Math.round(p[1]),z=Math.round(p[2]);if(x>=bx[0]&&y>=bx[1]&&z>=bx[2]&&x<=ex[0]&&y<=ex[1]&&z<=ex[2]){const k=z-bx[2];M.frCen=[+(M.frCen[0]+sv[k][0]/2).toFixed(2),+(M.frCen[1]+sv[k][1]/2).toFixed(2),M.frCen[2]]}}
+   info.notes.recess=`chorda moved ${V.recess===0?'towards':'away from'} the nerve (${moved} voxels reshaped)`}}
+ /* 7. dehiscences: open the thin bone between a structure and the air next to it, over a patch */
+ const dehisce=(id,c,rad,maxSd,airZ,newZ,below)=>{const cx=mm2v(c[0],0),cy=mm2v(c[1],1),cz=mm2v(c[2],2),R=Math.ceil((rad+1.5)/SP);let n=0;const az=new Uint8Array(16);for(const k of airZ)az[k]=1;
+  for(let it=0;it<7;it++){const g=[];for(let z=Math.max(1,Math.floor(cz-R));z<=Math.min(NZ-2,Math.ceil(cz+R));z++)for(let y=Math.max(1,Math.floor(cy-R));y<=Math.min(NY-2,Math.ceil(cy+R));y++)for(let x=Math.max(1,Math.floor(cx-R));x<=Math.min(NX-2,Math.ceil(cx+R));x++){
+    const i=vi(x,y,z);if(occ[i]<60||isStr(i)||sid[i]!==id||sdmm(i)>maxSd)continue;if(Math.hypot(x-cx,y-cy,z-cz)*SP>rad)continue;if(below&&z>cz+1)continue;
+    for(const o of nb){const j=i+o;if(occ[j]<60&&!isStr(j)&&az[zone[j]]){g.push(i);break}}}
+   if(!g.length)break;for(const i of g){occ[i]=0;zone[i]=newZ}n+=g.length}return n};
+ if(V.jbDeh){let top=-1,ti=-1;for(let i=0;i<N;i++)if(isStr(i)&&sid[i]===4){const z=(i/NXY)|0;if(z>top){top=z;ti=i}}
+  // the dome's highest part that faces air: search the bulb's upper surface for the point nearest the middle ear / hypotympanum air
+  let best=null,bd=1e9;const me=cen(i=>zone[i]===2);
+  if(me)for(let i=0;i<N;i++){if(!(isStr(i)&&sid[i]===4))continue;const z=(i/NXY)|0;if(z<top-10)continue;const p=[v2mm(i%NX,0),v2mm(((i/NX)|0)%NY,1),v2mm(z,2)],d=Math.hypot(p[0]-me[0],p[1]-me[1],p[2]-me[2]);if(d<bd){bd=d;best=p}}
+  const n=best?dehisce(4,best,2.2,1.6,[2,5],5):0;info.notes.jbDeh=n>20?`bony cover over the dome opened (${n} voxels)`:'no air close enough to the dome: not dehiscent';info.jbDehOk=n>20}
+ if(V.fnDeh){const s=M.landmarks.Stapes;let best=null,bd=1e9;
+  for(let i=0;i<N;i++){if(!(isStr(i)&&sid[i]===6))continue;const p=[v2mm(i%NX,0),v2mm(((i/NX)|0)%NY,1),v2mm((i/NXY)|0,2)],d=Math.hypot(p[0]-s[0],p[1]-s[1],p[2]-s[2]);if(d<bd){bd=d;best=p}}
+  let n=best?dehisce(6,best,V.fnDeh===1?.9:2.0,1.0,[2,4],2,1):0;if(best&&n<=5)n+=dehisce(6,best,V.fnDeh===1?.9:2.0,1.0,[2,4,5],2,1);   /* the tympanic (lower) side, facing the oval window */info.notes.fnDeh=n>5?`tympanic segment bare over ${V.fnDeh===1?'about 1':'about 3'} mm above the oval window`:'no dehiscence made';info.fnDehOk=n>5}
+ info.after=measure();
+ return info}
+/* settings: option labels, the specimen's own value (sp) and, for Random, how often each option is drawn (p) */
+const TB_FIELDS=[
+ {k:'pneu',g:'Mastoid',t:'Pneumatisation',o:['Sclerotic (rare)','Diploic (uncommon)','Well pneumatised (this specimen)','Hyperpneumatised'],sp:2,p:[.02,.09,.70,.19],tag:'c',r:'Random (poor in about 1 in 10)'},
+ {k:'korner',g:'Mastoid',t:'Körner\'s septum',o:['None (this specimen)','Partial (upper)','Complete'],sp:0,p:[.6,.26,.14],tag:'c',r:'Random (in about 40%)'},
+ {k:'sig',g:'Mastoid',t:'Sigmoid sinus',o:['As this specimen','Forward 2 mm','Forward 4 mm'],sp:0,p:[.88,.08,.04],tag:'u',r:'Random (forward in about 12%)'},
+ {k:'teg',g:'Mastoid',t:'Tegmen',o:['As this specimen','Low, 2 mm','Very low, 4 mm'],sp:0,p:[.85,.10,.05],tag:'u',r:'Random (low in about 15%)'},
+ {k:'recess',g:'Facial nerve',t:'Facial recess',o:['Narrow','As this specimen','Wide'],sp:1,p:[.15,.70,.15],tag:'c',r:'Random'},
+ {k:'fnDeh',g:'Facial nerve',t:'Tympanic segment dehiscence',o:['None (this specimen)','About 1 mm','About 3 mm'],sp:0,p:[.71,.20,.09],tag:'c',r:'Random (in about 29%)'},
+ {k:'jb',g:'Jugular bulb',t:'Jugular bulb height',o:['As this specimen','High, 2 mm','Very high, 4 mm'],sp:0,p:[.80,.14,.06],tag:'c',r:'Random (high in about 20%)'},
+ {k:'jbDeh',g:'Jugular bulb',t:'Bulb dehiscence',o:['No (this specimen)','Dehiscent'],sp:0,p:[.95,.05],tag:'u',r:'Random (in about 5%)'}];
+
 /* ---------------- loading ---------------- */
 async function loadVolume(){
  $('#ltxt').textContent='Unpacking the CBCT volume…';await new Promise(r=>setTimeout(r,20));
@@ -292,6 +520,12 @@ async function loadVolume(){
  $('#lbar').style.width='70%';
  occ=buf.subarray(0,N);sd8=buf.subarray(N,2*N);sid=buf.subarray(2*N,3*N);zone=buf.subarray(3*N,4*N);
  rem=new Uint8Array(N);remPre=new Uint8Array(N);
+ PRIS={occ:occ.slice(),sd8:sd8.slice(),sid:sid.slice(),zone:zone.slice(),meta:JSON.stringify({probes:META.probes,frCen:META.frCen,coch:META.coch,landmarks:META.landmarks,sigLine:META.sigLine})};
+ deriveVolume();
+ $('#lbar').style.width='90%';
+}
+let PRIS=null;
+function deriveVolume(){
  {const a=new Float32Array(N),b=new Float32Array(N);for(let i=0;i<N;i++)a[i]=occ[i];const k=[1,4,6,4,1];
   const pass=(src,dst,st,len)=>{for(let i=0;i<N;i++){const c=Math.floor(i/st)%len;let s=0,w=0;for(let j=-2;j<=2;j++){const cc=c+j;if(cc<0||cc>=len)continue;s+=src[i+j*st]*k[j+2];w+=k[j+2]}dst[i]=s/w}};
   pass(a,b,1,NX);pass(b,a,NX,NY);pass(a,b,NX*NY,NZ);occS=new Uint8Array(N);for(let i=0;i<N;i++)occS[i]=b[i]}
@@ -308,7 +542,6 @@ async function loadVolume(){
  let sx=0,sy=0,sz=0,c=0;for(let i=0;i<N;i++)if(zone[i]===10){sx+=i%NX;sy+=((i/NX)|0)%NY;sz+=(i/NXY)|0;c++}
  st.T0=[ORG[0]+sx/c*SP,ORG[1]+sy/c*SP,ORG[2]+sz/c*SP];
  st.zc={};{const a={};for(let i=0;i<N;i++){const z=zone[i];if(z>=10){const q=a[z]||(a[z]=[0,0,0,0]);q[0]+=i%NX;q[1]+=((i/NX)|0)%NY;q[2]+=(i/NXY)|0;q[3]++}}for(const z in a){const q=a[z];st.zc[z]=[ORG[0]+q[0]/q[3]*SP,ORG[1]+q[1]/q[3]*SP,ORG[2]+q[2]/q[3]*SP]}}
- $('#lbar').style.width='90%';
 }
 /* ---------------- CPU sampling ---------------- */
 const vi=(x,y,z)=>x+NX*(y+NY*z);
@@ -391,7 +624,7 @@ float nz(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
  return mix(mix(mix(h13(i),h13(i+vec3(1,0,0)),f.x),mix(h13(i+vec3(0,1,0)),h13(i+vec3(1,1,0)),f.x),f.y),
             mix(mix(h13(i+vec3(0,0,1)),h13(i+vec3(1,0,1)),f.x),mix(h13(i+vec3(0,1,1)),h13(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fbm(vec3 p){return .5*nz(p)+.25*nz(p*2.03)+.125*nz(p*4.1);}
-vec3 tone(vec3 c){if(uCine<.5)return c;c*=1.16;float L=dot(c,vec3(.3,.55,.15));float Lc=L<.68?L:.68+(L-.68)/(1.+(L-.68)*2.2);c*=Lc/max(L,1e-4);float l=dot(c,vec3(.3,.55,.15));return clamp(mix(vec3(l),c,.96),0.,1.);}
+vec3 tone(vec3 c){if(uCine<.5)return c;c*=1.18;float L=dot(c,vec3(.3,.55,.15));float Lc=L<.68?L:.68+(L-.68)/(1.+(L-.68)*2.2);c*=Lc/max(L,1e-4);float l=dot(c,vec3(.3,.55,.15));return clamp(mix(vec3(l),c,.96),0.,1.);}
 const mat3 RM=mat3(.48,-.62,.62, .84,.53,-.12, -.25,.58,.78);
 vec3 nGrad(vec3 p,float f){p=RM*p+f*1.7;float d=.4/f;float c0=nz(p*f);return transpose(RM)*(vec3(nz((p+vec3(d,0,0))*f)-c0,nz((p+vec3(0,d,0))*f)-c0,nz((p+vec3(0,0,d))*f)-c0)/d);}
 float softShadow(vec3 p,vec3 L){float acc=0.,tt=.5;for(int i=0;i<9;i++){acc+=smoothstep(.3,.7,field(p+L*tt))*(.5+.06*float(i));tt*=1.48;}return exp(-acc*.85);}
@@ -478,22 +711,23 @@ void main(){
   // bone as in a cadaveric temporal bone: warm cream; dense yellow otic capsule around the labyrinth; freshly drilled bone paler and smoother
   float v=fbm(p*2.2);base=vec3(.93,.84,.67)*(.93+.1*v);
   drl=clamp(remv*2.,0.,1.);
-  if(uCine>.5){float blot=fbm(p*.45+11.);base=mix(vec3(.97,.89,.79),vec3(.95,.81,.70),smoothstep(.35,.8,blot))*(.96+.06*v);
+  if(uCine>.5){float blot=fbm(p*.45+11.);base=mix(vec3(.95,.86,.71),vec3(.92,.77,.65),smoothstep(.35,.8,blot))*(.96+.06*v);
    float mask=smoothstep(.38,.75,fbm(p*.7+4.));
    float spk=smoothstep(.62,.78,nz(p*3.6+2.))*mask;base=mix(base,vec3(.88,.60,.52),spk*.6);
    float spk2=smoothstep(.70,.90,nz(p*6.5+5.))*(.3+.7*mask);base=mix(base,vec3(.80,.49,.42),spk2*.7);
    float pit=smoothstep(.88,.94,nz(p*10.+9.));base*=1.-.15*pit;
    bumpK=1.;}
   if(id>=8&&id<=13&&sdv<3.){otic=pow(clamp(1.-sdv/3.,0.,1.),.7);base=mix(base,vec3(.96,.81,.46)*(.97+.03*nz(p*4.)),otic*.9);}
-  base=mix(base,(uCine>.5?vec3(.98,.89,.78):vec3(.97,.91,.78))*(.97+.04*nz(p*9.)),drl*(1.-.85*otic));
+  base=mix(base,(uCine>.5?mix(vec3(.97,.87,.81),vec3(.93,.74,.68),smoothstep(.35,.8,fbm(p*1.3+6.))):vec3(.97,.91,.78))*(.97+.04*nz(p*9.)),drl*(1.-.85*otic));
+  if(uCine>.5){float bp=smoothstep(.80,.93,nz(p*7.5+13.))*smoothstep(.3,.7,fbm(p*.8+2.));base=mix(base,vec3(.80,.30,.27),bp*drl*(1.-otic)*.6);}   // bleeding points in drilled cancellous bone
   float pores=smoothstep(.86,.9,nz(p*6.))*(1.-clamp(remv*3.,0.,1.))*(1.-otic);base*=1.-.12*pores;
   // the natural (undrilled) walls of air spaces (air cells, antrum, attic, middle ear) are darker and browner than drilled bone
   // natural walls of the air spaces are lined with pink, vascular mucosa (deeper red in the antrum, attic and middle ear); the burr drills straight through it to bone
   if(airF>0.){float nat=1.-drl;float deep=clamp(cav2*1.6-.15,0.,1.);   // more enclosed spaces (the antrum) look deeper red
    vec3 muc=mix(vec3(.95,.62,.62),vec3(.88,.36,.40),deep)*(.9+.22*fbm(p*3.1+5.));
-   if(uCine>.5)muc=mix(vec3(.90,.73,.60),vec3(.74,.53,.41),deep)*(.9+.2*fbm(p*3.1+5.));
+   if(uCine>.5)muc=mix(vec3(.93,.71,.65),vec3(.80,.43,.39),deep)*(.9+.2*fbm(p*3.1+5.));
    float ves=smoothstep(.022,0.,abs(nz(p*1.7+9.)-.5))*smoothstep(.35,.6,nz(p*.9+3.))*.5;
-   muc=mix(muc,uCine>.5?vec3(.62,.32,.27):vec3(.64,.14,.17),ves*(uCine>.5?.6:1.));
+   muc=mix(muc,uCine>.5?vec3(.72,.22,.20):vec3(.64,.14,.17),ves*(uCine>.5?.6:1.));
    muc=mix(muc,vec3(.95,.82,.48),smoothstep(.5,.85,otic)*.8);   // the yellow dome of the lateral canal shows through the thin mucosa
    base=mix(base,muc,.88*nat*smoothstep(0.,1.,airF)*(1.-.35*smoothstep(.5,.85,otic)));}
   // thin bone shows the structure beneath: blue line of a canal, colour of sigmoid, dura, nerve
@@ -519,15 +753,15 @@ void main(){
   // micro-relief: fine stucco of cortical bone (0.1 mm) over gentle 0.3 mm undulation; drilled bone and wet lining stay smoother
   vec3 nb=n;if(bumpK>.01){vec3 g=nGrad(p,3.3)*.28+nGrad(p,1.5)*.6+nGrad(p,.7)*1.;g-=n*dot(g,n);nb=normalize(n-g*.075*bumpK);}
   vec3 kL=normalize(-rd-uR*.55+uU*.65);           // key light from the upper left of the view
-  float sh=softShadow(p+n*.6,kL);
+  float sh=mix(.38,1.,softShadow(p+n*.6,kL));
   float dk=max(dot(nb,kL),0.),df=max(dot(nb,-rd),0.);
   float wetK=clamp(wet*.6+gloss*.8,0.,1.);
   vec3 hv=normalize(kL-rd);float shin=mix(14.,90.,wetK);
   float sk=pow(max(dot(nb,hv),0.),shin)*(.06+.5*wetK)*sh;
-  float sc2=pow(max(dot(reflect(rd,nb),-rd),0.),80.)*wet*.12;      // small coaxial glint from the microscope light when wet
+  float sc2=pow(max(dot(reflect(rd,nb),-rd),0.),80.)*(wet*.22+gloss*.10);      // small coaxial glint from the microscope light when wet
   float aoC=pow(clamp(ao,0.,1.),1.3);
   float aoB=pow(clamp(aoBig,0.,1.),1.1);
-  col=(base*(vec3(.19,.15,.12)+vec3(1.,.96,.91)*.80*dk*sh+vec3(1.,.96,.92)*.36*df)*aoC+vec3(1.,.97,.92)*(sk+sc2))*aoB;
+  col=(base*(vec3(.23,.19,.18)+vec3(1.,.96,.92)*.66*dk*sh+vec3(1.,.97,.94)*.52*df)*aoC+vec3(1.,.97,.92)*(sk+sc2))*aoB;
  }else
  col=(base*(.18+.9*dif)*ao+vec3(1.,.98,.95)*spec)*aoBig;
  if(uWater>.05){float k=uWater*(.25+.75*cav);float ca=nz(p*2.5+vec3(uTime*.6,uTime*.4,0.));col=mix(col,col*vec3(.78,.88,.95)+vec3(.04,.06,.07),k*.6);col+=vec3(.9,.95,1.)*pow(ca,8.)*k*.6;}
@@ -567,6 +801,9 @@ function uploadRemBox(x0,y0,z0,x1,y1,z1){
  for(let z=z0;z<=z1;z++)for(let y=y0;y<=y1;y++){const i=vi(x0,y,z);buf.set(rem.subarray(i,i+w),k);k+=w}
  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_3D,TX.rem);gl.texSubImage3D(gl.TEXTURE_3D,0,x0,y0,z0,w,h,d,gl.RED,gl.UNSIGNED_BYTE,buf);
 }
+function reuploadVol(){const up=(u,tx,fmt,w,h,d,data)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_3D,tx);gl.texSubImage3D(gl.TEXTURE_3D,0,0,0,0,w,h,d,fmt,gl.UNSIGNED_BYTE,data)};
+ up(0,TX.occ,gl.RED,NX,NY,NZ,occ);const sdg=new Uint8Array(2*N);for(let i=0;i<N;i++){sdg[2*i]=sd8[i];sdg[2*i+1]=sid[i]}up(1,TX.sd,gl.RG,NX,NY,NZ,sdg);
+ up(3,TX.zone,gl.RED,NX,NY,NZ,zone);up(4,TX.coarse,gl.RED,CX,CY,CZ,coarse);up(6,TX.occS,gl.RED,NX,NY,NZ,occS)}
 function uploadRemAll(){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_3D,TX.rem);gl.texSubImage3D(gl.TEXTURE_3D,0,0,0,0,NX,NY,NZ,gl.RED,gl.UNSIGNED_BYTE,rem)}
 let scale=1,frameMs=16;
 function draw(){
@@ -736,8 +973,8 @@ function buildUI(){
  $('#bsize').onchange=e=>{st.bsizeI=+e.target.value;hudUpdate()};
  $('#rpm').oninput=e=>{st.rpm=+e.target.value;$('#rpmV').textContent=st.rpm+'k rpm';hudUpdate()};
  $('#stereo').onchange=e=>{st.stereo=+e.target.value;st.dirty=true};
- $('#cine').onchange=e=>{st.cine=e.target.checked;st.dirty=true};
- window.__setCine=v=>{st.cine=!!v;$('#cine').checked=!!v;st.dirty=true};
+ 
+ window.__setCine=v=>{st.cine=!!v;st.dirty=true};
  const tg=(id,key,f)=>{$(id).onclick=()=>{st[key]=!st[key];$(id).setAttribute('aria-pressed',st[key]);if(f)f();st.dirty=true}};
  tg('#irr','irr');tg('#suc','suc');tg('#hiBtn','hi',()=>{$('#hiLeg').hidden=!st.hi});tg('#guide','guide');
  tg('#tMode','touchMove',()=>mon.classList.toggle('move',st.touchMove));
@@ -891,7 +1128,7 @@ mon.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!drag){st.pt
 mon.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaY||e.deltaX;if(e.shiftKey){pivotAtCentre();rollPatient(-d*.03)}else if(e.altKey)rotateView(-d*.03);else zoom(Math.exp(-e.deltaY*.0015))},{passive:false});
 function beginStroke(){st.drillable=true;st.stroke=new Map();st.strokeVol=st.vol;st.strokeCnt={...st.cnt}}
 function endStroke(){if(st.stroke&&st.stroke.size){st.undo.push({m:st.stroke,vol:st.strokeVol,cnt:st.strokeCnt});if(st.undo.length>12)st.undo.shift()}st.stroke=null;st.burr.on=false}
-window.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT'||!$('#intro').hidden)return;const k=e.key;let h=true;
+window.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT'||!$('#intro').hidden||!$('#cust').hidden)return;const k=e.key;let h=true;
  if(k==='ArrowLeft'||k==='ArrowRight'||k==='ArrowUp'||k==='ArrowDown'){const dx=k==='ArrowLeft'?-12:k==='ArrowRight'?12:0,dy=k==='ArrowUp'?-12:k==='ArrowDown'?12:0;if(e.shiftKey)pan(-dx*2,-dy*2);else{pivotAtCentre();tilt(dx,dy)}}
  else if(k==='+'||k==='=')zoom(1.15);else if(k==='-'||k==='_')zoom(1/1.15);
  else if(k==='c'||k==='C')setBurrType(0);else if(k==='v'||k==='V')setBurrType(1);
@@ -933,13 +1170,75 @@ function frame(now){
  soundUpdate();if(canVib)drillHaptic(now);
  requestAnimationFrame(frame);
 }
+/* ---------------- custom bone: panel, presets, share code, difficulty ---------------- */
+const TAGN={c:'common',u:'uncommon',r:'rare'};
+const CS={v:{},seed:1+Math.floor(Math.random()*99998)};let boneMode='0';
+const specV=()=>{const v={};TB_FIELDS.forEach(f=>v[f.k]=f.sp);return v};
+CS.v=specV();
+const CPRE=[['spec','As the specimen',{}],['random','Random patient',null],
+ ['contracted','Contracted mastoid',{pneu:0,sig:2,teg:2}],
+ ['recess','Narrow facial recess',{recess:0,fnDeh:1}],
+ ['bulb','High, dehiscent jugular bulb',{jb:2,jbDeh:1}],
+ ['korner','Misleading antrum (Körner\'s septum)',{korner:2}],
+ ['worst','Everything at once',{pneu:0,sig:2,teg:2,recess:0,fnDeh:2,jb:2}]];
+const presetV=p=>Object.assign(specV(),p);
+const boneCode=()=>CS.seed.toString(36)+'-'+TB_FIELDS.map(f=>CS.v[f.k]===undefined?'x':CS.v[f.k]).join('');
+function boneDecode(c){const m=/^([0-9a-z]{1,6})-([0-9x]+)$/.exec(c||'');if(!m||m[2].length!==TB_FIELDS.length)return null;const v={};
+ TB_FIELDS.forEach((f,i)=>{const ch=m[2][i];if(ch!=='x'&&+ch<f.o.length)v[f.k]=+ch});return{seed:parseInt(m[1],36)||1,v}}
+// difficulty 1–5: points for the variants that make the drilling harder or more dangerous
+function boneDiff(v){const g=k=>v[k]===undefined?TB_FIELDS.find(f=>f.k===k).sp:v[k];let p=0;
+ p+=[2,1,0,.5][g('pneu')];p+=[0,.5,1][g('korner')];p+=[0,1,2][g('sig')];p+=[0,1,2][g('teg')];p+=[1.5,0,0][g('recess')];p+=[0,1,1.5][g('fnDeh')];p+=[0,1,1.5][g('jb')];p+=[0,1.5][g('jbDeh')];
+ return p<=.5?1:p<=2?2:p<=4?3:p<=6?4:5}
+function custRender(){const groups=[...new Set(TB_FIELDS.map(f=>f.g))];
+ $('#custPre').innerHTML='<option value="">Choose a preset…</option>'+CPRE.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join('');
+ $('#custBody').innerHTML=groups.map(g=>`<section class="cG"><h3>${g}</h3>${TB_FIELDS.filter(f=>f.g===g).map(f=>
+  `<div class="cR"><label for="cf_${f.k}">${f.t}${f.tag?`<span class="tag ${f.tag}">${TAGN[f.tag]}</span>`:''}</label><select id="cf_${f.k}" data-f="${f.k}"><option value="">${f.r}</option>${f.o.map((o,i)=>`<option value="${i}">${o}</option>`).join('')}</select></div>`).join('')}</section>`).join('')}
+function custSync(){for(const el of $('#custBody').querySelectorAll('select')){const v=CS.v[el.dataset.f];const f=TB_FIELDS.find(q=>q.k===el.dataset.f);el.value=v===undefined?'':String(v);el.classList.toggle('set',v!==undefined&&v!==f.sp)}
+ const d=boneDiff(CS.v),nR=TB_FIELDS.filter(f=>CS.v[f.k]===undefined).length;
+ $('#custDiff').innerHTML=`Difficulty: <b>${d}/5</b><small>${nR?`${nR} setting${nR>1?'s':''} on Random, counted as the specimen here.`:'Every setting fixed.'}</small>`;
+ $('#custLinkTxt').value=location.href.split('#')[0]+'#bone='+boneCode()}
+function custOpen(){$('#cust').hidden=false;$('#cust').scrollTop=0;custSync();try{$('#custPre').focus({preventScroll:true})}catch(_){}}
+function custClose(){$('#cust').hidden=true;$('#boneSel').value=boneMode;try{$('#custBtn').focus()}catch(_){}}
+function rebuildBone(OV,seed){
+ occ.set(PRIS.occ);sd8.set(PRIS.sd8);sid.set(PRIS.sid);zone.set(PRIS.zone);Object.assign(META,JSON.parse(PRIS.meta));
+ st.boneInfo=OV?tbCustom(occ,sd8,sid,zone,META,OV,seed):null;if(st.boneInfo)st.boneInfo.code=boneCode();
+ deriveVolume();reuploadVol();initProbes();startExercise(st.ex,false);drawBone()}
+function custBuild(seed){if(seed)CS.seed=seed;const OV=Object.assign({},CS.v);boneMode='1';$('#boneSel').value='1';$('#cust').hidden=true;
+ const L=$('#load');L.style.display='flex';$('#ltxt').textContent='Reshaping the bone…';$('#lbar').style.width='60%';
+ setTimeout(()=>{try{rebuildBone(OV,CS.seed)}catch(err){console.error(err);alertMsg('Could not build this bone: '+err.message)}L.style.display='none';
+  const bi=st.boneInfo,miss=[];if(bi){if(bi.set.fnDeh&&!bi.fnDehOk)miss.push('facial nerve dehiscence');if(bi.set.jbDeh&&!bi.jbDehOk)miss.push('bulb dehiscence')}
+  alertMsg(miss.length?`Custom bone built, but the ${miss.join(' and ')} couldn't be made on this bone`:'Custom bone built — have a look at the slices before you start',miss.length?'amber':'good');
+  try{history.replaceState(null,'','#bone='+boneCode())}catch(_){}},30)}
+function boneSpecimen(){boneMode='0';$('#boneSel').value='0';const L=$('#load');L.style.display='flex';$('#ltxt').textContent='Restoring the specimen…';
+ setTimeout(()=>{rebuildBone(null,0);L.style.display='none';try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}},30)}
+function drawBone(){const bi=st.boneInfo,el=$('#boneInfo');
+ const meas=m=>m?`<tr><td>Sigmoid to ear canal</td><td>${m.sigEac} mm</td></tr><tr><td>Tegmen above the antrum</td><td>${m.tegOverAntrum} mm</td></tr><tr><td>Jugular bulb below the cochlea</td><td>${m.jbToCoch} mm</td></tr>`:'';
+ if(!bi){$('#boneDiff').textContent='';el.innerHTML=`<p class="note">OpenEar specimen Zeta as scanned: a well pneumatised right mastoid with no Körner's septum. Choose <b>Customise</b> to reshape it (pneumatisation, sigmoid, tegmen, facial recess, jugular bulb).</p>`;return}
+ const rows=TB_FIELDS.map(f=>{const v=bi.set[f.k];const n=bi.notes[f.k];return`<tr><td>${f.t}</td><td>${f.o[v]}${n&&v!==f.sp?`<br><span class="note">${n}</span>`:''}</td></tr>`}).join('');
+ const mm=(k,l)=>bi.before[k]!==bi.after[k]?`<tr><td>${l}</td><td>${bi.before[k]} → ${bi.after[k]} mm</td></tr>`:`<tr><td>${l}</td><td>${bi.after[k]} mm</td></tr>`;
+ $('#boneDiff').innerHTML=`difficulty <span class="diffL">${boneDiff(bi.set)}/5</span>`;
+ el.innerHTML=`<p class="note">Custom bone, code ${bi.code}. Look at the slices first, then reveal it to check your reading.</p><details><summary>Reveal this bone's anatomy</summary><table>${rows}${mm('sigEac','Sigmoid to ear canal')}${mm('tegOverAntrum','Tegmen above the antrum')}${mm('jbToCoch','Bulb dome below the cochlea')}</table></details>`}
+function boneFromHash(){const m=/#bone=([0-9a-z]+-[0-9x]+)/.exec(location.hash||'');if(!m)return;const c=boneDecode(m[1]);if(!c)return;CS.v=c.v;CS.seed=c.seed;custBuild()}
+function custWire(){custRender();
+ $('#boneSel').onchange=e=>{if(e.target.value==='1')custOpen();else boneSpecimen()};
+ $('#custBtn').onclick=()=>custOpen();$('#custX').onclick=()=>custClose();
+ $('#cust').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();custClose()}});
+ $('#cust').addEventListener('click',e=>{if(e.target.id==='cust')custClose()});
+ $('#custBody').addEventListener('change',e=>{const el=e.target,k=el.dataset&&el.dataset.f;if(!k)return;CS.v[k]=el.value===''?undefined:+el.value;$('#custPre').value='';custSync()});
+ $('#custPre').onchange=e=>{const k=e.target.value;if(!k)return;const P=CPRE.find(q=>q[0]===k);CS.v=P[2]?presetV(P[2]):{};custSync()};
+ $('#custRnd').onclick=()=>{CS.v={};$('#custPre').value='random';custSync()};
+ $('#custSpec').onclick=()=>{CS.v=specV();$('#custPre').value='spec';custSync()};
+ $('#custNew').onclick=()=>{CS.seed=1+Math.floor(Math.random()*99998);custSync()};
+ $('#custGo').onclick=()=>custBuild();
+ $('#custCopy').onclick=async()=>{const el=$('#custLinkTxt'),b=$('#custCopy');let ok=false;try{await navigator.clipboard.writeText(el.value);ok=true}catch(_){}if(!ok){el.focus();el.select()}b.textContent=ok?'Copied':'Select and copy';setTimeout(()=>{b.textContent='Copy link'},1800)};
+ drawBone()}
 async function boot(){
  if(!gl){$('#ltxt').textContent='This simulator needs WebGL 2. Please use a recent Chrome, Edge, Firefox or Safari.';return}
- try{await loadVolume();initGL();initProbes();buildUI();startExercise(0,false);}catch(err){$('#ltxt').textContent='Could not start: '+err.message;console.error(err);return}
- $('#load').style.display='none';
+ try{await loadVolume();initGL();initProbes();buildUI();custWire();startExercise(0,false);}catch(err){$('#ltxt').textContent='Could not start: '+err.message;console.error(err);return}
+ $('#load').style.display='none';boneFromHash();
  let skip=false;try{skip=localStorage.getItem('tbSimIntro')==='skip'}catch(_){}if(!skip&&!window.__noIntro)showIntro(true);
  const project=p=>{const B=basis(),w=mon.clientWidth,h=mon.clientHeight,rad=Math.min(w,h)/2;const v=sub(p,B.E);const z=dot(v,B.F);const k=WD/z;return [w/2+dot(v,B.R)*k/B.half*rad,h/2-dot(v,B.U)*k/B.half*rad]};
- window.__sim={st,EX,project,startExercise,evaluate,drawNow:draw,removeBone,screenRay,burrContact,updateProbes,PR:()=>PR,rem,zone,META,S};
+ window.__sim={st,EX,project,startExercise,evaluate,drawNow:draw,removeBone,screenRay,burrContact,updateProbes,PR:()=>PR,rem,zone,META,S,rebuildBone,CS,get occ(){return occ},get sd8(){return sd8},get sid(){return sid}};
  const hot=window.claude&&window.claude.hot;
  if(hot){try{hot.snapshot(()=>({ex:st.ex,cam:st.cam,rot:st.rot,btype:st.btype,bsizeI:st.bsizeI,rpm:st.rpm}));
   const apply=d=>{if(!d||d.ex===undefined)return;startExercise(d.ex,false);setBurrType(d.btype|0);st.bsizeI=d.bsizeI|0;fillSizes();st.rpm=d.rpm||60;$('#rpm').value=st.rpm;$('#rpmV').textContent=st.rpm+'k rpm';if(d.cam&&d.cam.F)Object.assign(st.cam,d.cam);if(d.rot)st.rot=d.rot;rotUpdate();hudUpdate();camChanged()};
