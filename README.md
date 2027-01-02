@@ -7,7 +7,14 @@ Two free surgical training simulators that run in an ordinary web browser, built
 | Endoscopic sinus surgery | https://ent-surgical-simulators.github.io/ent-simulators/sinus/ | [`sinus/index.html`](sinus/index.html) |
 | Temporal bone drilling | https://ent-surgical-simulators.github.io/ent-simulators/temporal-bone/ | [`temporal-bone/index.html`](temporal-bone/index.html) |
 
-**Version 1.2.0** (2 January 2027) adds custom anatomy to both simulators and settles on one realistic look:
+**Version 1.3.0** (2 January 2027) adds cochlear implant electrode insertion to the temporal bone simulator:
+
+- A seventh exercise: insert the electrode through the facial recess by the round window, an extended round window or a cochleostomy, with straight lateral wall or precurved arrays (on a stylet, using advance-off-stylet, or in a sheath) of representative published dimensions, under generic names.
+- The array slides through the scala tympani traced from the specimen. A cochlear view shows its angular depth and contacts beside a live force trace, and the facial recess limits the insertion angle.
+- Scored on trajectory, speed and force, depth and coverage, and trauma (scalar translocation, tip fold-over, modiolar wall contact and buckling), with a report.
+- Controls: on a touch screen, one finger aims and holds the lead and a second finger advances it; on a trackpad, drag to aim and scroll with two fingers to advance.
+
+**Version 1.2.0** (2 January 2027) added custom anatomy to both simulators and settled on one realistic look:
 
 - Custom anatomy. Each simulator has a Customise panel: fix any common anatomical variant, leave it on Random to draw it at roughly its published frequency, or load a teaching preset. The settings go into a link, so one exact anatomy can be shared, and each case gets a 1–5 difficulty rating.
   - Sinus: septal deviation (side, size, bow or spur), concha bullosa, frontal sinus size, agger nasi and frontal recess cells, olfactory fossa depth (Keros), a low anterior ethmoid artery, sphenoid pneumatisation, Onodi cell, a protruding or dehiscent carotid or optic nerve, Haller cell and maxillary sinus size, set for each side.
@@ -31,7 +38,7 @@ Each simulator is a single self-contained HTML file with its anatomical volume e
 
 ## How to cite
 
-> Hasan Z. Browser-based ENT surgical simulators (version 1.2.0) [software]. 2027. Available from: https://github.com/ent-surgical-simulators/ent-simulators
+> Hasan Z. Browser-based ENT surgical simulators (version 1.3.0) [software]. 2027. Available from: https://github.com/ent-surgical-simulators/ent-simulators
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff).
 
