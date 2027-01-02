@@ -155,6 +155,7 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
 .ciRollR{display:flex;align-items:center;gap:6px;margin-top:4px}.ciRollR .btn{min-height:32px;padding:0 10px}
 #mon.ciEl{cursor:crosshair}
 .frRow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0 2px}.frRow .note{margin:0}
+.advRow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0 2px}
 .ciSc{display:grid;grid-template-columns:150px minmax(0,1fr) 34px;gap:4px 8px;align-items:center;margin:6px 0}
 .ciSc span{font-weight:600;font-size:13.5px}.ciSc i{height:9px;background:#1b242e;border-radius:5px;overflow:hidden}.ciSc i b{display:block;height:100%}
 .ciSc em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}.ciSc small{grid-column:1/-1;color:#9aa7b3;font-size:12px;margin-top:-2px}
@@ -215,6 +216,7 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
       <h2>Exercise <span id="exPct" style="font:500 13px Barlow;color:var(--mut)"></span></h2>
       <div id="exGoal" class="goal"></div>
       <div class="frRow"><button class="btn" id="frBtn">Skip to an open facial recess</button><span class="note" id="frNote"></span></div>
+      <div class="advRow" id="advRow" hidden><div class="seg" id="advTool" aria-label="Tool"></div><button class="btn" id="osteoBtn" hidden title="Fracture the anterior canal wall and deliver the specimen">Osteotome</button></div>
       <ul class="chk" id="chk"></ul>
       <p class="tipx" id="exTip"></p>
     </section>
@@ -283,7 +285,7 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
         <p><b>Field:</b> <kbd>I</kbd> irrigation, <kbd>O</kbd> suction, <kbd>H</kbd> highlight critical structures, <kbd>G</kbd> guide (bone to remove in this step), <kbd>Z</kbd> undo the last stroke, <kbd>N</kbd> next exercise.</p>
         <p><b>Touch:</b> one finger drills (the burr sits a little above your finger so you can see it); with <b>Move</b> on, one finger rotates freely. Two fingers pinch to zoom, drag to pan and twist to rotate the view. <b>Towards</b>/<b>Away</b> and ⟲/⟳ on the right of the view roll the patient and rotate the view.</p>
       </details>
-      <p class="note">Anatomy: OpenEar library, specimen Zeta (Sieber D, Erfurt P, John S, et al. Sci Data 2019;6:180297, doi:10.1038/sdata.2018.297; data doi:10.5281/zenodo.1473724), CC BY 4.0. Bone comes from the specimen's unembedded CBCT; the ossicles, facial nerve, chorda, cochlea, carotid, IAC, external canal and the sinus/dura come from its segmentation. Adapted for this simulator: the vestibule and the three canals were separated from the published labyrinth label, the sinus/dura label was divided into tegmen dura, posterior fossa dura, sigmoid sinus and jugular bulb by shape, and the teaching zones were defined for it. Soft tissue is not shown.</p>
+      <p class="note">Anatomy: OpenEar library, specimen Zeta (Sieber D, Erfurt P, John S, et al. Sci Data 2019;6:180297, doi:10.1038/sdata.2018.297; data doi:10.5281/zenodo.1473724), CC BY 4.0. Bone comes from the specimen's unembedded CBCT; the ossicles, facial nerve, chorda, cochlea, carotid, IAC, external canal and the sinus/dura come from its segmentation. Adapted for this simulator: the vestibule and the three canals were separated from the published labyrinth label, the sinus/dura label was divided into tegmen dura, posterior fossa dura, sigmoid sinus and jugular bulb by shape, and the teaching zones were defined for it. The dura, nerves, transverse crest and Bill’s bar inside the internal auditory canal are modelled from standard anatomy within the specimen’s canal. Soft tissue is not shown.</p>
     </section>
   </aside>
 </main>
@@ -295,7 +297,7 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
 </div></div>
 <div id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introT"><div class="iBox">
  <h1 id="introT">Temporal bone drilling simulator</h1>
- <p class="iLede">Drill a real cadaveric right temporal bone (bone only) under an operating microscope. Work through a cortical mastoidectomy, the antrum, skeletonising the sigmoid and tegmen and a posterior tympanotomy, then practise a labyrinthectomy, a cochleostomy, or inserting a cochlear implant electrode. The facial nerve, chorda, sigmoid, jugular bulb, dura, carotid, labyrinth and ossicles are no-drill zones: thin the bone over them until they show through, without exposing them.</p>
+ <p class="iLede">Drill a real cadaveric right temporal bone (bone only) under an operating microscope. Work through a cortical mastoidectomy, the antrum, skeletonising the sigmoid and tegmen and a posterior tympanotomy, then practise a labyrinthectomy, a cochleostomy, inserting a cochlear implant electrode, a translabyrinthine dissection of the internal auditory meatus or a lateral temporal bone resection. The facial nerve, chorda, sigmoid, jugular bulb, dura, carotid, labyrinth and ossicles are no-drill zones: thin the bone over them until they show through, without exposing them.</p>
  <div class="iCols">
   <section class="iDesk"><h2>Desktop: mouse and keyboard</h2>
    <h3>Drill</h3><ul>
@@ -311,6 +313,7 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
    <h3>Field</h3><ul><li><kbd>I</kbd> irrigation and <kbd>O</kbd> suction (both on to start). Without them, bone dust, water and heat build up.</li>
     <li><kbd>H</kbd> highlights the critical structures through the bone. <kbd>G</kbd> shows the bone to remove in this step.</li></ul>
    <h3>Facial recess</h3><ul><li>Inside the facial recess, and only there, the burr tilts as you would tilt the handpiece to reach the bone under the pointer. It always comes in through the mastoid and stays where you can see it; the readout at the bottom left shows the angle. <b>Skip to an open facial recess</b> (under the exercise goal) starts you with the mastoidectomy and a wide posterior tympanotomy done, ready for a cochleostomy or electrode insertion.</li></ul>
+   <h3>Internal auditory meatus and lateral resection</h3><ul><li>Two advanced exercises add tools under the exercise goal (T switches between them). <b>Translabyrinthine IAM dissection</b>: a dura hook opens the dura of the IAM, and a nerve stimulator finds the facial nerve. <b>Lateral temporal bone resection</b>: an incus hook, and the osteotome, which fractures the anterior canal wall once the other cuts are through. Dura incisions, the incus and the specimen can’t be undone. The nerves, dura and crests inside the IAM are modelled from standard anatomy.</li></ul>
    <h3>Electrode insertion</h3><ul><li>Click and drag to aim the lead; holding the button keeps it steady. Scroll with two fingers on a trackpad (or the mouse wheel) to advance or withdraw, or hold <kbd>W</kbd>/<kbd>S</kbd>. Pinch or <kbd>Ctrl</kbd> + scroll to zoom. <kbd>Space</kbd> advances a stylet array off its stylet.</li></ul>
    <h3>Anatomy</h3><ul><li><b>Customise</b> (next to <b>Bone</b>) reshapes the specimen: pneumatisation, Körner's septum, sigmoid, tegmen, facial recess, facial nerve and jugular bulb, or a teaching preset. The link it gives opens the same bone for anyone.</li></ul>
   </section>
@@ -318,6 +321,7 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
    <h3>Drill</h3><ul>
     <li>Touch and hold to drill. The burr sits just above your fingertip so you can see it; slide your finger to sweep.</li>
     <li>Choose the burr, size and speed at the top.</li>
+    <li>Translabyrinthine IAM dissection and lateral temporal bone resection add tools under the exercise goal: a dura hook, a nerve stimulator, an incus hook and the osteotome.</li>
     <li>Inside the facial recess the burr tilts to reach the bone under your finger. <b>Skip to an open facial recess</b>, under the exercise goal, starts with the recess already open.</li>
     <li>Electrode insertion: one finger moves the lead into line and holds it; a second finger slides up to advance and down to withdraw. Zoom with <b>＋</b>/<b>−</b>, or turn on <b>Move</b> for the usual two-finger view gestures.</li></ul>
    <h3>Microscope</h3><ul>
@@ -361,14 +365,18 @@ const S={
  14:{n:'Internal auditory canal',s:'internal auditory canal',g:'iac',col:[.90,.84,.62],tint:[.90,.84,.66,.6],hi:[.7,1,.3],rng:3},
  15:{n:'Malleus',s:'malleus',g:'oss',col:[.90,.85,.72],tint:[0,0,0,0],hi:[1,.55,.1],rng:2.5},
  16:{n:'Incus',s:'incus',g:'oss',col:[.90,.85,.72],tint:[0,0,0,0],hi:[1,.55,.1],rng:2.5},
- 17:{n:'Stapes',s:'stapes',g:'oss',col:[.90,.85,.72],tint:[0,0,0,0],hi:[1,.55,.1],rng:2.5}};
-const GROUPS=[['sig','Sigmoid / jugular bulb'],['dura','Tegmen / dura'],['fn','Facial nerve'],['ct','Chorda tympani'],['lab','Labyrinth (canals)'],['coch','Cochlea'],['oss','Ossicles'],['ica','Carotid'],['iac','IAC']];
-const LEG=[['#ffdb1a','Facial nerve'],['#ffff8c','Chorda tympani'],['#4080ff','Sigmoid / jugular bulb'],['#ff59cc','Dura (tegmen, posterior fossa)'],['#1ae6ff','Semicircular canals, vestibule'],['#33ff80','Cochlea'],['#ff8c1a','Ossicles'],['#ff1a26','Carotid'],['#b3ff4d','IAC']];
+ 17:{n:'Stapes',s:'stapes',g:'oss',col:[.90,.85,.72],tint:[0,0,0,0],hi:[1,.55,.1],rng:2.5},
+ 18:{n:'Facial nerve (in the IAM)',s:'facial nerve',g:'fn',col:[.96,.86,.78],tint:[.97,.72,.66,.85],hi:[1,.86,.1],rng:3},
+ 19:{n:'Cochlear nerve',s:'cochlear nerve',g:'viii',col:[.93,.91,.85],tint:[.90,.88,.82,.6],hi:[.2,1,.5],rng:2},
+ 20:{n:'Superior vestibular nerve',s:'superior vestibular nerve',g:'viii',col:[.92,.91,.87],tint:[.88,.88,.84,.6],hi:[.45,.8,1],rng:2},
+ 21:{n:'Inferior vestibular nerve',s:'inferior vestibular nerve',g:'viii',col:[.92,.91,.87],tint:[.88,.88,.84,.6],hi:[.45,.8,1],rng:2}};
+const GROUPS=[['sig','Sigmoid / jugular bulb'],['dura','Tegmen / dura'],['fn','Facial nerve'],['ct','Chorda tympani'],['lab','Labyrinth (canals)'],['coch','Cochlea'],['oss','Ossicles'],['ica','Carotid'],['iac','IAC'],['viii','Cochlear and vestibular nerves']];
+const LEG=[['#ffdb1a','Facial nerve'],['#ffff8c','Chorda tympani'],['#4080ff','Sigmoid / jugular bulb'],['#ff59cc','Dura (tegmen, posterior fossa)'],['#1ae6ff','Semicircular canals, vestibule'],['#33ff80','Cochlea'],['#ff8c1a','Ossicles'],['#ff1a26','Carotid'],['#b3ff4d','IAC'],['#73ccff','Cochlear and vestibular nerves']];
 /* contact rules: sev 1 minor .. 5 critical. exp = message for a light diamond touch (exposure), inj = injury */
 const RULE={dura:{exp:'exposed',inj:'torn — CSF leak risk',sev:3,diamondOk:true},sig:{exp:'exposed',inj:'torn — venous bleeding',sev:4,bleed:1,diamondOk:true},
  ica:{inj:'injured — catastrophic haemorrhage: pack and call for help',sev:5,bleed:2},fn:{exp:'exposed (sheath visible)',inj:'injured — risk of facial palsy',sev:5,diamondOk:true},
  ct:{inj:'injured — taste disturbance',sev:2},lab:{inj:'opened — risk of hearing loss and vertigo',sev:3},coch:{inj:'opened — risk of hearing loss',sev:3},
- iac:{inj:'opened — CSF leak, risk to the VII/VIII nerves',sev:4},oss:{inj:'touched with a spinning burr — risk of sensorineural hearing loss',sev:3}};
+ iac:{inj:'opened — CSF leak, risk to the VII/VIII nerves',sev:4},viii:{exp:'touched',inj:'stretched',sev:2,diamondOk:true},oss:{inj:'touched with a spinning burr — risk of sensorineural hearing loss',sev:3}};
 /* ---------------- state ---------------- */
 let occ,sd8,sid,zone,rem,remPre,coarse,CX,CY,CZ;
 const st={cine:true,ex:0,btype:0,bsizeI:2,rpm:60,irr:true,suc:true,hi:false,guide:false,stereo:0,touchMove:false,
@@ -393,7 +401,7 @@ function tbCustom(occ,sd8,sid,zone,M,OV,seed,dbg){
  const pick=(k,ps)=>{const r=rng(k)();let c=0;for(let i=0;i<ps.length;i++){c+=ps[i];if(r<c)return i}return ps.length-1};
  const F=TB_FIELDS,V={};F.forEach((f,k)=>{V[f.k]=OV[f.k]!==undefined?OV[f.k]:pick(k+1,f.p)});
  const info={set:V,notes:{}};
- const PROT=new Uint8Array(32);for(const k of[5,6,7,8,9,10,11,12,13,14,15,16,17])PROT[k]=1;
+ const PROT=new Uint8Array(32);for(const k of[5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21])PROT[k]=1;
  const nb=[1,-1,NX,-NX,NXY,-NXY];
  const inner=i=>{const x=i%NX,y=((i/NX)|0)%NY,z=(i/NXY)|0;return x>0&&y>0&&z>0&&x<NX-1&&y<NY-1&&z<NZ-1};
  const bfs=(seedTest,passTest,K)=>{const d=new Uint8Array(N).fill(255);let q=[];for(let i=0;i<N;i++)if(seedTest(i)){d[i]=0;q.push(i)}
@@ -580,8 +588,9 @@ async function loadVolume(){
  $('#lbar').style.width='70%';
  occ=buf.subarray(0,N);sd8=buf.subarray(N,2*N);sid=buf.subarray(2*N,3*N);zone=buf.subarray(3*N,4*N);
  rem=new Uint8Array(N);remPre=new Uint8Array(N);
+ iamBuild();
  PRIS={occ:occ.slice(),sd8:sd8.slice(),sid:sid.slice(),zone:zone.slice(),meta:JSON.stringify({probes:META.probes,frCen:META.frCen,coch:META.coch,landmarks:META.landmarks,sigLine:META.sigLine})};
- deriveVolume();
+ deriveVolume();advBaseTake();
  $('#lbar').style.width='90%';
 }
 let PRIS=null;
@@ -666,10 +675,10 @@ uniform sampler3D uOcc,uSd,uRem,uZone,uCoarse,uOccS;
 uniform vec3 uOrg,uDim;uniform float uSp;
 uniform vec3 uE,uF,uR,uU;uniform float uHalf,uEyeOff;
 uniform vec4 uVp;uniform vec2 uRes;
-uniform vec3 uBurr,uShaft;uniform float uBurrR,uBurrOn,uBurrType,uSpin,uShowBurr;
+uniform vec3 uBurr,uShaft;uniform float uBurrR,uBurrOn,uBurrType,uSpin,uShowBurr,uTool;
 uniform float uHi,uGuide,uWet,uWater,uDust,uTime,uDepth0;uniform ivec2 uGZ;
 uniform vec4 uBlood;uniform vec4 uInj[8];uniform int uNInj;
-uniform vec3 uCol[18];uniform vec4 uTint[18];uniform vec4 uHiC[18];
+uniform vec3 uCol[24];uniform vec4 uTint[24];uniform vec4 uHiC[24];
 uniform float uCine;
 uniform vec4 uEl[24];uniform int uNEl;uniform vec4 uFc[4];uniform vec4 uHole;
 in vec2 vUv;out vec4 o;
@@ -717,11 +726,11 @@ void main(){
  }
  if(hit&&!face){float a=t-h,b=t;for(int k=0;k<6;k++){float m=(a+b)*.5;if(field(ro+rd*m)>.5)b=m;else a=m;}t=b;}
  // burr: head sphere + neck + shank
- float tb=-1.;int bp=0;vec3 shA=uBurr+uShaft*(uBurrR*.6),shB=uBurr+uShaft*7.,shC=uBurr+uShaft*70.;
+ float tb=-1.;int bp=0;float nr2=uTool>.5?.12:.42,nr3=uTool>.5?.42:1.17;vec3 shA=uBurr+uShaft*(uBurrR*.6),shB=uBurr+uShaft*(uTool>.5?16.:7.),shC=uBurr+uShaft*70.;
  if(uShowBurr>.5){
   float t1=sph(ro,rd,uBurr,uBurrR);if(t1>0.){tb=t1;bp=1;}
-  float t2=capI(ro,rd,shA,shB,.42);if(t2>0.&&(tb<0.||t2<tb)){tb=t2;bp=2;}
-  float t3=capI(ro,rd,shB,shC,1.17);if(t3>0.&&(tb<0.||t3<tb)){tb=t3;bp=3;}
+  float t2=capI(ro,rd,shA,shB,nr2);if(t2>0.&&(tb<0.||t2<tb)){tb=t2;bp=2;}
+  float t3=capI(ro,rd,shB,shC,nr3);if(t3>0.&&(tb<0.||t3<tb)){tb=t3;bp=3;}
  }
  // electrode array (silicone, platinum contacts, marker rib) and the forceps holding it
  float te=-1.;int ek=-1;
@@ -740,11 +749,12 @@ void main(){
   col*=light;o=vec4(tone(col),1);return;
  }
  if(tb>0.&&(!hit||tb<t)){
-  vec3 p=ro+rd*tb;vec3 n=bp==1?normalize(p-uBurr):bp==2?capN(p,shA,shB,.42):capN(p,shB,shC,1.17);
+  vec3 p=ro+rd*tb;vec3 n=bp==1?normalize(p-uBurr):bp==2?capN(p,shA,shB,nr2):capN(p,shB,shC,nr3);
   vec3 ax=uShaft;vec3 rel=p-uBurr;vec3 a1=normalize(cross(ax,vec3(.3,.5,.8))),a2=cross(ax,a1);float phi=atan(dot(rel,a2),dot(rel,a1));
   float dif=max(dot(n,-rd),0.),spec=pow(max(dot(reflect(rd,n),-rd),0.),50.);
   vec3 base;
-  if(bp==1){
+  if(bp==1&&uTool>.5){base=uTool>1.5?vec3(.86,.70,.38):vec3(.80,.81,.84);spec*=1.4;}
+  else if(bp==1){
    if(uBurrType<.5){float fl=.5+.5*sin(phi*8.+dot(rel,ax)*3.+uSpin);float blur=uBurrOn;base=mix(vec3(.55,.56,.58)+.35*fl,vec3(.72,.73,.75),blur);spec*=1.6-blur*.6;}
    else{float g=h13(floor(p*28.)+floor(uSpin*.3)*uBurrOn);base=vec3(.42,.43,.44)+.25*g*(1.-uBurrOn*.7);spec*=.5;}
   }else base=bp==2?vec3(.70,.71,.73):vec3(.62,.63,.66);
@@ -867,7 +877,7 @@ function initGL(){
  TX.occS=mk(6,gl.RED,gl.R8,NX,NY,NZ,occS,true);
  gl.uniform1i(U.uOcc,0);gl.uniform1i(U.uSd,1);gl.uniform1i(U.uRem,2);gl.uniform1i(U.uZone,3);gl.uniform1i(U.uCoarse,4);gl.uniform1i(U.uOccS,6);
  gl.uniform3f(U.uOrg,...ORG);gl.uniform3f(U.uDim,NX,NY,NZ);gl.uniform1f(U.uSp,SP);
- const col=new Float32Array(54),tint=new Float32Array(72),hic=new Float32Array(72);
+ const col=new Float32Array(72),tint=new Float32Array(96),hic=new Float32Array(96);
  for(const k in S){const s=S[k],i=+k;col.set(s.col,3*i);tint.set(s.tint,4*i);hic.set([...s.hi,s.rng],4*i)}
  gl.uniform3fv(U.uCol,col);gl.uniform4fv(U.uTint,tint);gl.uniform4fv(U.uHiC,hic);
 }
@@ -889,7 +899,7 @@ function draw(){
  gl.uniform3f(U.uE,...B.E);gl.uniform3f(U.uF,...B.F);gl.uniform3f(U.uR,...B.R);gl.uniform3f(U.uU,...B.U);gl.uniform1f(U.uHalf,B.half);
  const b=st.burr,r=BURRS[st.btype][st.bsizeI]/2;
  gl.uniform1f(U.uShowBurr,b.vis&&b.p?1:0);if(b.p){gl.uniform3f(U.uBurr,...b.p);gl.uniform3f(U.uShaft,...(b.shaftS||b.shaft||shaftDir(B)))}
- gl.uniform1f(U.uBurrR,r);gl.uniform1f(U.uBurrOn,b.on?1:0);gl.uniform1f(U.uBurrType,st.btype);gl.uniform1f(U.uSpin,performance.now()*.05*st.rpm/60);
+ const tl=!!(st.atool&&st.atool!=='dr'&&ADV_TOOLS[EX[st.ex].id]);gl.uniform1f(U.uBurrR,tl?.16:r);gl.uniform1f(U.uTool,tl?(st.atool==='stim'?2:1):0);gl.uniform1f(U.uBurrOn,b.on?1:0);gl.uniform1f(U.uBurrType,st.btype);gl.uniform1f(U.uSpin,performance.now()*.05*st.rpm/60);
  gl.uniform1f(U.uHi,st.hi?1:0);gl.uniform1f(U.uGuide,st.guide?1:0);const gz=EX[st.ex].gz;gl.uniform2i(U.uGZ,gz[0],gz[1]);
  gl.uniform1f(U.uWet,st.irr?1:Math.min(1,st.water*2));gl.uniform1f(U.uWater,Math.max(0,st.water-.25)/.75);gl.uniform1f(U.uDust,st.dust);gl.uniform1f(U.uTime,performance.now()/1000);
  gl.uniform4f(U.uBlood,...st.bloodP,st.blood);gl.uniform1f(U.uDepth0,st.depth0||WD-12);
@@ -1342,7 +1352,7 @@ function ciWire(){
  $('#ciRoute').onchange=e=>{const v=e.target.value;ciAsk('Change the opening? The insertion and any extra drilling will be cleared.',()=>{CI.route=v;startExercise(st.ex,false)})};
  $('#ciTool').querySelectorAll('button').forEach(b=>b.onclick=()=>ciSetTool(b.dataset.v));
  $('#ciAos').onclick=ciAos;$('#ciDone').onclick=()=>{if(CI.sim&&CI.sim.fIn>0)ciReport();else alertMsg('Insert the array first: hold the lead and advance it (second finger, two-finger scroll, or W).','amber')};
- $('#frBtn').onclick=()=>{const cur=EX[st.ex].id;if(st.openFR&&(cur==='coch'||cur==='ci'))frRestart(false,st.ex);else frSkip()};
+ $('#osteoBtn').onclick=osteotome;$('#frBtn').onclick=()=>{const cur=EX[st.ex].id;if(st.openFR&&(cur==='coch'||cur==='ci'))frRestart(false,st.ex);else frSkip()};
  $('#ciRl').onclick=()=>ciRoll(-15);$('#ciRr').onclick=()=>ciRoll(15);
  const pad=$('#ciPad');const pp=e=>{const r=pad.getBoundingClientRect();ciPadSet(e.clientX-r.left,e.clientY-r.top)};
  pad.addEventListener('pointerdown',e=>{e.preventDefault();CI.padDrag=true;try{pad.setPointerCapture(e.pointerId)}catch(_){}pp(e)});
@@ -1411,7 +1421,7 @@ const FR_ANG=(()=>{const a=[[0,0]];for(const [tilt,n] of [[8,8],[16,12],[24,14],
 // inside the recess a surgeon tilts the handpiece to reach what they are looking at: try approach angles around the line of sight
 // and keep the one that brings the burr closest to the point under the pointer (smallest tilt when several reach it)
 function recessAim(ray,r,px,py){
- if(EX[st.ex].id==='lab')return null;   // the labyrinthectomy is drilled with the usual straight burr
+ if(EX[st.ex].id==='lab'||EX[st.ex].id==='tlab')return null;   // the labyrinthectomy is drilled with the usual straight burr
  const th=castRay(ray.o,ray.d);if(th<0)return null;const P=add(ray.o,sc(ray.d,th));if(!inRecessZone(P))return null;
  const b=st.burr,cache=b.aim;
  const still=!!cache&&cache.res&&Math.hypot(px-cache.px,py-cache.py)<=2.5&&cache.r===r;   // pointer held in one place
@@ -1450,9 +1460,304 @@ function frRestart(open,i){const go=()=>{st.openFR=open;startExercise(i,false);i
  if(st.vol>50&&st.running){$('#askT').textContent=(open?'Skip to an open facial recess?':'Go back to the standard recess?')+' Your drilling in this exercise will be cleared.';$('#ask').hidden=false;
   $('#askYes').onclick=()=>{$('#ask').hidden=true;go()};$('#askNo').onclick=()=>{$('#ask').hidden=true}}else go()}
 function frSkip(){const cur=EX[st.ex].id;frRestart(true,cur==='coch'||cur==='ci'?st.ex:EX.findIndex(e=>e.id==='ci'))}
-function frPanel(){const cur=EX[st.ex].id,open=st.openFR&&(cur==='coch'||cur==='ci');const b=$('#frBtn');if(!b)return;
+function frPanel(){const cur=EX[st.ex].id,open=st.openFR&&(cur==='coch'||cur==='ci');const b=$('#frBtn');if(!b)return;b.parentNode.hidden=cur==='tlab'||cur==='ltbr';
  b.textContent=open?'Drill the recess yourself':'Skip to an open facial recess';b.title=open?'Start again with the standard, narrower recess':'Skip ahead: mastoidectomy and a wide posterior tympanotomy done, ready for a cochleostomy or electrode insertion';
  $('#frNote').textContent=open?'Recess opened for you, with thin bone left over the facial nerve and chorda.':''}
+/* ============ Advanced exercises: translabyrinthine IAM dissection and lateral temporal bone resection ============
+   Structures an exercise takes away (the labyrinth, the dura of the IAM, the incus and malleus, the chorda) are removed from
+   the structure arrays (sd8, sid) and the signed distance is recomputed around them; the base arrays come back when another
+   exercise starts. The IAM's contents (dura, the four nerves, the transverse crest and Bill's bar) are modelled once, at load,
+   from standard anatomy placed in the specimen's own canal: the specimen labels only the canal as a whole. */
+const ADV={cache:{},pend:[],pendT:0,wasDown:false,msgT:0,gone:new Set(),fnT:0,cutT:0};
+let SBASE=null,ZBASE=null;
+function advBaseTake(){SBASE={sd8:sd8.slice(),sid:sid.slice()};ZBASE=zone.slice();st.sMod=false;st.zMod=false;ADV.cache={}}
+function advBaseRestore(){
+ if(st.sMod&&SBASE){sd8.set(SBASE.sd8);sid.set(SBASE.sid);uploadSdBox(0,0,0,NX-1,NY-1,NZ-1);st.sMod=false}
+ if(st.zMod&&ZBASE){zone.set(ZBASE);uploadZone();st.zMod=false}
+ ADV.gone=new Set();ADV.pend=[]}
+function uploadSdBox(x0,y0,z0,x1,y1,z1){if(!TX.sd)return;
+ x0=Math.max(0,x0);y0=Math.max(0,y0);z0=Math.max(0,z0);x1=Math.min(NX-1,x1);y1=Math.min(NY-1,y1);z1=Math.min(NZ-1,z1);if(x1<x0||y1<y0||z1<z0)return;
+ const w=x1-x0+1,h=y1-y0+1,d=z1-z0+1,buf=new Uint8Array(2*w*h*d);let k=0;
+ for(let z=z0;z<=z1;z++)for(let y=y0;y<=y1;y++){let i=vi(x0,y,z);for(let x=0;x<w;x++,i++){buf[k++]=sd8[i];buf[k++]=sid[i]}}
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_3D,TX.sd);gl.texSubImage3D(gl.TEXTURE_3D,0,x0,y0,z0,w,h,d,gl.RG,gl.UNSIGNED_BYTE,buf);st.dirty=true}
+function uploadZone(){if(!TX.zone)return;gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_3D,TX.zone);gl.texSubImage3D(gl.TEXTURE_3D,0,0,0,0,NX,NY,NZ,gl.RED,gl.UNSIGNED_BYTE,zone);st.dirty=true}
+const vpos=i=>[ORG[0]+(i%NX)*SP,ORG[1]+(((i/NX)|0)%NY)*SP,ORG[2]+((i/NXY)|0)*SP];
+const vox=p=>[Math.round((p[0]-ORG[0])/SP),Math.round((p[1]-ORG[1])/SP),Math.round((p[2]-ORG[2])/SP)];
+/* nearest-seed distance transform on a W x H x D box: raster scans over the 26-neighbourhood carry the coordinates of the nearest
+   seed voxel (sx = -1 where there is none) */
+function nsEDT(W,H,D,seed,rounds){const n=W*H*D,WH=W*H,sx=new Int16Array(n).fill(-1),sy=new Int16Array(n),sz=new Int16Array(n);
+ for(let j=0;j<n;j++)if(seed[j]){sx[j]=j%W;sy[j]=((j/W)|0)%H;sz[j]=(j/WH)|0}
+ const mk=fw=>{const a=[];for(let dz=-1;dz<=1;dz++)for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy&&!dz)continue;const before=dz<0||(dz===0&&(dy<0||(dy===0&&dx<0)));if(before===fw)a.push(dx,dy,dz)}return new Int8Array(a)};
+ const OF=mk(true),OB=mk(false);
+ const pass=(fw,O)=>{const m=O.length;for(let zz=0;zz<D;zz++){const z=fw?zz:D-1-zz;for(let yy=0;yy<H;yy++){const y=fw?yy:H-1-yy;for(let xx=0;xx<W;xx++){const x=fw?xx:W-1-xx;const j=x+y*W+z*WH;
+   let bx=sx[j],by=sy[j],bz=sz[j];let bd=bx<0?1e9:(x-bx)*(x-bx)+(y-by)*(y-by)+(z-bz)*(z-bz);if(bd===0)continue;
+   for(let o=0;o<m;o+=3){const X=x+O[o],Y=y+O[o+1],Z=z+O[o+2];if(X<0||Y<0||Z<0||X>=W||Y>=H||Z>=D)continue;const k=X+Y*W+Z*WH,cx=sx[k];if(cx<0)continue;const cy=sy[k],cz=sz[k];
+    const dd=(x-cx)*(x-cx)+(y-cy)*(y-cy)+(z-cz)*(z-cz);if(dd<bd){bd=dd;bx=cx;by=cy;bz=cz}}
+   sx[j]=bx;sy[j]=by;sz[j]=bz}}}};
+ for(let r=0;r<(rounds||1);r++){pass(true,OF);pass(false,OB)}pass(true,OF);return {sx,sy,sz}}
+/* recompute the signed distance (mm) and nearest structure id inside [x0..x1]x[y0..y1]x[z0..z1] from which voxels are inside a
+   structure (sd8 < SD0). Seeds are looked for 3.5 mm beyond the box. inside: also recompute the depth of voxels inside structures
+   (needed where a structure lost part of itself); mask(i): only write voxels it accepts */
+function sdRecompute(x0,y0,z0,x1,y1,z1,o){o=o||{};
+ x0=Math.max(0,x0);y0=Math.max(0,y0);z0=Math.max(0,z0);x1=Math.min(NX-1,x1);y1=Math.min(NY-1,y1);z1=Math.min(NZ-1,z1);if(x1<x0||y1<y0||z1<z0)return;
+ const M=14,X0=Math.max(0,x0-M),Y0=Math.max(0,y0-M),Z0=Math.max(0,z0-M),X1=Math.min(NX-1,x1+M),Y1=Math.min(NY-1,y1+M),Z1=Math.min(NZ-1,z1+M);
+ const W=X1-X0+1,H=Y1-Y0+1,D=Z1-Z0+1,n=W*H*D,WH=W*H,ins=new Uint8Array(n);
+ for(let z=0;z<D;z++)for(let y=0;y<H;y++){let i=vi(X0,Y0+y,Z0+z),j=y*W+z*WH;for(let x=0;x<W;x++,i++,j++)if(sd8[i]<SD0)ins[j]=sid[i]||255}
+ const A=nsEDT(W,H,D,ins,o.rounds||1);let B=null;
+ if(o.inside){const out=new Uint8Array(n);for(let j=0;j<n;j++)out[j]=ins[j]?0:1;B=nsEDT(W,H,D,out,1)}
+ for(let z=z0;z<=z1;z++)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=vi(x,y,z);if(o.mask&&!o.mask(i))continue;
+  const lx=x-X0,ly=y-Y0,lz=z-Z0,j=lx+ly*W+lz*WH;
+  if(ins[j]){if(!B)continue;const cx=B.sx[j];const d=cx<0?8:Math.sqrt((lx-cx)**2+(ly-B.sy[j])**2+(lz-B.sz[j])**2);
+   sd8[i]=Math.min(SD0-1,Math.max(0,Math.round((-(d-.5)*SP-SDLO)/SDS)));sid[i]=ins[j]===255?0:ins[j];continue}
+  const cx=A.sx[j],old=sd8[i]*SDS+SDLO,oid=sid[i],ok=!ADV.gone.has(oid);let sd,id;
+  if(cx<0){sd=Math.max(M*SP,old);id=ok?oid:0}   // nothing within 3.5 mm
+  else{const d=Math.sqrt((lx-cx)**2+(ly-A.sy[j])**2+(lz-A.sz[j])**2);sd=(d-.5)*SP;id=ins[cx+A.sy[j]*W+A.sz[j]*WH];
+   if(d>M&&ok&&old>=M*SP&&old<sd){sd=old;id=oid}}   // a nearer structure may lie beyond the search box
+  sd8[i]=Math.max(SD0,Math.min(255,Math.round((sd-SDLO)/SDS)));sid[i]=id===255?0:id}
+ uploadSdBox(x0,y0,z0,x1,y1,z1)}
+/* take structure voxels for which test(i) is true out of the arrays, then recompute the distances around them */
+function sRemove(test,x0,y0,z0,x1,y1,z1,o){o=o||{};x0=Math.max(0,x0);y0=Math.max(0,y0);z0=Math.max(0,z0);x1=Math.min(NX-1,x1);y1=Math.min(NY-1,y1);z1=Math.min(NZ-1,z1);let n=0;
+ for(let z=z0;z<=z1;z++)for(let y=y0;y<=y1;y++){let i=vi(x0,y,z);for(let x=x0;x<=x1;x++,i++){if(sd8[i]<SD0&&test(i)){sd8[i]=SD0+2;sid[i]=0;n++}}}
+ if(n){const e=o.expand===undefined?8:o.expand;sdRecompute(x0-e,y0-e,z0-e,x1+e,y1+e,z1+e,{inside:o.inside,rounds:o.rounds});st.sMod=true}return n}
+function structBox(ids){const b=[NX,NY,NZ,-1,-1,-1];for(let z=0;z<NZ;z++)for(let y=0;y<NY;y++){let i=vi(0,y,z);for(let x=0;x<NX;x++,i++){if(sd8[i]<SD0&&ids.includes(sid[i])){if(x<b[0])b[0]=x;if(x>b[3])b[3]=x;if(y<b[1])b[1]=y;if(y>b[4])b[4]=y;if(z<b[2])b[2]=z;if(z>b[5])b[5]=z}}}return b[3]<0?null:b}
+function sRemoveIds(ids,expand){const b=structBox(ids);if(!b)return 0;ids.forEach(k=>ADV.gone.add(k));return sRemove(i=>ids.includes(sid[i]),b[0],b[1],b[2],b[3],b[4],b[5],{expand:expand===undefined?10:expand})}
+
+/* ---------------- the internal auditory meatus: dura, nerves, crests ---------------- */
+const IAM={ok:false};
+function iamBuild(){
+ IAM.ok=false;META.probes.iac=[];META.probes.fund=[];
+ const L=[];const bx=[NX,NY,NZ,-1,-1,-1];
+ for(let z=0;z<NZ;z++)for(let y=0;y<NY;y++){let i=vi(0,y,z);for(let x=0;x<NX;x++,i++){if(sid[i]===14&&sd8[i]<SD0){L.push(i);if(x<bx[0])bx[0]=x;if(x>bx[3])bx[3]=x;if(y<bx[1])bx[1]=y;if(y>bx[4])bx[4]=y;if(z<bx[2])bx[2]=z;if(z>bx[5])bx[5]=z}}}
+ if(L.length<400)return;
+ const inC=new Uint8Array(N);for(const i of L)inC[i]=1;
+ let c=[0,0,0];for(const i of L){const p=vpos(i);c[0]+=p[0];c[1]+=p[1];c[2]+=p[2]}c=c.map(v=>v/L.length);
+ const C=[[0,0,0],[0,0,0],[0,0,0]];for(const i of L){const p=vpos(i),d=[p[0]-c[0],p[1]-c[1],p[2]-c[2]];for(let r=0;r<3;r++)for(let q=0;q<3;q++)C[r][q]+=d[r]*d[q]}
+ let a=[1,0,0];for(let it=0;it<60;it++)a=nrm([0,1,2].map(r=>C[r][0]*a[0]+C[r][1]*a[1]+C[r][2]*a[2]));
+ // where the specimen's structures meet the canal
+ const N6=[1,-1,NX,-NX,NXY,-NXY],touch={};
+ for(const i of L)for(const o of N6){const j=i+o;if(j<0||j>=N)continue;if(sd8[j]<SD0&&sid[j]!==14){const k=sid[j],t=touch[k]||(touch[k]=[0,0,0,0]),p=vpos(j);t[0]+=p[0];t[1]+=p[1];t[2]+=p[2];t[3]++}}
+ const tc=ids=>{const s=[0,0,0];let n=0;for(const k of ids){const t=touch[k];if(t){s[0]+=t[0];s[1]+=t[1];s[2]+=t[2];n+=t[3]}}return n>=3?s.map(v=>v/n):null};
+ const lab=tc([8,9,10,11,12,13]);if(lab&&dot(sub(lab,c),a)<0)a=sc(a,-1);   // the axis points at the fundus
+ // centre line in 0.5 mm steps, with a frame (t along the canal, up superior, an anterior)
+ const sOf=i=>dot(sub(vpos(i),c),a);let s0=1e9,s1=-1e9;for(const i of L){const s=sOf(i);if(s<s0)s0=s;if(s>s1)s1=s}
+ const BW=.5,nb=Math.floor((s1-s0)/BW)+1,acc=[];for(let k=0;k<nb;k++)acc.push([0,0,0,0]);
+ for(const i of L){const k=Math.min(nb-1,Math.floor((sOf(i)-s0)/BW)),p=vpos(i),q=acc[k];q[0]+=p[0];q[1]+=p[1];q[2]+=p[2];q[3]++}
+ let cl=[];for(let k=0;k<nb;k++){const q=acc[k];if(q[3]<3)continue;cl.push({s:s0+(k+.5)*BW,p:[q[0]/q[3],q[1]/q[3],q[2]/q[3]],r:Math.sqrt(q[3]*SP**3/BW/Math.PI)})}
+ if(cl.length<6)return;
+ cl=cl.map((e,k)=>{const A=cl[Math.max(0,k-1)],B2=cl[Math.min(cl.length-1,k+1)];return {s:e.s,r:e.r,p:[0,1,2].map(j=>(A.p[j]+2*e.p[j]+B2.p[j])/4)}});
+ for(let k=0;k<cl.length;k++){const A=cl[Math.max(0,k-1)],B2=cl[Math.min(cl.length-1,k+1)];const t=nrm(sub(B2.p,A.p));const up=nrm(sub([0,0,1],sc(t,t[2])));let an=nrm(cross(up,t));if(an[1]<0)an=sc(an,-1);Object.assign(cl[k],{t,up,an})}
+ const idx=new Int16Array(nb);for(let k=0,m=0;k<nb;k++){const s=s0+(k+.5)*BW;while(m<cl.length-1&&Math.abs(cl[m+1].s-s)<=Math.abs(cl[m].s-s))m++;idx[k]=m}
+ const binOf=s=>idx[Math.max(0,Math.min(nb-1,Math.floor((s-s0)/BW)))];
+ let km=0;cl.forEach((e,k)=>{if(e.r>cl[km].r)km=k});const rmax=cl[km].r;let kT=cl.length-1;for(let k=km;k<cl.length;k++){if(cl[k].r<.85*rmax){kT=k;break}}
+ const sT=cl[kT].s,kTip=cl.length-1;
+ // the four nerves: facial (anterior superior), cochlear (anterior inferior), inferior vestibular (posterior inferior),
+ // superior vestibular (posterior superior), each running to where it leaves the fundus in this specimen
+ const dirAt=(E,ang)=>add(sc(E.up,Math.cos(ang*D2R)),sc(E.an,Math.sin(ang*D2R)));
+ const exitOr=(e,ang,k)=>e||add(cl[k].p,sc(dirAt(cl[k],ang),cl[k].r*.9));
+ const NV=[{id:18,ang:45,r:.55,e:exitOr(tc([6]),45,Math.min(kTip,kT+2))},{id:19,ang:135,r:.65,e:exitOr(tc([12,13]),135,kT)},
+  {id:21,ang:225,r:.45,e:exitOr(tc([11,9]),225,Math.min(kTip,kT+3))},{id:20,ang:315,r:.5,e:exitOr(tc([10,8]),315,kTip)}];
+ // at the fundus the nerves taper and part, above and below the transverse crest and either side of Bill's bar
+ const sTip=cl[kTip].s,fz=s=>Math.max(0,Math.min(1,(s-(sT-1.6))/1.0)),taper=s=>1-.35*Math.max(0,Math.min(1,(s-sT)/Math.max(.5,sTip-sT)));
+ for(const nv of NV){const sE=dot(sub(nv.e,c),a),pts=[],rs=[];const su=Math.sign(Math.cos(nv.ang*D2R)),sv=Math.sign(Math.sin(nv.ang*D2R));
+  for(const E of cl){if(E.s>sE-.6)break;const ri=Math.max(.3,E.r-.5),r=nv.r*taper(E.s),off=Math.max(.3,Math.min(ri-r-.08,.45*ri+.15));
+   const ud=off*Math.cos(nv.ang*D2R),vd=off*Math.sin(nv.ang*D2R),uf=su*Math.max(.2+r,.45*ri),vf=sv*Math.max(.18+r,.42*ri),w=fz(E.s);
+   pts.push(add(E.p,add(sc(E.up,ud+(uf-ud)*w),sc(E.an,vd+(vf-vd)*w))));rs.push(r)}
+  const kE=binOf(sE),pin=add(nv.e,sc(nrm(sub(cl[kE].p,nv.e)),.2));if(!pts.length){pts.push(add(cl[0].p,sc(dirAt(cl[0],nv.ang),.5)));rs.push(nv.r)}
+  pts.push(pin);rs.push(nv.r*taper(sE));nv.pts=pts;nv.rs=rs}
+ const nerveAt=p=>{let best=0,bq=1;for(const nv of NV){let q=1e9;for(let k=0;k+1<nv.pts.length;k++){const A=nv.pts[k],B2=nv.pts[k+1],ab=sub(B2,A),ap=sub(p,A);
+    const t=Math.max(0,Math.min(1,dot(ap,ab)/Math.max(1e-9,dot(ab,ab)))),qq=add(A,sc(ab,t)),r=nv.rs[k]+(nv.rs[k+1]-nv.rs[k])*t;
+    const v=Math.hypot(p[0]-qq[0],p[1]-qq[1],p[2]-qq[2])/r;if(v<q)q=v}if(q<bq){bq=q;best=nv.id}}return best};
+ // classify the canal's voxels: dura (its outer 0.5 mm; at the fundus the crests take its inner half), nerves, crest bone, or fluid
+ const SH=Math.round((-.5-SDLO)/SDS),SHo=Math.round((-.25-SDLO)/SDS),post=[],fundD=[],postS=[],inner=new Set();let crestN=0;
+ for(const i of L){const p=vpos(i),s=dot(sub(p,c),a),E=cl[binOf(s)],d=sub(p,E.p),u=dot(d,E.up),v=dot(d,E.an);
+  const shell=sd8[i]>=SH,outer=sd8[i]>=SHo,fund=s>=sT-1.2,nid=nerveAt(p);
+  if(nid&&(!shell||(fund&&!outer))){sid[i]=nid;sd8[i]=SD0-1;occ[i]=0;continue}
+  const crest=fund&&!outer&&((s>sT-1.0&&Math.abs(u)<.15)||(s>sT-.5&&u>.1&&Math.abs(v)<.13));
+  if(crest){sid[i]=0;sd8[i]=SD0+2;occ[i]=255;crestN++;continue}
+  if(shell){occ[i]=0;if(s>=sT)fundD.push(i);else{const ang=Math.atan2(v,u)/D2R;if(ang<-30&&ang>-150){post.push(i);postS.push(s)}}continue}
+  sid[i]=0;sd8[i]=SD0+2;occ[i]=0;inner.add(i)}
+ sdRecompute(bx[0]-1,bx[1]-1,bx[2]-1,bx[3]+1,bx[4]+1,bx[5]+1,{inside:true,rounds:2,mask:i=>inC[i]===1});
+ // progress of the dura opening: the posterior dura in 0.5 mm steps along the canal
+ const pb={};post.forEach((i,k)=>{const b=Math.floor((postS[k]-s0)/BW);(pb[b]=pb[b]||[]).push(i)});
+ const postBins=Object.values(pb).filter(B2=>B2.length>=4);
+ // probes on the canal's outer surface: its posterior, superior and inferior faces, and the fundus
+ const pI=[],pF=[];
+ for(const i of L){let edge=false;for(const o of N6){const j=i+o;if(j<0||j>=N||!inC[j]){edge=true;break}}if(!edge)continue;
+  const p=vpos(i),s=dot(sub(p,c),a),E=cl[binOf(s)],d=sub(p,E.p),rad=nrm(sub(d,sc(E.t,dot(d,E.t)))),ang=Math.atan2(dot(rad,E.an),dot(rad,E.up))/D2R;
+  const x=i%NX,y=((i/NX)|0)%NY,z=(i/NXY)|0,g=((x>>1)+(y>>1)+(z>>1));
+  if(s<sT-.3){if(ang>40&&ang<140)continue;if(g%3)continue;pI.push([x,y,z,Math.round(rad[0]*100),Math.round(rad[1]*100),Math.round(rad[2]*100)])}
+  else{if(ang>60&&ang<170)continue;if(g%2)continue;const nn=nrm(add(rad,sc(E.t,.8)));pF.push([x,y,z,Math.round(nn[0]*100),Math.round(nn[1]*100),Math.round(nn[2]*100)])}}
+ const thin=(A,n)=>A.length<=n?A:A.filter((_,k)=>Math.floor(k*n/A.length)!==Math.floor((k-1)*n/A.length));
+ META.probes.iac=thin(pI,110);META.probes.fund=thin(pF,40);
+ Object.assign(IAM,{ok:true,c,a,cl,kT,sT,post,postBins,fundD,inner,nerves:NV,fundP:cl[kT].p.slice(),crestN,bbox:bx})}
+
+/* ---------------- shared: tools ---------------- */
+const ADV_TOOLS={tlab:[['dr','Drill'],['hook','Dura hook'],['stim','Stimulator']],ltbr:[['dr','Drill'],['ihook','Incus hook'],['stim','Stimulator']]};
+const ADV_TN={hook:'dura hook',stim:'nerve stimulator',ihook:'incus hook'};
+function advPanel(){const id=EX[st.ex].id,T=ADV_TOOLS[id],row=$('#advRow');if(!row)return;row.hidden=!T;if(!T)return;
+ $('#advTool').innerHTML=T.map(([v,n])=>`<button data-v="${v}" aria-pressed="${st.atool===v}">${n}</button>`).join('');
+ $('#advTool').querySelectorAll('button').forEach(b=>b.onclick=()=>advSetTool(b.dataset.v));
+ const ob=$('#osteoBtn');ob.hidden=id!=='ltbr';ob.disabled=!!st.ltOut}
+function advSetTool(t){st.atool=t;const bar=$('#advTool');if(bar)bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===t));hudUpdate();st.dirty=true}
+function advKey(e){const T=ADV_TOOLS[EX[st.ex].id];if(!T||(e.key!=='t'&&e.key!=='T'))return false;const k=T.findIndex(q=>q[0]===st.atool);advSetTool(T[(k+1)%T.length][0]);return true}
+function advStart(i){const id=EX[i].id;st.atool='dr';Object.assign(st,{fnStim:false,fnHook:false,duraOpen:false,incusOut:false,stapesHook:false,stapesHit:false,chordaDiv:false,ltOut:false});ADV.pend=[];ADV.fnT=0;
+ if(id==='tlab')tlabStart();else if(id==='ltbr')ltbrStart()}
+/* the pointer works the tool: the tip sits on the surface under it */
+function advToolStep(dt,ray,B){const b=st.burr;b.tilt=0;b.shaft=null;b.wide=false;
+ const t=castRay(ray.o,ray.d);if(t<0){b.vis=false;b.on=false;return true}
+ const P=add(ray.o,sc(ray.d,t));b.p=add(P,sc(ray.d,-.17));b.vis=true;b.on=false;
+ {const tg=shaftDir(B);b.shaftS=b.shaftS?nrm(add(sc(b.shaftS,.7),sc(tg,.3))):tg}
+ const down=st.ptr.down&&st.drillable,press=down&&!ADV.wasDown;ADV.wasDown=down;const now=performance.now();
+ if(st.atool==='hook'){if(down)hookAt(P,now,dt);else if(ADV.pend.length)hookFlush()}
+ else if(st.atool==='stim'){if(press)stimAt(P)}
+ else if(st.atool==='ihook'){if(press)incusAt(P)}
+ return true}
+function advMsg(m,now){if(now>ADV.msgT){alertMsg(m,'amber');ADV.msgT=now+2600}}
+function stimAt(P){const v0=vox(P);let dF=9,idF=0;
+ for(let dz=-5;dz<=5;dz++)for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++){const x=v0[0]+dx,y=v0[1]+dy,z=v0[2]+dz;if(x<0||y<0||z<0||x>=NX||y>=NY||z>=NZ)continue;const i=vi(x,y,z);
+  if(sd8[i]<SD0&&(sid[i]===6||sid[i]===18)){const d=Math.max(0,Math.hypot(dx,dy,dz)-.5)*SP;if(d<dF){dF=d;idF=sid[i]}}}
+ const id=nearestId(P),s=sdAt(P);
+ if(dF<=.3){alertMsg('Facial nerve: brisk facial response at 0.05 mA','good');beep(700,.14);buzz([35]);if(idF===18)st.fnStim=true}
+ else if(dF<=1.0){alertMsg(`Facial response at 0.5 mA: the facial nerve is about ${dF.toFixed(1)} mm away`,'amber');beep(520,.1)}
+ else if(id>=19&&id<=21&&s<.3){alertMsg(`No facial response: this is the ${S[id].s}`,'amber');beep(300,.08)}
+ else{alertMsg('No facial response','amber');beep(300,.08)}
+ renderPanel()}
+
+/* ---------------- translabyrinthine IAM dissection ---------------- */
+function tlabStart(){
+ // the labyrinthectomy has been done: the canals and the vestibule are gone (cached after the first time on this bone)
+ const Cc=ADV.cache.tlab;
+ if(Cc){const b=Cc.b;let k=0;for(let z=b[2];z<=b[5];z++)for(let y=b[1];y<=b[4];y++){let i=vi(b[0],y,z);for(let x=b[0];x<=b[3];x++,i++){sd8[i]=Cc.s[k];sid[i]=Cc.d[k];k++}}
+  [8,9,10,11].forEach(k=>ADV.gone.add(k));uploadSdBox(b[0],b[1],b[2],b[3],b[4],b[5]);st.sMod=true}
+ else{const s0=structBox([8,9,10,11]);if(s0){const E=12;sRemoveIds([8,9,10,11],E);
+   const b=[Math.max(0,s0[0]-E),Math.max(0,s0[1]-E),Math.max(0,s0[2]-E),Math.min(NX-1,s0[3]+E),Math.min(NY-1,s0[4]+E),Math.min(NZ-1,s0[5]+E)];
+   const n=(b[3]-b[0]+1)*(b[4]-b[1]+1)*(b[5]-b[2]+1),S8=new Uint8Array(n),D8=new Uint8Array(n);let k=0;
+   for(let z=b[2];z<=b[5];z++)for(let y=b[1];y<=b[4];y++){let i=vi(b[0],y,z);for(let x=b[0];x<=b[3];x++,i++){S8[k]=sd8[i];D8[k]=sid[i];k++}}ADV.cache.tlab={b,s:S8,d:D8}}}
+ // Guide: the bone over the IAM's posterior, superior and inferior surfaces
+ if(IAM.ok){const b=IAM.bbox,m=8;
+  for(let z=Math.max(0,b[2]-m);z<=Math.min(NZ-1,b[5]+m);z++)for(let y=Math.max(0,b[1]-m);y<=Math.min(NY-1,b[4]+m);y++){let i=vi(Math.max(0,b[0]-m),y,z);
+   for(let x=Math.max(0,b[0]-m);x<=Math.min(NX-1,b[3]+m);x++,i++){if(occ[i]<60||sd8[i]<SD0||sid[i]!==14)continue;const sd=sd8[i]*SDS+SDLO;if(sd>1.6)continue;
+    const p=vpos(i),s=dot(sub(p,IAM.c),IAM.a),E=IAM.cl[Math.max(0,Math.min(IAM.cl.length-1,Math.round((s-IAM.cl[0].s)/.5)))],d=sub(p,E.p),ang=Math.atan2(dot(d,E.an),dot(d,E.up))/D2R;
+    if(ang>40&&ang<140&&s<IAM.sT)continue;zone[i]=16}}
+  st.zMod=true;uploadZone()}}
+function tlabCam(v){const o0=orient(v.yaw,v.pitch,VIEW_ROLL);if(!IAM.ok)return {T:(st.zc[14]||st.T0).slice(),...o0};
+ // look down the labyrinthectomy cavity at the IAM: of the directions within 55 degrees of the line from the mastoid cavity,
+ // the one that sees closest to the fundus, preferring the exercise's usual orientation
+ const T=IAM.cl[Math.max(0,IAM.kT-3)].p.slice(),from=st.zc[11]||st.zc[10]||st.T0,b0=nrm(sub(T,from));
+ const u0=nrm(cross(b0,Math.abs(b0[2])<.9?[0,0,1]:[1,0,0])),w0=cross(b0,u0);let best=null;
+ for(let ag=0;ag<=55;ag+=5){const n=ag?Math.max(8,Math.round(ag*.8)):1;for(let k=0;k<n;k++){const ph=k*2*Math.PI/n,Fc=ag?nrm(add(sc(b0,Math.cos(ag*D2R)),sc(add(sc(u0,Math.cos(ph)),sc(w0,Math.sin(ph))),Math.sin(ag*D2R)))):b0;
+   const t=castRay(sub(T,sc(Fc,WD)),Fc),seen=t<0?9:Math.min(9,Math.abs(WD-t)),s2=seen+.012*ag-.25*dot(Fc,o0.F);if(!best||s2<best.s)best={s:s2,F:Fc}}}
+ const F=best.F;
+ const axr=cross(o0.F,F),sn=Math.hypot(axr[0],axr[1],axr[2]);let R=o0.R,U=o0.U;if(sn>1e-6){const an=Math.atan2(sn,dot(o0.F,F)),k=sc(axr,1/sn);R=rodrigues(o0.R,k,an);U=rodrigues(o0.U,k,an)}
+ return {T,F,R:nrm(R),U:nrm(U)}}
+function hookAt(P,now,dt){const id=nearestId(P),s=sdAt(P),bone=samp(P[0],P[1],P[2])[0];
+ if((id===18||id===6)&&s<.15){ADV.fnT+=dt;if(ADV.fnT>.8&&!st.fnHook){st.fnHook=true;logEvent(3,'Facial nerve pulled with the hook — risk of facial palsy',P,'fn')}else advMsg('Careful: the hook is on the facial nerve',now);return}
+ ADV.fnT=0;
+ if(id===14&&s<.3){if(bone>.35){advMsg('Bone still covers the dura here: thin it with a diamond first',now);return}
+  {const b=st.burr.p,v=b?vox(b):null;if(v&&IAM.inner&&IAM.inner.has(vi(Math.max(0,Math.min(NX-1,v[0])),Math.max(0,Math.min(NY-1,v[1])),Math.max(0,Math.min(NZ-1,v[2])))))return}   // inside the canal: leave the far wall
+  ADV.pend.push(P);if(now-ADV.pendT>70){hookFlush();ADV.pendT=now}return}
+ if(id>=19&&id<=21&&s<.3)return;
+ advMsg(id===2&&s<.3?'That is the posterior fossa dura: open the dura of the IAM':'The hook opens the exposed dura of the IAM',now)}
+function hookFlush(){const P=ADV.pend;ADV.pend=[];if(!P.length)return;const R=.45,R2=R*R,Rv=Math.ceil(R/SP)+1;const b=[NX,NY,NZ,-1,-1,-1];
+ for(const p of P){const v=vox(p);for(let k=0;k<3;k++){b[k]=Math.min(b[k],v[k]);b[k+3]=Math.max(b[k+3],v[k])}}
+ const n=sRemove(i=>{if(sid[i]!==14)return false;const q=vpos(i);for(const p of P)if((q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2<R2)return true;return false},
+  b[0]-Rv,b[1]-Rv,b[2]-Rv,b[3]+Rv,b[4]+Rv,b[5]+Rv,{expand:6,inside:true});
+ if(n&&!st.duraOpen){st.duraOpen=true;alertMsg('IAM dura opened: carry the incision along the posterior canal','good')}
+ if(n)renderPanel()}
+function advProbe(k,th){const L=(PR[k]||[]).filter(q=>!q.bad&&q.tL<4.15);if(!L.length)return 0;return L.filter(q=>q.t<=th).length/L.length}
+function iamOpen(){if(!IAM.ok)return 0;let o=0,n=0;for(const B2 of IAM.postBins){n++;let r=0;for(const i of B2)if(sd8[i]>=SD0)r++;if(r>=.2*B2.length)o++}return n?o/n:0}
+function iamFundOpen(){if(!IAM.ok||!IAM.fundD.length)return 0;let r=0;for(const i of IAM.fundD)if(sd8[i]>=SD0)r++;return r/IAM.fundD.length}
+
+/* ---------------- lateral temporal bone resection ---------------- */
+/* The specimen is the bone within 1.5 mm of the ear canal, lateral to its medial end; the cut around it is the bone 1.5-3.1 mm
+   from the canal (and up to 1.6 mm medial to its end), in four sectors around the canal: behind (extended facial recess),
+   above (epitympanum to the zygomatic root), below (hypotympanum and tympanic bone) and in front (the anterior wall, which the
+   osteotome fractures). Bone within reach of a structure other than the chorda, malleus and incus can't be drilled fully; it
+   breaks with the specimen. */
+function ltbrGeo(){if(ADV.cache.lt!==undefined)return ADV.cache.lt;ADV.cache.lt=null;
+ const E=[];const b=[NX,NY,NZ,-1,-1,-1];
+ for(let z=0;z<NZ;z++)for(let y=0;y<NY;y++){let i=vi(0,y,z);for(let x=0;x<NX;x++,i++)if(zone[i]===1){E.push(i);if(x<b[0])b[0]=x;if(x>b[3])b[3]=x;if(y<b[1])b[1]=y;if(y>b[4])b[4]=y;if(z<b[2])b[2]=z;if(z>b[5])b[5]=z}}
+ if(E.length<500)return null;
+ let c=[0,0,0];for(const i of E){const p=vpos(i);c[0]+=p[0];c[1]+=p[1];c[2]+=p[2]}c=c.map(v=>v/E.length);
+ const Cm=[[0,0,0],[0,0,0],[0,0,0]];for(const i of E){const p=vpos(i),d=[p[0]-c[0],p[1]-c[1],p[2]-c[2]];for(let r=0;r<3;r++)for(let q=0;q<3;q++)Cm[r][q]+=d[r]*d[q]}
+ let a=[1,0,0];for(let it=0;it<60;it++)a=nrm([0,1,2].map(r=>Cm[r][0]*a[0]+Cm[r][1]*a[1]+Cm[r][2]*a[2]));
+ const rw=META.ci?META.ci.entries.rw.p:META.coch;if(dot(sub(rw,c),a)<0)a=sc(a,-1);   // a points medially, towards the middle ear
+ const ss=E.map(i=>dot(sub(vpos(i),c),a)).sort((p,q)=>p-q);const sMin=ss[Math.floor(ss.length*.01)],sMax=ss[Math.floor(ss.length*.985)];
+ // centre line for the sectors
+ const BW=.5,nb=Math.floor((sMax-sMin)/BW)+1,acc=[];for(let k=0;k<nb;k++)acc.push([0,0,0,0]);
+ for(const i of E){const s=dot(sub(vpos(i),c),a);if(s<sMin||s>sMax)continue;const k=Math.min(nb-1,Math.floor((s-sMin)/BW)),p=vpos(i),q=acc[k];q[0]+=p[0];q[1]+=p[1];q[2]+=p[2];q[3]++}
+ let last=c;const cen=acc.map(q=>{if(q[3]>=3)last=[q[0]/q[3],q[1]/q[3],q[2]/q[3]];return last});
+ const up=nrm(sub([0,0,1],sc(a,a[2])));let an=nrm(cross(a,up));if(an[1]<0)an=sc(an,-1);
+ // the box: the canal and 4 mm around it
+ const M=16,X0=Math.max(0,b[0]-M),Y0=Math.max(0,b[1]-M),Z0=Math.max(0,b[2]-M),X1=Math.min(NX-1,b[3]+M),Y1=Math.min(NY-1,b[4]+M),Z1=Math.min(NZ-1,b[5]+M);
+ const W=X1-X0+1,H=Y1-Y0+1,D=Z1-Z0+1,n=W*H*D,WH=W*H;
+ const seed=new Uint8Array(n);for(const i of E){const x=i%NX-X0,y=((i/NX)|0)%NY-Y0,z=((i/NXY)|0)-Z0;seed[x+y*W+z*WH]=1}
+ const T=nsEDT(W,H,D,seed,1);
+ const cls=new Uint8Array(n),dE=new Float32Array(n),sp=new Float32Array(n),list={1:[],17:[],18:[],19:[],20:[],21:[]};
+ const keepIds=k=>k!==7&&k!==15&&k!==16&&k!==0;
+ for(let z=0;z<D;z++)for(let y=0;y<H;y++)for(let x=0;x<W;x++){const j=x+y*W+z*WH,cx=T.sx[j];const d=cx<0?9:Math.sqrt((x-cx)**2+(y-T.sy[j])**2+(z-T.sz[j])**2)*SP;dE[j]=d;
+  const p=[ORG[0]+(X0+x)*SP,ORG[1]+(Y0+y)*SP,ORG[2]+(Z0+z)*SP],s=dot(sub(p,c),a);sp[j]=s-sMax;
+  if(d>3.1||sp[j]>1.6)continue;const i=vi(X0+x,Y0+y,Z0+z);if(occ[i]<60||sd8[i]<SD0)continue;
+  const sdv=sd8[i]*SDS+SDLO,near=keepIds(sid[i]);
+  if(d<=1.5&&sp[j]<=.3){if(near&&sdv<1.0){cls[j]=21;list[21].push(j)}else{cls[j]=1;list[1].push(j)}continue}
+  if(near&&sdv<.3){cls[j]=21;list[21].push(j);continue}
+  const C0=cen[Math.max(0,Math.min(nb-1,Math.floor((Math.max(sMin,Math.min(sMax,s))-sMin)/BW)))],dd=sub(p,C0);const th=Math.atan2(dot(dd,an),dot(dd,up))/D2R;
+  const k=Math.abs(th)<=45?18:th>45&&th<135?20:Math.abs(th)>=135?19:17;cls[j]=k;list[k].push(j)}
+ const gi=j=>vi(X0+j%W,Y0+((j/W)|0)%H,Z0+((j/WH)|0));
+ const inSpec=i=>{const x=i%NX-X0,y=((i/NX)|0)%NY-Y0,z=((i/NXY)|0)-Z0;if(x<0||y<0||z<0||x>=W||y>=H||z>=D)return false;const j=x+y*W+z*WH;return dE[j]<=1.6&&sp[j]<=.4};
+ ADV.cache.lt={box:[X0,Y0,Z0,W,H,D],gbox:[X0,Y0,Z0,X1,Y1,Z1],cls,dE,sp,list,gi,inSpec,a,c,up,an,cen,sMax,sMin};return ADV.cache.lt}
+function ltbrStart(){const G=ltbrGeo();if(!G)return;for(const k of [17,18,19,20])for(const j of G.list[k])zone[G.gi(j)]=k;st.zMod=true;uploadZone()}
+function ltbrCam(v){const G=ltbrGeo(),o0=orient(v.yaw,v.pitch,VIEW_ROLL);if(!G)return {T:(st.zc[10]||st.T0).slice(),...o0};
+ return {T:G.cen[Math.min(G.cen.length-1,Math.round(G.cen.length*.72))].slice(),F:o0.F,R:o0.R,U:o0.U}}
+function ltFrac(G,k){const L=G.list[k];if(!L.length)return 1;let d=0;for(const j of L)if(rem[G.gi(j)]>=128)d++;return d/L.length}
+function ltFlood(G){const [X0,Y0,Z0,W,H,D]=G.box,WH=W*H,n=W*H*D,seen=new Uint8Array(n),q=new Int32Array(n);let qh=0,qt=0,att=0;const exits={};
+ const solid=i=>sd8[i]>=SD0&&occ[i]*(255-rem[i])>32000;
+ for(const j of G.list[1])if(solid(G.gi(j))){seen[j]=1;q[qt++]=j}
+ const O=[1,-1,W,-W,WH,-WH];
+ while(qh<qt){const j=q[qh++];const x=j%W,y=((j/W)|0)%H,z=(j/WH)|0;
+  for(let o=0;o<6;o++){const X=x+(o===0?1:o===1?-1:0),Y=y+(o===2?1:o===3?-1:0),Z=z+(o===4?1:o===5?-1:0);
+   if(X<0||Y<0||Z<0||X>=W||Y>=H||Z>=D){att++;exits[G.cls[j]]=(exits[G.cls[j]]||0)+1;continue}
+   const k=j+O[o];if(seen[k])continue;const i=G.gi(k);if(!solid(i))continue;const cc=G.cls[k];if(cc===21)continue;
+   if(cc===0){att++;exits[G.cls[j]]=(exits[G.cls[j]]||0)+1;continue}
+   seen[k]=1;q[qt++]=k}}
+ return {att,exits,comp:q.subarray(0,qt)}}
+function osteotome(){if(EX[st.ex].id!=='ltbr')return;if(st.ltOut){alertMsg('The specimen is already out','amber');return}
+ if(!st.incusOut){alertMsg('Remove the incus first: levering the canal out with the incus on the stapes can dislocate the stapes','amber');return}
+ const G=ltbrGeo();if(!G)return;
+ const saved=[];for(const j of G.list[20]){const i=G.gi(j);if(rem[i]<255){saved.push(i,rem[i]);rem[i]=255}}   // the anterior wall fractures
+ const R=ltFlood(G);
+ if(R.att>22){for(let k=0;k<saved.length;k+=2)rem[saved[k]]=saved[k+1];
+  const nm={17:'behind it (extended facial recess)',18:'above it (superior cut)',19:'below it (inferior cut)',1:'at the canal itself'};
+  const w=Object.entries(R.exits).filter(([k,v])=>nm[k]&&v>=3).sort((p,q)=>q[1]-p[1]).map(([k])=>nm[k]);
+  alertMsg('The osteotome won’t free it: still attached '+(w.length?w.slice(0,2).join(' and '):'in places')+'. Carry that cut through first.','amber');beep(300,.12);return}
+ const out=new Set();for(const j of R.comp){const i=G.gi(j);rem[i]=255;out.add(i)}for(let k=0;k<saved.length;k+=2)rem[saved[k]]=255;
+ // soften the edge the specimen leaves: a half-removed layer around it (not next to a structure)
+ const N26=[];for(let dz=-1;dz<=1;dz++)for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(dx||dy||dz)N26.push(dx+dy*NX+dz*NXY);
+ for(const i of out)for(const o of N26){const j=i+o;if(j<0||j>=N||out.has(j)||occ[j]<60||rem[j]>=150||sd8[j]<SD0)continue;if(sd8[j]*SDS+SDLO<.4)continue;rem[j]=150}
+ uploadRemAll();
+ const mb=structBox([15]);if(mb){ADV.gone.add(15);sRemove(i=>sid[i]===15,mb[0],mb[1],mb[2],mb[3],mb[4],mb[5],{expand:8})}
+ const cb=structBox([7]),g=G.gbox;if(cb){const b=[Math.max(cb[0],g[0]),Math.max(cb[1],g[1]),Math.max(cb[2],g[2]),Math.min(cb[3],g[3]),Math.min(cb[4],g[4]),Math.min(cb[5],g[5])];
+  if(b[3]>=b[0]&&b[4]>=b[1]&&b[5]>=b[2])sRemove(i=>sid[i]===7&&G.inSpec(i),b[0],b[1],b[2],b[3],b[4],b[5],{expand:4,inside:true})}
+ st.ltOut=true;const ob=$('#osteoBtn');if(ob)ob.disabled=true;updateProbes();renderPanel();renderStats();
+ alertMsg('Specimen delivered en bloc: the ear canal, drum and malleus'+(R.att?' (a thin bridge fractured)':''),'good');beep(880,.16);st.dirty=true}
+function incusAt(P){const id=nearestId(P),s=sdAt(P),now=performance.now();
+ if(id===16&&s<.35){if(st.incusOut)return;sRemoveIds([16],8);st.incusOut=true;alertMsg('Incus removed: the incudostapedial joint is separated','good');beep(660,.12);renderPanel();return}
+ if(id===17&&s<.3){if(!st.stapesHook){st.stapesHook=true;logEvent(3,'Stapes levered with the hook — risk of sensorineural hearing loss',P,'oss')}return}
+ advMsg(st.incusOut?'The incus is already out':'Hook the incus: it shows through the facial recess and the opened epitympanum',now)}
+function advCut(id,c,r){if(id!==7||EX[st.ex].id!=='ltbr')return false;const now=performance.now();if(now-ADV.cutT<45)return true;ADV.cutT=now;
+ const R=r+.2,R2=R*R,Rv=Math.ceil(R/SP)+1,v=vox(c);
+ const n=sRemove(i=>{if(sid[i]!==7)return false;const q=vpos(i);return (q[0]-c[0])**2+(q[1]-c[1])**2+(q[2]-c[2])**2<R2},v[0]-Rv,v[1]-Rv,v[2]-Rv,v[0]+Rv,v[1]+Rv,v[2]+Rv,{expand:5,inside:true});
+ if(n&&!st.chordaDiv){st.chordaDiv=true;alertMsg('Chorda tympani divided, as planned in a lateral temporal bone resection','amber')}return true}
+function advContact(id,pen,p,dt,ex){
+ if(ex==='tlab'){
+  if(id>=19&&id<=21)return true;   // the vestibular and cochlear nerves are divided in this approach
+  if(id===14){const key='14';st.contactT[key]=(st.contactT[key]||0)+dt;if(!st.exposed)st.exposed={};if(!st.injured)st.injured={};
+   if(st.btype===1&&pen<.16&&st.contactT[key]<.7){if(!st.exposed[key]){st.exposed[key]=1;st.exposures++;logEvent(1,'IAM dura exposed: open it with the hook, not the burr',p,'iac',true)}return true}
+   if(!st.injured[key]){st.injured[key]=1;st.injuries++;logEvent(3,'IAM dura torn by the burr — CSF leak: take the last bone with a diamond and open the dura with the hook',p,'iac')}return true}
+  if(id===12||id===13){const key=id+'';if(!st.injured)st.injured={};if(!st.injured[key]){st.injured[key]=1;st.injuries++;logEvent(2,'Cochlea opened: the translabyrinthine approach leaves it closed',p,'coch')}return true}}
+ if(ex==='ltbr'){if(id===7)return true;if(id===15&&st.incusOut)return true;if(id===17)st.stapesHit=true}
+ return false}
+
 
 const EX=[
  {id:'cort',n:'Cortical mastoidectomy',gz:[10,10],pre:[],burr:'cutting 5–6 mm',
@@ -1475,7 +1780,23 @@ const EX=[
   tips:['Use a 1–1.5 mm diamond burr at a lower speed, and keep irrigating.','Find the round window niche first, behind and below the stapes. Go just anterior and inferior to it.','Too far up and forwards you will enter the scala vestibuli; too far back, the round window membrane.']},
  {id:'ci',n:'Electrode insertion (cochlear implant)',gz:[15,15],pre:[10,11,12,13],burr:'no burr: electrode',adv:true,
   goal:'Through the facial recess, insert the electrode array through the round window (or a cochleostomy): in line with the basal turn, slowly and steadily, to full insertion, without trauma.',
-  tips:['Line up first: the array should run along the basal turn. The facial recess limits the angle; the cochlear view and the aiming pad show where you are pointing (turn on Guide to see the best line).','Hold the lead steady, then advance: on a touch screen, one finger holds the lead and a second slides up; on a trackpad, scroll with two fingers. Stop at the insertion marker: the readout turns amber there.','Go slowly: under 1 mm per second. Taking 25–30 seconds or more over the whole insertion lowers the risk of trauma.','Watch the force trace. It rises steeply after the first turn. If it climbs fast, or the array starts to buckle at the opening, stop: pushing harder will not take it deeper.','Keep the array off the basilar membrane: don’t aim upward, toward the scala vestibuli. With a precurved array, keep its curve facing the modiolus, and with a stylet, advance off it at the marker.']}];
+  tips:['Line up first: the array should run along the basal turn. The facial recess limits the angle; the cochlear view and the aiming pad show where you are pointing (turn on Guide to see the best line).','Hold the lead steady, then advance: on a touch screen, one finger holds the lead and a second slides up; on a trackpad, scroll with two fingers. Stop at the insertion marker: the readout turns amber there.','Go slowly: under 1 mm per second. Taking 25–30 seconds or more over the whole insertion lowers the risk of trauma.','Watch the force trace. It rises steeply after the first turn. If it climbs fast, or the array starts to buckle at the opening, stop: pushing harder will not take it deeper.','Keep the array off the basilar membrane: don’t aim upward, toward the scala vestibuli. With a precurved array, keep its curve facing the modiolus, and with a stylet, advance off it at the marker.']},
+ {id:'tlab',n:'Translabyrinthine IAM dissection',gz:[16,16],pre:[10,11,12,14],burr:'cutting 3 mm, diamond 2 mm over the IAM',adv:true,
+  goal:'With the labyrinthectomy done, skeletonise the internal auditory meatus from the fundus medially, expose the transverse crest and Bill’s bar, open its dura with the hook and find the facial nerve with the stimulator.',
+  tips:['Drill medially from the opened vestibule. The IAM runs medially and a little forwards: thin the bone over its posterior, superior and inferior surfaces until the pale dura shows through, taking the last layer with a diamond.',
+   'At the fundus, follow the superior vestibular area laterally. The labyrinthine facial nerve leaves the front of the fundus: leave the bone anterior to it.',
+   'Change to the dura hook (under the goal, or T). Open the dura along the back of the canal, from the fundus medially, away from the facial nerve in front.',
+   'At the fundus the transverse crest separates the superior compartment (facial and superior vestibular nerves) from the inferior (cochlear and inferior vestibular); Bill’s bar separates the facial nerve, in front, from the superior vestibular nerve, behind.',
+   'Use the stimulator on the nerve in front of Bill’s bar: the facial nerve responds at a low current; the vestibular and cochlear nerves give no facial response.',
+   'Keep the burr and the hook off the facial nerve, and keep the sigmoid, jugular bulb and middle fossa dura intact.']},
+ {id:'ltbr',n:'Lateral temporal bone resection',gz:[17,19],pre:[10,11,12],burr:'cutting 3–4 mm, diamond near the nerve',adv:true,
+  goal:'Remove the ear canal, drum and malleus in one piece: extend the facial recess (dividing the chorda), take out the incus, make the superior and inferior cuts, then fracture the anterior wall with the osteotome, keeping the facial nerve, stapes, jugular bulb and carotid safe.',
+  tips:['Open the facial recess and carry it down, dividing the chorda, lateral to the facial nerve, until you are in the hypotympanum below the drum. Turn on Guide to see the cuts.',
+   'Change to the incus hook (under the goal, or T) and lift the incus out, freeing it from the stapes, before heavy drilling near the malleus.',
+   'Superior cut: drill the epitympanum forwards over the malleus head, under the tegmen, to the root of the zygoma, and along the canal roof out to the cortex.',
+   'Inferior cut: from the hypotympanum, drill forwards through the tympanic bone below the canal, lateral to the jugular bulb and the carotid, towards the glenoid fossa.',
+   'When only the anterior wall holds it, press Osteotome: the wall fractures and the canal, drum and malleus come out together.',
+   'Keep the facial nerve covered, stay off the stapes, and watch the jugular bulb below and the carotid in front.']}];
 /* ---------------- drilling ---------------- */
 function rate(){const b=BURRS[st.btype][st.bsizeI];return (st.btype?3.4:13)*Math.pow(st.rpm/60,.7)*(st.btype?1:Math.min(1,.55+b/10))}
 function drillStep(dt){
@@ -1485,6 +1806,7 @@ function drillStep(dt){
  let px=st.ptr.x,py=st.ptr.y;if(st.ptr.touch)py-=46;
  const ray=screenRay(px,py);if(ray.r>1){b.vis=false;return}
  const B=basis();
+ if(st.atool&&st.atool!=='dr'&&ADV_TOOLS[EX[st.ex].id]&&advToolStep(dt,ray,B))return;
  // in the facial recess the handpiece tilts, as a surgeon's would, so the burr reaches the bone under the pointer
  const ag=recessAim(ray,r,px,py);let ad=ray.d,c;
  b.wide=!!ag&&ag.gap>1.5&&r>=1.5;   // a 3 mm burr or larger will not go down a facial recess
@@ -1500,7 +1822,7 @@ function drillStep(dt){
  if(st.btype===0&&st.rpm<30){const j=(30-st.rpm)/30*.25*r;c=add(c,[(Math.random()-.5)*j,(Math.random()-.5)*j,(Math.random()-.5)*j])}
  const press=st.btype?0.1:0.2;let cd=add(c,sc(ad,press));
  // danger structures stop the burr; touching them is recorded
- let s=sdAt(cd);const id0=nearestId(cd);
+ let s=sdAt(cd);let id0=nearestId(cd);if(s<r&&advCut(id0,cd,r)){s=sdAt(cd);id0=nearestId(cd)}
  if(s<r){const pen=r-s;b.contact=true;contactStructure(id0,pen,cd,dt);let k=0;while(s<r-.04&&k<12){cd=add(cd,sc(ad,-.03));s=sdAt(cd);k++}}
  b.p=cd;
  removeBone(cd,r,dt);
@@ -1531,7 +1853,7 @@ function checkNeighbours(x,y,z){
   if(zc===3){st.antrum++;if(st.antrum===6&&EX[st.ex].id!=='cort'){buzz([15,45,15]);}if(st.antrum===6&&EX[st.ex].id!=='cort')alertMsg('Antrum opened: an air space. Its floor is the dome of the lateral canal (dense yellow bone); the short process of the incus lies in front, in the aditus.','good')}else if(zc===4)st.recess++;else if(zc===2)st.meEnter++}
 }
 function contactStructure(id,pen,p,dt){
- const s=S[id];if(!s)return;const g=s.g,R=RULE[g];const ex=EX[st.ex].id;
+ const s=S[id];if(!s)return;const g=s.g,R=RULE[g];const ex=EX[st.ex].id;if(advContact(id,pen,p,dt,ex))return;
  const wanted=(ex==='lab'&&(id>=8&&id<=11))||(ex==='coch'&&(id===12||id===13))||(ex==='ci'&&id===12);
  if(ex==='coch'&&(id===12||id===13)){const b=BURRS[st.btype][st.bsizeI];if(id===12&&!st.cochHit){st.cochHit=p.slice();st.cochBurrOk=st.btype===1&&b<=1.5;
    const d=Math.hypot(p[0]-META.coch[0],p[1]-META.coch[1],p[2]-META.coch[2]);alertMsg(d<1.6?'Scala tympani opened at a good site':'Scala tympani opened, '+d.toFixed(1)+' mm from the ideal site',d<1.6?'good':'amber')}
@@ -1548,10 +1870,10 @@ function logEvent(sev,msg,p,g,isExp){st.events.push({t:st.time,sev,msg,p,g,exp:!
 let alertT=0;
 function alertMsg(m,kind){const a=$('#alert');a.textContent=m;a.className=kind==='good'?'good':kind==='amber'?'amber':'';a.hidden=false;alertT=performance.now()+3600}
 /* ---------------- probes: bone thickness over structures ---------------- */
-const PROBE_KEYS=['sig','teg','sda','lscc','fn','ct','scc','vest'];
+const PROBE_KEYS=['sig','teg','sda','lscc','fn','ct','scc','vest','iac','fund'];
 let PR={};
 function initProbes(){PR={};for(const k of PROBE_KEYS){PR[k]=META.probes[k].map(a=>({p:[ORG[0]+a[0]*SP,ORG[1]+a[1]*SP,ORG[2]+a[2]*SP],n:nrm([a[3]/100,a[4]/100,a[5]/100]),id:sid[vi(a[0],a[1],a[2])],t0:0,t:0,dr:false}));
- for(const q of PR[k]){const r=measure(q);q.t0=r[0];q.t=r[0];q.dr=false;q.bad=r[0]<.15}}}
+ for(const q of PR[k]){const r=measure(q);q.t0=r[0];q.t=r[0];q.tL=r[0];q.dr=false;q.bad=r[0]<.15}}}
 function measure(q){ // bone thickness along the structure's outward normal: from its surface, through bone, to air or drilled bone
  let s0=-1,seen=false;
  for(let s=0;s<=4.4;s+=.08){const x=q.p[0]+q.n[0]*s,y=q.p[1]+q.n[1]*s,z=q.p[2]+q.n[2]*s;const r=samp(x,y,z);
@@ -1564,7 +1886,7 @@ function measure(q){ // bone thickness along the structure's outward normal: fro
 const PEXP={sig:'sig',teg:'dura',sda:'dura',fn:'fn',ct:'ct'};
 function updateProbes(){for(const k of PROBE_KEYS)for(const q of PR[k]){const r=measure(q);q.t=r[0];q.dr=r[1]&&q.t<q.t0-.05;
  // bone drilled away completely over a structure counts as an exposure, even without the burr touching it
- const g=PEXP[k];if(g&&!q.bad&&q.dr&&q.t<=.12){if(!st.pexp)st.pexp={};const key=q.id+'';if(!st.pexp[key]&&!(st.exposed&&st.exposed[key])&&!(st.injured&&st.injured[key])){st.pexp[key]=1;if(!st.exposed)st.exposed={};st.exposed[key]=1;st.exposures++;logEvent(1,`${S[q.id]?S[q.id].n:'Structure'} exposed: no bone left over it`,q.p,g,true)}}}}
+ const g=(EX[st.ex].id==='ltbr'&&k==='ct')?null:PEXP[k];if(g&&!q.bad&&q.dr&&q.t<=.12){if(!st.pexp)st.pexp={};const key=q.id+'';if(!st.pexp[key]&&!(st.exposed&&st.exposed[key])&&!(st.injured&&st.injured[key])){st.pexp[key]=1;if(!st.exposed)st.exposed={};st.exposed[key]=1;st.exposures++;logEvent(1,`${S[q.id]?S[q.id].n:'Structure'} exposed: no bone left over it`,q.p,g,true)}}}}
 function probeStats(k,th,ids){const L=PR[k].filter(q=>!q.bad&&(!ids||ids.includes(q.id)));if(!L.length)return {f:0,min:9,n:0,open:0};
  const reach=L.filter(q=>q.t0<3.6);let thin=0,open=0,min=9;
  for(const q of reach){if(q.dr&&q.t<=th)thin++;if(q.dr&&q.t<=.12)open++;if(q.dr)min=Math.min(min,q.t)}
@@ -1602,6 +1924,22 @@ function evaluate(){
   items.push([s.fIn>3&&r.maxF<=.1,`Peak force ${Math.round(r.maxF*1000)} mN (aim for under 100)`]);
   const bad=s.events.filter(e=>e.sev==='bad');items.push([!bad.length,bad.length?bad[0].msg.split(':')[0]:'No translocation, fold-over or wall injury',bad.length?'bad':0]);
   pct=Math.max(0,Math.min(1,s.fIn/A.L))}}
+ else if(ex==='tlab'){const sk=advProbe('iac',.5),fu=advProbe('fund',.5),op=iamOpen(),fo=iamFundOpen();
+  items.push([sk>=.7,`IAM skeletonised: ${Math.round(sk*100)}% of its posterior, superior and inferior surfaces (aim for 70%)`]);
+  items.push([fu>=.6,`Fundus exposed: ${Math.round(fu*100)}% (aim for 60%)`]);
+  items.push([op>=.6,`Dura opened along the back of the canal: ${Math.round(op*100)}% of its length (aim for 60%)`]);
+  items.push([fo>=.25,'Transverse crest and Bill’s bar in view at the fundus']);
+  items.push([!!st.fnStim,'Facial nerve found with the stimulator, in front of Bill’s bar']);
+  const bad=inj(['fn','sig','ica','dura']);items.push([!bad,'Facial nerve, sigmoid, jugular bulb, carotid and fossa dura intact',bad?'bad':0]);
+  pct=Math.min(1,sk/.7)*.35+Math.min(1,fu/.6)*.15+Math.min(1,op/.6)*.2+Math.min(1,fo/.25)*.1+(st.fnStim?.2:0)}
+ else if(ex==='ltbr'){const G=ltbrGeo(),f=k=>G?ltFrac(G,k):0,po=f(17),su=f(18),inf=f(19);
+  items.push([(po>=.8||!!st.ltOut)&&!!st.chordaDiv,`Extended facial recess, chorda divided, hypotympanum open: ${Math.round(po*100)}%`]);
+  items.push([!!st.incusOut,'Incus removed (incudostapedial joint separated)']);
+  items.push([su>=.8||!!st.ltOut,`Superior cut, epitympanum to the zygomatic root: ${Math.round(su*100)}%`]);
+  items.push([inf>=.8||!!st.ltOut,`Inferior cut through the tympanic bone: ${Math.round(inf*100)}%`]);
+  items.push([!!st.ltOut,'Specimen delivered en bloc with the osteotome']);
+  const bad=inj(['fn','sig','ica','dura','oss']);items.push([!bad,'Facial nerve, stapes, jugular bulb, carotid and dura intact',bad?'bad':0]);
+  pct=st.ltOut?1:Math.min(1,po/.8)*.25+(st.incusOut?.1:0)+Math.min(1,su/.8)*.2+Math.min(1,inf/.8)*.2}
  const hard=items.filter(i=>i[2]!=='bad');const done=hard.every(i=>i[0])&&!items.some(i=>i[2]==='bad');
  return {items,pct:Math.max(0,Math.min(1,pct)),done};
 }
@@ -1632,15 +1970,16 @@ function fillSizes(){const s=$('#bsize');s.innerHTML=BURRS[st.btype].map((b,i)=>
 function setBurrType(t){const cur=BURRS[st.btype][st.bsizeI];st.btype=t;let best=0;BURRS[t].forEach((b,i)=>{if(Math.abs(b-cur)<Math.abs(BURRS[t][best]-cur))best=i});st.bsizeI=best;
  $('#btype').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===t));fillSizes();hudUpdate();st.dirty=true}
 function zoom(f){st.cam.mag=Math.min(30,Math.max(3,st.cam.mag*f));hudUpdate();camChanged()}
-const VIEW=[{z:10,mag:5,yaw:0,pitch:0},{z:11,mag:7,yaw:-8,pitch:8},{z:12,mag:6,yaw:10,pitch:-8},{fr:1,mag:10,yaw:-20,pitch:8},{z:14,mag:9,yaw:-12,pitch:8},{co:1,mag:13,yaw:-22,pitch:8},{ci:1,mag:14,yaw:-22,pitch:8}];
+const VIEW=[{z:10,mag:5,yaw:0,pitch:0},{z:11,mag:7,yaw:-8,pitch:8},{z:12,mag:6,yaw:10,pitch:-8},{fr:1,mag:10,yaw:-20,pitch:8},{z:14,mag:9,yaw:-12,pitch:8},{co:1,mag:13,yaw:-22,pitch:8},{ci:1,mag:14,yaw:-22,pitch:8},{tl:1,mag:10,yaw:-12,pitch:8},{lt:1,mag:6,yaw:-8,pitch:6}];
 function depthRef(){const w=mon.clientWidth,h=mon.clientHeight;if(!w)return;const cx=st.stereo===2?w/4:w/2,rad=Math.min(st.stereo===2?w/2:w,h)/2;let m=1e9;
  for(let k=0;k<12;k++){const a=k/12*6.283;const ray=screenRay(cx+Math.cos(a)*rad*.85,h/2+Math.sin(a)*rad*.85);const t=castRay(ray.o,ray.d);if(t>0)m=Math.min(m,t)}
  st.depth0=m<1e9?m:WD-10}
 let depthTimer=0;function camChanged(){clearTimeout(depthTimer);depthTimer=setTimeout(depthRef,120);st.dirty=true}
-function recentre(){const v=VIEW[st.ex];const T=v.fr?META.frCen.slice():v.co?META.coch.slice():v.ci?ciFocus():(st.zc[v.z]||st.T0).slice();if(v.ci&&CI.on)Object.assign(st.cam,{...ciCam(v),mag:v.mag});else if(v.co)Object.assign(st.cam,{...recessCam(v),mag:v.mag});else Object.assign(st.cam,{T,...orient(v.yaw,v.pitch,VIEW_ROLL),mag:v.mag});st.rot={pat:v.yaw,view:VIEW_ROLL};rotUpdate();hudUpdate();camChanged()}
+function recentre(){const v=VIEW[st.ex];const T=v.fr?META.frCen.slice():v.co?META.coch.slice():v.ci?ciFocus():(st.zc[v.z]||st.T0).slice();if(v.ci&&CI.on)Object.assign(st.cam,{...ciCam(v),mag:v.mag});else if(v.co)Object.assign(st.cam,{...recessCam(v),mag:v.mag});else if(v.tl)Object.assign(st.cam,{...tlabCam(v),mag:v.mag});else if(v.lt)Object.assign(st.cam,{...ltbrCam(v),mag:v.mag});else Object.assign(st.cam,{T,...orient(v.yaw,v.pitch,VIEW_ROLL),mag:v.mag});st.rot={pat:v.yaw,view:VIEW_ROLL};rotUpdate();hudUpdate();camChanged()}
 function hudUpdate(){const b=BURRS[st.btype][st.bsizeI];$('#hTL').innerHTML=`<b>×${st.cam.mag.toFixed(1)}</b> · ${b} mm ${st.btype?'diamond':'cutting'} · ${st.rpm}k rpm`;
  const e=EX[st.ex];$('#hTR').innerHTML=`<b>${e.n}</b><br>Suggested: ${e.burr}`;
- if(CI.on){if(CI.tool==='el'){if(CI.sim)ciPanel(true);else $('#hTL').innerHTML=`<b>×${st.cam.mag.toFixed(1)}</b> · electrode`;$('#hTR').innerHTML=`<b>${e.n}</b><br>`+(matchMedia('(pointer:coarse)').matches?'One finger aims and holds · a second finger advances':'Drag to aim · scroll with two fingers to advance')}else $('#hTR').innerHTML=`<b>${e.n}</b><br>Drill: small diamond near the opening · T for the electrode`}}
+ if(CI.on){if(CI.tool==='el'){if(CI.sim)ciPanel(true);else $('#hTL').innerHTML=`<b>×${st.cam.mag.toFixed(1)}</b> · electrode`;$('#hTR').innerHTML=`<b>${e.n}</b><br>`+(matchMedia('(pointer:coarse)').matches?'One finger aims and holds · a second finger advances':'Drag to aim · scroll with two fingers to advance')}else $('#hTR').innerHTML=`<b>${e.n}</b><br>Drill: small diamond near the opening · T for the electrode`}
+ if(ADV_TOOLS[e.id]&&st.atool&&st.atool!=='dr')$('#hTL').innerHTML=`<b>×${st.cam.mag.toFixed(1)}</b> · ${ADV_TN[st.atool]}`}
 function renderStats(){const m=Math.floor(st.time/60),s=Math.floor(st.time%60);$('#sTime').textContent=m+':'+String(s).padStart(2,'0');$('#sVol').textContent=(st.vol/1000).toFixed(2);
  $('#sExp').textContent=st.exposures;$('#sViol').textContent=st.injuries}
 function renderPanel(){
@@ -1659,7 +1998,7 @@ function renderPanel(){
  const f=Math.max(st.water*.9,st.dust,st.blood);$('#mField').textContent=st.blood>.3?'bleeding':st.water>.6?'flooded':st.dust>.5?'bone dust':f>.3?'hazy':'clear';
 }
 /* slices */
-const SC={1:[255,140,170],2:[255,140,170],3:[90,120,255],4:[70,90,230],5:[255,40,50],6:[255,220,30],7:[255,255,140],8:[30,230,255],9:[30,230,255],10:[30,230,255],11:[30,210,255],12:[50,255,130],13:[50,255,130],14:[180,255,80],15:[255,140,30],16:[255,140,30],17:[255,140,30]};
+const SC={1:[255,140,170],2:[255,140,170],3:[90,120,255],4:[70,90,230],5:[255,40,50],6:[255,220,30],7:[255,255,140],8:[30,230,255],9:[30,230,255],10:[30,230,255],11:[30,210,255],12:[50,255,130],13:[50,255,130],14:[180,255,80],15:[255,140,30],16:[255,140,30],17:[255,140,30],18:[255,220,30],19:[235,235,200],20:[190,225,255],21:[190,225,255]};
 function drawSlices(){
  const p=st.burr.p||st.cam.T;const X=Math.round((p[0]-ORG[0])/SP),Y=Math.round((p[1]-ORG[1])/SP),Z=Math.round((p[2]-ORG[2])/SP);
  const r=BURRS[st.btype][st.bsizeI]/2/SP;
@@ -1677,10 +2016,10 @@ function drawSlices(){
 function startExercise(i,ask){
  if(ask&&st.vol>50&&st.running){$('#ex').value=st.ex;$('#askT').textContent='Start “'+EX[i].n+'” from its starting point? Your drilling in this exercise will be cleared.';$('#ask').hidden=false;
   $('#askYes').onclick=()=>{$('#ask').hidden=true;startExercise(i,false)};$('#askNo').onclick=()=>{$('#ask').hidden=true};return}
- st.ex=i;$('#ex').value=i;rem.fill(0);
+ advBaseRestore();st.ex=i;$('#ex').value=i;rem.fill(0);
  const pre=EX[i].pre;if(pre.length){const f=new Float32Array(N);for(let k=0;k<N;k++)if(pre.includes(zone[k]))f[k]=1;blur3(f);blur3(f);for(let k=0;k<N;k++)rem[k]=occ[k]?Math.min(255,Math.round(f[k]*1.15*255)):0}
  if(st.openFR&&(EX[i].id==='coch'||EX[i].id==='ci'))openRecess();
- remPre.set(rem);uploadRemAll();
+ advStart(i);remPre.set(rem);uploadRemAll();
  Object.assign(st,{water:0,dust:0,blood:0,bleedRate:0,heat:0,time:0,vol:0,events:[],exposures:0,injuries:0,inj:[],contactT:{},cnt:{},undo:[],antrum:0,recess:0,breach:0,meEnter:0,cochHit:null,svHit:false,labOpen:{},exposed:{},injured:{},pexp:{}});
  st.prog=st.prog||{};st.doneEx=st.doneEx||{};st.prog[i]=0;st.doneEx[i]=false;
  // prior zones count as already removed for the counters
@@ -1688,7 +2027,7 @@ function startExercise(i,ask){
  for(const k of PROBE_KEYS)for(const q of PR[k]){const r=measure(q);q.t0=r[0];q.t=r[0];q.dr=false}
  $('#exGoal').textContent=EX[i].goal;ciEnter(EX[i].id==='ci');
  recentre();
- $('#rep').hidden=true;renderStats();renderPanel();hudUpdate();frPanel();st.dirty=true;drawSlices();
+ $('#rep').hidden=true;renderStats();renderPanel();hudUpdate();frPanel();advPanel();st.dirty=true;drawSlices();
 }
 function blur3(f){ // separable 3-tap box blur along x, y and z (smooths the expert cavity walls)
  const t=new Float32Array(N);
@@ -1777,7 +2116,7 @@ mon.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!drag){st.pt
 mon.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaY||e.deltaX;if(e.shiftKey){pivotAtCentre();rollPatient(-d*.03)}else if(e.altKey)rotateView(-d*.03);else if(CI.on&&CI.tool==='el'&&!e.ctrlKey&&!e.metaKey){const px=e.deltaMode===1?e.deltaY*33:e.deltaMode===2?e.deltaY*400:e.deltaY;CI.pend+=Math.max(-2,Math.min(2,px*.004))}else zoom(Math.exp(-e.deltaY*.0015))},{passive:false});
 function beginStroke(){st.drillable=true;st.stroke=new Map();st.strokeVol=st.vol;st.strokeCnt={...st.cnt}}
 function endStroke(){if(st.stroke&&st.stroke.size){st.undo.push({m:st.stroke,vol:st.strokeVol,cnt:st.strokeCnt});if(st.undo.length>12)st.undo.shift()}st.stroke=null;st.burr.on=false}
-window.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT'||!$('#intro').hidden||!$('#cust').hidden)return;if(ciKey(e)){e.preventDefault();return}const k=e.key;let h=true;
+window.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT'||!$('#intro').hidden||!$('#cust').hidden)return;if(ciKey(e)||advKey(e)){e.preventDefault();return}const k=e.key;let h=true;
  if(k==='ArrowLeft'||k==='ArrowRight'||k==='ArrowUp'||k==='ArrowDown'){const dx=k==='ArrowLeft'?-12:k==='ArrowRight'?12:0,dy=k==='ArrowUp'?-12:k==='ArrowDown'?12:0;if(e.shiftKey)pan(-dx*2,-dy*2);else{pivotAtCentre();tilt(dx,dy)}}
  else if(k==='+'||k==='=')zoom(1.15);else if(k==='-'||k==='_')zoom(1/1.15);
  else if(k==='c'||k==='C')setBurrType(0);else if(k==='v'||k==='V')setBurrType(1);
@@ -1812,8 +2151,8 @@ function frame(now){
   if(frameMs>40&&scale>.5)scale=Math.max(.5,scale-.05);else if(frameMs<24&&scale<1)scale=Math.min(1,scale+.02)}
  if(now-lastSlice>180&&(st.burr.on||st.ptr.in)){lastSlice=now;drawSlices()}
  if(now-lastPanel>450){lastPanel=now;if(st.burr.on||now-(st.lastProbeUpd||0)>2000){updateProbes();st.lastProbeUpd=now}renderPanel();renderStats();
-  const p=st.burr.p;if(p&&st.burr.vis){const s=sdAt(p)-BURRS[st.btype][st.bsizeI]/2,id=nearestId(p);$('#mNear').textContent=id&&s<6?S[id].s+' '+Math.max(0,s).toFixed(1)+' mm':'–';
-   {const bits=[];if(id&&s<3)bits.push(`<b>${S[id].n}</b> ${Math.max(0,s).toFixed(1)} mm from the burr`);if(st.burr.wide)bits.push(`the ${BURRS[st.btype][st.bsizeI]} mm burr is too wide for the recess: try 1.5 to 2 mm`);else if(st.burr.tilt>=8)bits.push(`burr tilted ${Math.round(st.burr.tilt)}° into the recess`);$('#hBL').innerHTML=bits.join(' · ')}}}
+  const p=st.burr.p;if(p&&st.burr.vis){const tlx=!!(st.atool&&st.atool!=='dr'&&ADV_TOOLS[EX[st.ex].id]),s=sdAt(p)-(tlx?.16:BURRS[st.btype][st.bsizeI]/2),id=nearestId(p);$('#mNear').textContent=id&&s<6?S[id].s+' '+Math.max(0,s).toFixed(1)+' mm':'–';
+   {const bits=[];if(id&&s<3)bits.push(`<b>${S[id].n}</b> ${Math.max(0,s).toFixed(1)} mm from the ${tlx?ADV_TN[st.atool]:'burr'}`);if(st.burr.wide)bits.push(`the ${BURRS[st.btype][st.bsizeI]} mm burr is too wide for the recess: try 1.5 to 2 mm`);else if(st.burr.tilt>=8)bits.push(`burr tilted ${Math.round(st.burr.tilt)}° into the recess`);$('#hBL').innerHTML=bits.join(' · ')}}}
  const wt=[];if(!st.irr)wt.push('irrigation off');if(!st.suc)wt.push('suction off');if(st.water>.6)wt.push('<b>water pooling</b>');if(st.dust>.5)wt.push('<b>bone dust</b>');if(st.blood>.2)wt.push('<b style="color:#ff8a7a">bleeding: suction</b>');
  $('#hBR').innerHTML=wt.join(' · ');
  soundUpdate();if(canVib)drillHaptic(now);
@@ -1851,7 +2190,7 @@ function custClose(){$('#cust').hidden=true;$('#boneSel').value=boneMode;try{$('
 function rebuildBone(OV,seed){
  occ.set(PRIS.occ);sd8.set(PRIS.sd8);sid.set(PRIS.sid);zone.set(PRIS.zone);Object.assign(META,JSON.parse(PRIS.meta));
  st.boneInfo=OV?tbCustom(occ,sd8,sid,zone,META,OV,seed):null;if(st.boneInfo)st.boneInfo.code=boneCode();
- deriveVolume();reuploadVol();initProbes();startExercise(st.ex,false);drawBone()}
+ deriveVolume();advBaseTake();reuploadVol();initProbes();startExercise(st.ex,false);drawBone()}
 function custBuild(seed){if(seed)CS.seed=seed;const OV=Object.assign({},CS.v);boneMode='1';$('#boneSel').value='1';$('#cust').hidden=true;
  const L=$('#load');L.style.display='flex';$('#ltxt').textContent='Reshaping the bone…';$('#lbar').style.width='60%';
  setTimeout(()=>{try{rebuildBone(OV,CS.seed)}catch(err){console.error(err);alertMsg('Could not build this bone: '+err.message)}L.style.display='none';
@@ -1887,7 +2226,7 @@ async function boot(){
  $('#load').style.display='none';boneFromHash();
  let skip=false;try{skip=localStorage.getItem('tbSimIntro')==='skip'}catch(_){}if(!skip&&!window.__noIntro)showIntro(true);
  const project=p=>{const B=basis(),w=mon.clientWidth,h=mon.clientHeight,rad=Math.min(w,h)/2;const v=sub(p,B.E);const z=dot(v,B.F);const k=WD/z;return [w/2+dot(v,B.R)*k/B.half*rad,h/2-dot(v,B.U)*k/B.half*rad]};
- window.__sim={st,EX,CI,ciReport,ciSteer,recessAim,openRecess,frSkip,inRecessZone,recessCam,castRay,frAxis,FRK,WD:()=>WD,project,startExercise,evaluate,drawNow:draw,removeBone,screenRay,burrContact,updateProbes,PR:()=>PR,rem,zone,META,S,rebuildBone,CS,get occ(){return occ},get sd8(){return sd8},get sid(){return sid}};
+ window.__sim={IAM,ADV,ltbrGeo,ltFlood,ltFrac,osteotome,advSetTool,advProbe,iamOpen,iamFundOpen,hookFlush,hookAt,stimAt,incusAt,sRemoveIds,structBox,st,EX,CI,ciReport,ciSteer,recessAim,openRecess,frSkip,inRecessZone,recessCam,castRay,frAxis,FRK,WD:()=>WD,project,startExercise,evaluate,drawNow:draw,removeBone,screenRay,burrContact,updateProbes,PR:()=>PR,rem,zone,META,S,rebuildBone,CS,get occ(){return occ},get sd8(){return sd8},get sid(){return sid}};
  const hot=window.claude&&window.claude.hot;
  if(hot){try{hot.snapshot(()=>({ex:st.ex,cam:st.cam,rot:st.rot,btype:st.btype,bsizeI:st.bsizeI,rpm:st.rpm}));
   const apply=d=>{if(!d||d.ex===undefined)return;startExercise(d.ex,false);setBurrType(d.btype|0);st.bsizeI=d.bsizeI|0;fillSizes();st.rpm=d.rpm||60;$('#rpm').value=st.rpm;$('#rpmV').textContent=st.rpm+'k rpm';if(d.cam&&d.cam.F)Object.assign(st.cam,d.cam);if(d.rot)st.rot=d.rot;rotUpdate();hudUpdate();camChanged()};
