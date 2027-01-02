@@ -154,6 +154,7 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
 .ciAimT{font-size:12.5px;color:#c3ced9;display:grid;gap:3px}.ciAimT b{font-weight:600}
 .ciRollR{display:flex;align-items:center;gap:6px;margin-top:4px}.ciRollR .btn{min-height:32px;padding:0 10px}
 #mon.ciEl{cursor:crosshair}
+.frRow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0 2px}.frRow .note{margin:0}
 .ciSc{display:grid;grid-template-columns:150px minmax(0,1fr) 34px;gap:4px 8px;align-items:center;margin:6px 0}
 .ciSc span{font-weight:600;font-size:13.5px}.ciSc i{height:9px;background:#1b242e;border-radius:5px;overflow:hidden}.ciSc i b{display:block;height:100%}
 .ciSc em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}.ciSc small{grid-column:1/-1;color:#9aa7b3;font-size:12px;margin-top:-2px}
@@ -213,6 +214,7 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
     <section>
       <h2>Exercise <span id="exPct" style="font:500 13px Barlow;color:var(--mut)"></span></h2>
       <div id="exGoal" class="goal"></div>
+      <div class="frRow"><button class="btn" id="frBtn">Skip to an open facial recess</button><span class="note" id="frNote"></span></div>
       <ul class="chk" id="chk"></ul>
       <p class="tipx" id="exTip"></p>
     </section>
@@ -308,6 +310,7 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
     <li>Choose <b>Stereo</b> under <b>View</b> if you have red-cyan glasses, or for a side-by-side pair.</li></ul>
    <h3>Field</h3><ul><li><kbd>I</kbd> irrigation and <kbd>O</kbd> suction (both on to start). Without them, bone dust, water and heat build up.</li>
     <li><kbd>H</kbd> highlights the critical structures through the bone. <kbd>G</kbd> shows the bone to remove in this step.</li></ul>
+   <h3>Facial recess</h3><ul><li>Inside the facial recess, and only there, the burr tilts as you would tilt the handpiece to reach the bone under the pointer. It always comes in through the mastoid and stays where you can see it; the readout at the bottom left shows the angle. <b>Skip to an open facial recess</b> (under the exercise goal) starts you with the mastoidectomy and a wide posterior tympanotomy done, ready for a cochleostomy or electrode insertion.</li></ul>
    <h3>Electrode insertion</h3><ul><li>Click and drag to aim the lead; holding the button keeps it steady. Scroll with two fingers on a trackpad (or the mouse wheel) to advance or withdraw, or hold <kbd>W</kbd>/<kbd>S</kbd>. Pinch or <kbd>Ctrl</kbd> + scroll to zoom. <kbd>Space</kbd> advances a stylet array off its stylet.</li></ul>
    <h3>Anatomy</h3><ul><li><b>Customise</b> (next to <b>Bone</b>) reshapes the specimen: pneumatisation, Körner's septum, sigmoid, tegmen, facial recess, facial nerve and jugular bulb, or a teaching preset. The link it gives opens the same bone for anyone.</li></ul>
   </section>
@@ -315,6 +318,7 @@ kbd{font:12px ui-monospace,monospace;background:#1d2630;border:1px solid #33404d
    <h3>Drill</h3><ul>
     <li>Touch and hold to drill. The burr sits just above your fingertip so you can see it; slide your finger to sweep.</li>
     <li>Choose the burr, size and speed at the top.</li>
+    <li>Inside the facial recess the burr tilts to reach the bone under your finger. <b>Skip to an open facial recess</b>, under the exercise goal, starts with the recess already open.</li>
     <li>Electrode insertion: one finger moves the lead into line and holds it; a second finger slides up to advance and down to withdraw. Zoom with <b>＋</b>/<b>−</b>, or turn on <b>Move</b> for the usual two-finger view gestures.</li></ul>
    <h3>Microscope</h3><ul>
     <li>Two fingers: pinch to zoom, drag to pan.</li>
@@ -884,7 +888,7 @@ function draw(){
  const B=basis();
  gl.uniform3f(U.uE,...B.E);gl.uniform3f(U.uF,...B.F);gl.uniform3f(U.uR,...B.R);gl.uniform3f(U.uU,...B.U);gl.uniform1f(U.uHalf,B.half);
  const b=st.burr,r=BURRS[st.btype][st.bsizeI]/2;
- gl.uniform1f(U.uShowBurr,b.vis&&b.p?1:0);if(b.p){gl.uniform3f(U.uBurr,...b.p);gl.uniform3f(U.uShaft,...shaftDir(B))}
+ gl.uniform1f(U.uShowBurr,b.vis&&b.p?1:0);if(b.p){gl.uniform3f(U.uBurr,...b.p);gl.uniform3f(U.uShaft,...(b.shaftS||b.shaft||shaftDir(B)))}
  gl.uniform1f(U.uBurrR,r);gl.uniform1f(U.uBurrOn,b.on?1:0);gl.uniform1f(U.uBurrType,st.btype);gl.uniform1f(U.uSpin,performance.now()*.05*st.rpm/60);
  gl.uniform1f(U.uHi,st.hi?1:0);gl.uniform1f(U.uGuide,st.guide?1:0);const gz=EX[st.ex].gz;gl.uniform2i(U.uGZ,gz[0],gz[1]);
  gl.uniform1f(U.uWet,st.irr?1:Math.min(1,st.water*2));gl.uniform1f(U.uWater,Math.max(0,st.water-.25)/.75);gl.uniform1f(U.uDust,st.dust);gl.uniform1f(U.uTime,performance.now()/1000);
@@ -1223,6 +1227,7 @@ function ciFrame(dt){
 // uniforms for the array, the forceps and the opening
 function ciUniforms(B){
  if(!CI.on||!CI.sim){gl.uniform1i(U.uNEl,0);gl.uniform4f(U.uHole,0,0,0,0);return}
+ if(CI.tool==='dr'&&CI.sim.fIn<=0){gl.uniform1i(U.uNEl,0);const E=CI.sim.E,hc=E.in||E.p;gl.uniform4f(U.uHole,hc[0],hc[1],hc[2],CI.sim.aper);return}   // drilling before insertion: the lead is out of the way
  const s=CI.sim,perp=nrm(cross(s.dir,B.F)),pts=s.visible(perp);const a=new Float32Array(96),n=Math.min(24,pts.length);
  for(let i=0;i<n;i++){const p=pts[i];a.set([p[0],p[1],p[2],p[3]+10*p[4]],4*i)}
  gl.uniform4fv(U.uEl,a);gl.uniform1i(U.uNEl,n);
@@ -1337,6 +1342,7 @@ function ciWire(){
  $('#ciRoute').onchange=e=>{const v=e.target.value;ciAsk('Change the opening? The insertion and any extra drilling will be cleared.',()=>{CI.route=v;startExercise(st.ex,false)})};
  $('#ciTool').querySelectorAll('button').forEach(b=>b.onclick=()=>ciSetTool(b.dataset.v));
  $('#ciAos').onclick=ciAos;$('#ciDone').onclick=()=>{if(CI.sim&&CI.sim.fIn>0)ciReport();else alertMsg('Insert the array first: hold the lead and advance it (second finger, two-finger scroll, or W).','amber')};
+ $('#frBtn').onclick=()=>{const cur=EX[st.ex].id;if(st.openFR&&(cur==='coch'||cur==='ci'))frRestart(false,st.ex);else frSkip()};
  $('#ciRl').onclick=()=>ciRoll(-15);$('#ciRr').onclick=()=>ciRoll(15);
  const pad=$('#ciPad');const pp=e=>{const r=pad.getBoundingClientRect();ciPadSet(e.clientX-r.left,e.clientY-r.top)};
  pad.addEventListener('pointerdown',e=>{e.preventDefault();CI.padDrag=true;try{pad.setPointerCapture(e.pointerId)}catch(_){}pp(e)});
@@ -1350,6 +1356,103 @@ function ciKey(e){if(!CI.on||!CI.sim)return false;const k=e.key;const kl=k.toLow
  if(k===' '){ciAos();return true}if(kl==='k'){ciRoll(-15);return true}if(kl==='l'){ciRoll(15);return true}
  if((e.ctrlKey||e.metaKey)&&k.startsWith('Arrow')){ciSteer(k==='ArrowLeft'?-5:k==='ArrowRight'?5:0,k==='ArrowUp'?-5:k==='ArrowDown'?5:0);ciPanel(true);return true}
  return false}
+
+/* ---------------- facial recess: an open recess on request, and a burr angled like a surgeon's inside it ---------------- */
+function frAxis(){const A=(META.ci?META.ci.entries.rw.p:META.coch).slice(),F=META.frCen;const ab=sub(F,A),L=Math.hypot(ab[0],ab[1],ab[2]);return {A,F,L,ax:sc(ab,1/L)}}
+// the facial recess and the round window niche: a capsule from the round window out through the recess into the mastoid cavity
+function inRecessZone(p){const X=frAxis();const s=Math.max(0,Math.min(X.L*1.5,dot(sub(p,X.A),X.ax)));const q=add(X.A,sc(X.ax,s));if(Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])>(s<1.2?2.6:3.6))return false;
+ const id=nearestId(p);return !(id>=8&&id<=10)}   // never on the semicircular canals
+// bone to keep over each structure when the recess is opened for you (mm)
+const FRK={fn:.6,ct:.5,oss:.6,coch:1.2,lab:1.0,other:1.0,rs:1};
+function frKeep(id){return id===6?FRK.fn:id===7?FRK.ct:id>=15?FRK.oss:id===12||id===13?FRK.coch:id>=8&&id<=11?FRK.lab:FRK.other}
+function openRecess(){
+ const X=frAxis(),A=X.A,ax=X.ax,L=X.L,Lmax=L*1.55;
+ const radAt=s=>FRK.rs*(s<1?1.5+.8*s:s<L?2.3+(s-1)/Math.max(1,L-1)*.9:3.2+(s-L)*.2);
+ const B=add(A,sc(ax,Lmax)),pad=4.2*FRK.rs;const lo=[0,1,2].map(k=>Math.min(A[k],B[k])-pad),hi=[0,1,2].map(k=>Math.max(A[k],B[k])+pad);
+ const x0=Math.max(1,Math.floor((lo[0]-ORG[0])/SP)),x1=Math.min(NX-2,Math.ceil((hi[0]-ORG[0])/SP)),y0=Math.max(1,Math.floor((lo[1]-ORG[1])/SP)),y1=Math.min(NY-2,Math.ceil((hi[1]-ORG[1])/SP)),z0=Math.max(1,Math.floor((lo[2]-ORG[2])/SP)),z1=Math.min(NZ-2,Math.ceil((hi[2]-ORG[2])/SP));
+ const W=x1-x0+1,H=y1-y0+1,D=z1-z0+1,f=new Float32Array(W*H*D),J=(x,y,z)=>(x-x0)+W*((y-y0)+H*(z-z0));
+ const nearEAC=(x,y,z)=>{for(let k=1;k<=4;k++){if(zone[vi(Math.min(NX-1,x+k),y,z)]===1||zone[vi(Math.max(0,x-k),y,z)]===1||zone[vi(x,Math.min(NY-1,y+k),z)]===1||zone[vi(x,Math.max(0,y-k),z)]===1||zone[vi(x,y,Math.min(NZ-1,z+k))]===1||zone[vi(x,y,Math.max(0,z-k))]===1)return true}return false};
+ const niche=1.0;
+ for(let z=z0;z<=z1;z++)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+  const p=[ORG[0]+x*SP,ORG[1]+y*SP,ORG[2]+z*SP];const s=Math.max(0,Math.min(Lmax,dot(sub(p,A),ax)));const q=add(A,sc(ax,s));
+  if(Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])>radAt(s))continue;
+  const i=vi(x,y,z);if(!occ[i])continue;const id=sid[i],sdm=sd8[i]*SDS+SDLO;
+  if(id&&sdm<frKeep(id)){if(!((id===12)&&Math.hypot(p[0]-A[0],p[1]-A[1],p[2]-A[2])<niche&&sdm>.15))continue}
+  if(nearEAC(x,y,z))continue;
+  f[J(x,y,z)]=1}
+ // soften the walls a little, as a burr would leave them
+ const t=new Float32Array(f.length);
+ for(let pass=0;pass<3;pass++){const sx=pass===0?1:0,sy=pass===1?1:0,sz=pass===2?1:0;
+  for(let z=z0;z<=z1;z++)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const j=J(x,y,z);const a=(x-sx>=x0&&y-sy>=y0&&z-sz>=z0)?f[J(x-sx,y-sy,z-sz)]:f[j],b=(x+sx<=x1&&y+sy<=y1&&z+sz<=z1)?f[J(x+sx,y+sy,z+sz)]:f[j];t[j]=(a+f[j]+b)/3}
+  f.set(t)}
+ let n=0;
+ for(let z=z0;z<=z1;z++)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const j=J(x,y,z);if(f[j]<=0)continue;const i=vi(x,y,z);if(!occ[i])continue;
+  const id=sid[i],sdm=sd8[i]*SDS+SDLO;if(id&&sdm<frKeep(id)*.8&&!(id===12&&sdm>.15))continue;
+  const v=Math.min(255,Math.round(Math.min(1,f[j]*1.7)*255));if(v>rem[i]){rem[i]=v;n++}}
+ return n}
+// the handpiece comes in through the mastoid: the ear canal and drum (with half a millimetre to spare) are never a way in.
+// A coarse 1 mm grid, dilated by the widest burr, says where the ear canal might be close enough to matter.
+let EACC=null;
+function eacCoarse(){if(EACC)return EACC;const cx=(NX>>2)+1,cy=(NY>>2)+1,cz=(NZ>>2)+1;let m=new Uint8Array(cx*cy*cz);
+ for(let z=0;z<NZ;z++)for(let y=0;y<NY;y++){let i=vi(0,y,z);const row=cx*((y>>2)+cy*(z>>2));for(let x=0;x<NX;x++,i++)if(zone[i]===1)m[(x>>2)+row]=1}
+ const K=4,st_=[1,cx,cx*cy],n_=[cx,cy,cz];
+ for(let ax=0;ax<3;ax++){const o=new Uint8Array(m.length),s=st_[ax],n=n_[ax];
+  for(let j=0;j<m.length;j++){if(!m[j])continue;const c=Math.floor(j/s)%n;for(let k=-K;k<=K;k++){const q=c+k;if(q>=0&&q<n)o[j+k*s]=1}}m=o}
+ EACC={m,cx,cy};return EACC}
+function eacAt(x,y,z){return zone[vi(Math.max(0,Math.min(NX-1,x)),Math.max(0,Math.min(NY-1,y)),Math.max(0,Math.min(NZ-1,z)))]===1}
+function frHits(c,r){if(sphereHits(c,r))return true;const cx=(c[0]-ORG[0])/SP,cy=(c[1]-ORG[1])/SP,cz=(c[2]-ORG[2])/SP;
+ const gx=Math.round(cx),gy=Math.round(cy),gz=Math.round(cz);if(gx<0||gy<0||gz<0||gx>=NX||gy>=NY||gz>=NZ)return false;
+ const E=eacCoarse();if(!E.m[(gx>>2)+E.cx*((gy>>2)+E.cy*(gz>>2))])return false;
+ const rv=(r+.5)/SP;if(eacAt(gx,gy,gz))return true;
+ for(const s of SPH){if(eacAt(Math.round(cx+s[0]*rv),Math.round(cy+s[1]*rv),Math.round(cz+s[2]*rv)))return true}return false}
+// sweep a burr of radius r from S along d; distance travelled before it touches bone, a structure or the ear canal (L if it never does)
+function sweepBurr(S,d,r,L){let prev=0;for(let t=0;t<=L;t+=.2){const c=[S[0]+d[0]*t,S[1]+d[1]*t,S[2]+d[2]*t];if(frHits(c,r)){if(t===0)return 0;let lo=prev,hi=t;for(let k=0;k<5;k++){const m=(lo+hi)/2;frHits([S[0]+d[0]*m,S[1]+d[1]*m,S[2]+d[2]*m],r)?hi=m:lo=m}return lo}prev=t}return L}
+const FR_ANG=(()=>{const a=[[0,0]];for(const [tilt,n] of [[8,8],[16,12],[24,14],[32,16],[40,16]])for(let k=0;k<n;k++)a.push([tilt*D2R,(k+(tilt/8)*.5)*2*Math.PI/n]);return a})();
+// inside the recess a surgeon tilts the handpiece to reach what they are looking at: try approach angles around the line of sight
+// and keep the one that brings the burr closest to the point under the pointer (smallest tilt when several reach it)
+function recessAim(ray,r,px,py){
+ if(EX[st.ex].id==='lab')return null;   // the labyrinthectomy is drilled with the usual straight burr
+ const th=castRay(ray.o,ray.d);if(th<0)return null;const P=add(ray.o,sc(ray.d,th));if(!inRecessZone(P))return null;
+ const b=st.burr,cache=b.aim;
+ const still=!!cache&&cache.res&&Math.hypot(px-cache.px,py-cache.py)<=2.5&&cache.r===r;   // pointer held in one place
+ const same=still&&Math.hypot(P[0]-cache.P[0],P[1]-cache.P[1],P[2]-cache.P[2])<=.3;
+ const u=nrm(cross(ray.d,Math.abs(ray.d[2])<.9?[0,0,1]:[0,1,0])),w=cross(ray.d,u);
+ // the handpiece is usually held from the surgeon's side of the view (the lower half of the screen, where the shaft is normally drawn);
+ // it comes in from the far side only when that gets the burr clearly closer
+ const B=basis(),scr=v=>{const q=sub(v,sc(B.F,dot(v,B.F)));const n=Math.hypot(q[0],q[1],q[2]);return n<1e-6?null:sc(q,1/n)},s0=scr(shaftDir(B));
+ const side=d=>{const s=scr(sc(d,-1));return s?{pen:.3*Math.max(0,dot(s,B.U)-.34)/.66+.04*(1-dot(s,s0))/2}:{pen:0}};
+ const eval_=d=>{const S=sub(P,sc(d,14));const t=sweepBurr(S,d,r,14+r);const C=add(S,sc(d,t));return {d,C,gap:Math.max(0,Math.hypot(C[0]-P[0],C[1]-P[1],C[2]-P[2])-r),tilt:Math.acos(Math.max(-1,Math.min(1,dot(d,ray.d))))}};
+ // never drill what you cannot see: an approach that leaves the burr hidden from the microscope behind an overhang counts as a millimetre short
+ const E=B.E,hid=e=>{if(e.hid===undefined){const v=sub(e.C,E),L=Math.hypot(v[0],v[1],v[2]);const t=castRay(E,sc(v,1/L));e.hid=t>=0&&t<L-r-.2}return e.hid};
+ const score=e=>e.gap+.18*e.tilt+side(e.d).pen+(e.tilt>.02&&hid(e)?1:0);
+ let best;
+ if(same&&(st.frame-cache.frame)<8){best=eval_(cache.res.d);return best}   // drilling in one place: keep the angle
+ const straight=eval_(ray.d);best=straight;
+ const t0=performance.now();   // at most a few milliseconds a frame, smallest tilts first
+ if(straight.gap>.15){for(const [a,ph] of FR_ANG){if(!a)continue;if(performance.now()-t0>5)break;const d=nrm(add(sc(ray.d,Math.cos(a)),sc(add(sc(u,Math.cos(ph)),sc(w,Math.sin(ph))),Math.sin(a))));const e=eval_(d);
+   if(e.gap+.18*e.tilt+side(e.d).pen<score(best)-.02&&score(e)<score(best)-.02)best=e;if(best.gap<.03&&best.tilt<=a&&!hid(best))break}}
+ // a surgeon does not swing the handpiece around while the pointer is held still: keep the angle unless another is clearly better
+ if(still){const e=eval_(cache.res.d);if(score(e)<=score(best)+.12)best=e}
+ b.aim={px,py,r,P,res:best,frame:st.frame};
+ return best}
+// a microscope view down the facial recess: of the directions within 44 degrees of the recess axis, the one that sees the round window
+// and the cochleostomy site best (the surface it sees nearest to each), preferring small tilts and the exercise's usual orientation
+function recessCam(v){const X=frAxis(),rw=X.A,co=META.coch,T=[(rw[0]+co[0])/2,(rw[1]+co[1])/2,(rw[2]+co[2])/2];const b=nrm(sub(T,X.F));const o0=orient(v.yaw,v.pitch,VIEW_ROLL);
+ const u0=nrm(cross(b,[0,0,1])),w0=cross(b,u0);let best=null;
+ const seen=(P,F)=>{const t=castRay(sub(P,sc(F,WD)),F);return t<0?9:Math.min(9,Math.abs(WD-t))};
+ for(let a=0;a<=44;a+=4){const n=a?Math.max(12,Math.round(a*1.2)):1;for(let k=0;k<n;k++){const ph=k*2*Math.PI/n;const axv=nrm(add(sc(u0,Math.cos(ph)),sc(w0,Math.sin(ph))));const F=a?nrm(rodrigues(b,axv,a*D2R)):b;
+   const s2=seen(rw,F)+seen(co,F)+.012*a-.15*dot(F,o0.F);if(!best||s2<best.s)best={s:s2,F}}}
+ const F=best?best.F:o0.F,axr=cross(o0.F,F),sn=Math.hypot(axr[0],axr[1],axr[2]);let R=o0.R,U=o0.U;
+ if(sn>1e-6){const an=Math.atan2(sn,dot(o0.F,F)),k=sc(axr,1/sn);R=rodrigues(o0.R,k,an);U=rodrigues(o0.U,k,an)}
+ return {T,F,R:nrm(R),U:nrm(U)}}
+// switch between the standard recess and the opened one, asking first if there is drilling to lose
+function frRestart(open,i){const go=()=>{st.openFR=open;startExercise(i,false);if(open)alertMsg('Facial recess opened for you: ready for a cochleostomy or electrode insertion.','good')};
+ if(st.vol>50&&st.running){$('#askT').textContent=(open?'Skip to an open facial recess?':'Go back to the standard recess?')+' Your drilling in this exercise will be cleared.';$('#ask').hidden=false;
+  $('#askYes').onclick=()=>{$('#ask').hidden=true;go()};$('#askNo').onclick=()=>{$('#ask').hidden=true}}else go()}
+function frSkip(){const cur=EX[st.ex].id;frRestart(true,cur==='coch'||cur==='ci'?st.ex:EX.findIndex(e=>e.id==='ci'))}
+function frPanel(){const cur=EX[st.ex].id,open=st.openFR&&(cur==='coch'||cur==='ci');const b=$('#frBtn');if(!b)return;
+ b.textContent=open?'Drill the recess yourself':'Skip to an open facial recess';b.title=open?'Start again with the standard, narrower recess':'Skip ahead: mastoidectomy and a wide posterior tympanotomy done, ready for a cochleostomy or electrode insertion';
+ $('#frNote').textContent=open?'Recess opened for you, with thin bone left over the facial nerve and chorda.':''}
 
 const EX=[
  {id:'cort',n:'Cortical mastoidectomy',gz:[10,10],pre:[],burr:'cutting 5–6 mm',
@@ -1382,17 +1485,23 @@ function drillStep(dt){
  let px=st.ptr.x,py=st.ptr.y;if(st.ptr.touch)py-=46;
  const ray=screenRay(px,py);if(ray.r>1){b.vis=false;return}
  const B=basis();
- const ct=burrContact(ray.o,ray.d,r);
- if(!ct){b.vis=true;b.p=add(ray.o,sc(ray.d,WD-8));b.on=st.ptr.down&&st.drillable;return}
- let c=add(ray.o,sc(ray.d,ct.t));
+ // in the facial recess the handpiece tilts, as a surgeon's would, so the burr reaches the bone under the pointer
+ const ag=recessAim(ray,r,px,py);let ad=ray.d,c;
+ b.wide=!!ag&&ag.gap>1.5&&r>=1.5;   // a 3 mm burr or larger will not go down a facial recess
+ if(ag){ad=ag.d;c=ag.C;b.tilt=ag.tilt/D2R}
+ else{b.tilt=0;const ct=burrContact(ray.o,ray.d,r);if(!ct){b.vis=true;b.shaft=null;b.shaftS=null;b.p=add(ray.o,sc(ray.d,WD-8));b.on=st.ptr.down&&st.drillable;return}c=add(ray.o,sc(ray.d,ct.t))}
+ // the shaft is drawn along the approach when the handpiece is clearly tilted; at small tilts it leans towards the usual
+ // lower-right position, so it is never drawn pointing straight at the microscope
+ if(ag&&b.tilt>=3){const w=Math.min(1,b.tilt/20);b.shaft=w>=1?sc(ad,-1):nrm(add(sc(shaftDir(B),1-w),sc(ad,-w)))}else b.shaft=null;
+ {const tg=b.shaft||shaftDir(B);b.shaftS=b.shaftS?nrm(add(sc(b.shaftS,.7),sc(tg,.3))):tg}   // the handpiece swings smoothly, not in jumps
  b.vis=true;b.on=st.ptr.down&&st.drillable;
  if(!b.on){b.p=c;return}
  // chatter of a cutting burr at low speed
  if(st.btype===0&&st.rpm<30){const j=(30-st.rpm)/30*.25*r;c=add(c,[(Math.random()-.5)*j,(Math.random()-.5)*j,(Math.random()-.5)*j])}
- const press=st.btype?0.1:0.2;let cd=add(c,sc(ray.d,press));
+ const press=st.btype?0.1:0.2;let cd=add(c,sc(ad,press));
  // danger structures stop the burr; touching them is recorded
  let s=sdAt(cd);const id0=nearestId(cd);
- if(s<r){const pen=r-s;b.contact=true;contactStructure(id0,pen,cd,dt);let k=0;while(s<r-.04&&k<12){cd=add(cd,sc(ray.d,-.03));s=sdAt(cd);k++}}
+ if(s<r){const pen=r-s;b.contact=true;contactStructure(id0,pen,cd,dt);let k=0;while(s<r-.04&&k<12){cd=add(cd,sc(ad,-.03));s=sdAt(cd);k++}}
  b.p=cd;
  removeBone(cd,r,dt);
 }
@@ -1528,7 +1637,7 @@ function depthRef(){const w=mon.clientWidth,h=mon.clientHeight;if(!w)return;cons
  for(let k=0;k<12;k++){const a=k/12*6.283;const ray=screenRay(cx+Math.cos(a)*rad*.85,h/2+Math.sin(a)*rad*.85);const t=castRay(ray.o,ray.d);if(t>0)m=Math.min(m,t)}
  st.depth0=m<1e9?m:WD-10}
 let depthTimer=0;function camChanged(){clearTimeout(depthTimer);depthTimer=setTimeout(depthRef,120);st.dirty=true}
-function recentre(){const v=VIEW[st.ex];const T=v.fr?META.frCen.slice():v.co?META.coch.slice():v.ci?ciFocus():(st.zc[v.z]||st.T0).slice();if(v.ci&&CI.on)Object.assign(st.cam,{...ciCam(v),mag:v.mag});else Object.assign(st.cam,{T,...orient(v.yaw,v.pitch,VIEW_ROLL),mag:v.mag});st.rot={pat:v.yaw,view:VIEW_ROLL};rotUpdate();hudUpdate();camChanged()}
+function recentre(){const v=VIEW[st.ex];const T=v.fr?META.frCen.slice():v.co?META.coch.slice():v.ci?ciFocus():(st.zc[v.z]||st.T0).slice();if(v.ci&&CI.on)Object.assign(st.cam,{...ciCam(v),mag:v.mag});else if(v.co)Object.assign(st.cam,{...recessCam(v),mag:v.mag});else Object.assign(st.cam,{T,...orient(v.yaw,v.pitch,VIEW_ROLL),mag:v.mag});st.rot={pat:v.yaw,view:VIEW_ROLL};rotUpdate();hudUpdate();camChanged()}
 function hudUpdate(){const b=BURRS[st.btype][st.bsizeI];$('#hTL').innerHTML=`<b>×${st.cam.mag.toFixed(1)}</b> · ${b} mm ${st.btype?'diamond':'cutting'} · ${st.rpm}k rpm`;
  const e=EX[st.ex];$('#hTR').innerHTML=`<b>${e.n}</b><br>Suggested: ${e.burr}`;
  if(CI.on){if(CI.tool==='el'){if(CI.sim)ciPanel(true);else $('#hTL').innerHTML=`<b>×${st.cam.mag.toFixed(1)}</b> · electrode`;$('#hTR').innerHTML=`<b>${e.n}</b><br>`+(matchMedia('(pointer:coarse)').matches?'One finger aims and holds · a second finger advances':'Drag to aim · scroll with two fingers to advance')}else $('#hTR').innerHTML=`<b>${e.n}</b><br>Drill: small diamond near the opening · T for the electrode`}}
@@ -1570,6 +1679,7 @@ function startExercise(i,ask){
   $('#askYes').onclick=()=>{$('#ask').hidden=true;startExercise(i,false)};$('#askNo').onclick=()=>{$('#ask').hidden=true};return}
  st.ex=i;$('#ex').value=i;rem.fill(0);
  const pre=EX[i].pre;if(pre.length){const f=new Float32Array(N);for(let k=0;k<N;k++)if(pre.includes(zone[k]))f[k]=1;blur3(f);blur3(f);for(let k=0;k<N;k++)rem[k]=occ[k]?Math.min(255,Math.round(f[k]*1.15*255)):0}
+ if(st.openFR&&(EX[i].id==='coch'||EX[i].id==='ci'))openRecess();
  remPre.set(rem);uploadRemAll();
  Object.assign(st,{water:0,dust:0,blood:0,bleedRate:0,heat:0,time:0,vol:0,events:[],exposures:0,injuries:0,inj:[],contactT:{},cnt:{},undo:[],antrum:0,recess:0,breach:0,meEnter:0,cochHit:null,svHit:false,labOpen:{},exposed:{},injured:{},pexp:{}});
  st.prog=st.prog||{};st.doneEx=st.doneEx||{};st.prog[i]=0;st.doneEx[i]=false;
@@ -1578,7 +1688,7 @@ function startExercise(i,ask){
  for(const k of PROBE_KEYS)for(const q of PR[k]){const r=measure(q);q.t0=r[0];q.t=r[0];q.dr=false}
  $('#exGoal').textContent=EX[i].goal;ciEnter(EX[i].id==='ci');
  recentre();
- $('#rep').hidden=true;renderStats();renderPanel();hudUpdate();st.dirty=true;drawSlices();
+ $('#rep').hidden=true;renderStats();renderPanel();hudUpdate();frPanel();st.dirty=true;drawSlices();
 }
 function blur3(f){ // separable 3-tap box blur along x, y and z (smooths the expert cavity walls)
  const t=new Float32Array(N);
@@ -1685,7 +1795,7 @@ $('#helpBtn').onclick=()=>{try{$('#introSkip').checked=localStorage.getItem('tbS
 /* ---------------- main loop ---------------- */
 let last=performance.now(),acc=0,lastSlice=0,lastPanel=0;
 function frame(now){
- const dt=Math.min(.05,(now-last)/1000);last=now;
+ const dt=Math.min(.05,(now-last)/1000);last=now;st.frame=(st.frame||0)+1;
  if(st.running&&$('#rep').hidden)st.time+=dt;
  drillStep(dt);ciFrame(dt);
  // field physics
@@ -1703,7 +1813,7 @@ function frame(now){
  if(now-lastSlice>180&&(st.burr.on||st.ptr.in)){lastSlice=now;drawSlices()}
  if(now-lastPanel>450){lastPanel=now;if(st.burr.on||now-(st.lastProbeUpd||0)>2000){updateProbes();st.lastProbeUpd=now}renderPanel();renderStats();
   const p=st.burr.p;if(p&&st.burr.vis){const s=sdAt(p)-BURRS[st.btype][st.bsizeI]/2,id=nearestId(p);$('#mNear').textContent=id&&s<6?S[id].s+' '+Math.max(0,s).toFixed(1)+' mm':'–';
-   $('#hBL').innerHTML=id&&s<3?`<b>${S[id].n}</b> ${Math.max(0,s).toFixed(1)} mm from the burr`:''}}
+   {const bits=[];if(id&&s<3)bits.push(`<b>${S[id].n}</b> ${Math.max(0,s).toFixed(1)} mm from the burr`);if(st.burr.wide)bits.push(`the ${BURRS[st.btype][st.bsizeI]} mm burr is too wide for the recess: try 1.5 to 2 mm`);else if(st.burr.tilt>=8)bits.push(`burr tilted ${Math.round(st.burr.tilt)}° into the recess`);$('#hBL').innerHTML=bits.join(' · ')}}}
  const wt=[];if(!st.irr)wt.push('irrigation off');if(!st.suc)wt.push('suction off');if(st.water>.6)wt.push('<b>water pooling</b>');if(st.dust>.5)wt.push('<b>bone dust</b>');if(st.blood>.2)wt.push('<b style="color:#ff8a7a">bleeding: suction</b>');
  $('#hBR').innerHTML=wt.join(' · ');
  soundUpdate();if(canVib)drillHaptic(now);
@@ -1777,7 +1887,7 @@ async function boot(){
  $('#load').style.display='none';boneFromHash();
  let skip=false;try{skip=localStorage.getItem('tbSimIntro')==='skip'}catch(_){}if(!skip&&!window.__noIntro)showIntro(true);
  const project=p=>{const B=basis(),w=mon.clientWidth,h=mon.clientHeight,rad=Math.min(w,h)/2;const v=sub(p,B.E);const z=dot(v,B.F);const k=WD/z;return [w/2+dot(v,B.R)*k/B.half*rad,h/2-dot(v,B.U)*k/B.half*rad]};
- window.__sim={st,EX,CI,ciReport,ciSteer,project,startExercise,evaluate,drawNow:draw,removeBone,screenRay,burrContact,updateProbes,PR:()=>PR,rem,zone,META,S,rebuildBone,CS,get occ(){return occ},get sd8(){return sd8},get sid(){return sid}};
+ window.__sim={st,EX,CI,ciReport,ciSteer,recessAim,openRecess,frSkip,inRecessZone,recessCam,castRay,frAxis,FRK,WD:()=>WD,project,startExercise,evaluate,drawNow:draw,removeBone,screenRay,burrContact,updateProbes,PR:()=>PR,rem,zone,META,S,rebuildBone,CS,get occ(){return occ},get sd8(){return sd8},get sid(){return sid}};
  const hot=window.claude&&window.claude.hot;
  if(hot){try{hot.snapshot(()=>({ex:st.ex,cam:st.cam,rot:st.rot,btype:st.btype,bsizeI:st.bsizeI,rpm:st.rpm}));
   const apply=d=>{if(!d||d.ex===undefined)return;startExercise(d.ex,false);setBurrType(d.btype|0);st.bsizeI=d.bsizeI|0;fillSizes();st.rpm=d.rpm||60;$('#rpm').value=st.rpm;$('#rpmV').textContent=st.rpm+'k rpm';if(d.cam&&d.cam.F)Object.assign(st.cam,d.cam);if(d.rot)st.rot=d.rot;rotUpdate();hudUpdate();camChanged()};
