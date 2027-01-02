@@ -7,7 +7,13 @@ Two free surgical training simulators that run in an ordinary web browser, built
 | Endoscopic sinus surgery | https://ent-surgical-simulators.github.io/ent-simulators/sinus/ | [`sinus/index.html`](sinus/index.html) |
 | Temporal bone drilling | https://ent-surgical-simulators.github.io/ent-simulators/temporal-bone/ | [`temporal-bone/index.html`](temporal-bone/index.html) |
 
-**Version 1.4.0** (2 January 2027) makes the facial recess easier to work in on the temporal bone simulator:
+**Version 1.5.0** (2 January 2027) adds two advanced exercises to the temporal bone simulator:
+
+- Translabyrinthine dissection of the internal auditory meatus: from a completed labyrinthectomy, skeletonise the IAM, expose the transverse crest and Bill's bar, open the dura with a hook and find the facial nerve with a nerve stimulator. The dura, the facial, cochlear and superior and inferior vestibular nerves, the transverse crest and Bill's bar are modelled from standard anatomy inside the specimen's canal, which is scanned for about 11 mm, so the porus and cerebellopontine angle are not included.
+- Lateral temporal bone resection: extend the facial recess, dividing the chorda, remove the incus with a hook, make the superior and inferior cuts, then fracture the anterior wall with an osteotome to deliver the ear canal, drum and malleus en bloc. The osteotome reports any cut that is not yet through.
+- Tools for these exercises sit under the exercise goal (T switches between them), and structures can now be removed from the volume during an exercise.
+
+**Version 1.4.0** (2 January 2027) made the facial recess easier to work in on the temporal bone simulator:
 
 - In the facial recess, and only there, the burr tilts as a surgeon tilts the handpiece, up to 40° around the line of sight, to reach the bone under the pointer. It always comes in through the mastoid, never through the ear canal or drum, prefers the surgeon's side of the view and a position the microscope can see, and holds its angle while the pointer is still. The shaft is drawn along the approach. A burr of 3 mm or more in the recess gets a hint that it is too wide.
 - Skip to an open facial recess, under the exercise goal, starts the cochleostomy or electrode insertion exercise with the posterior tympanotomy widened, leaving thin bone over the facial nerve and chorda tympani.
@@ -44,7 +50,7 @@ Each simulator is a single self-contained HTML file with its anatomical volume e
 
 ## How to cite
 
-> Hasan Z. Browser-based ENT surgical simulators (version 1.4.0) [software]. 2027. Available from: https://github.com/ent-surgical-simulators/ent-simulators
+> Hasan Z. Browser-based ENT surgical simulators (version 1.5.0) [software]. 2027. Available from: https://github.com/ent-surgical-simulators/ent-simulators
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff).
 

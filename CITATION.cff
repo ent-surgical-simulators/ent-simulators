@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these simulators, please cite them as below."
 title: "Browser-based ENT surgical simulators"
-version: "1.4.0"
+version: "1.5.0"
 date-released: "2027-01-02"
 license: "PolyForm-Noncommercial-1.0.0"
 type: software
@@ -22,5 +22,7 @@ keywords:
   - temporal bone
   - mastoidectomy
   - cochlear implantation
+  - translabyrinthine approach
+  - lateral temporal bone resection
   - medical education
   - anatomical variation
