@@ -7,7 +7,13 @@ Two free surgical training simulators that run in an ordinary web browser, built
 | Endoscopic sinus surgery | https://ent-surgical-simulators.github.io/ent-simulators/sinus/ | [`sinus/index.html`](sinus/index.html) |
 | Temporal bone drilling | https://ent-surgical-simulators.github.io/ent-simulators/temporal-bone/ | [`temporal-bone/index.html`](temporal-bone/index.html) |
 
-**Version 1.3.0** (2 January 2027) adds cochlear implant electrode insertion to the temporal bone simulator:
+**Version 1.4.0** (2 January 2027) makes the facial recess easier to work in on the temporal bone simulator:
+
+- In the facial recess, and only there, the burr tilts as a surgeon tilts the handpiece, up to 40° around the line of sight, to reach the bone under the pointer. It always comes in through the mastoid, never through the ear canal or drum, prefers the surgeon's side of the view and a position the microscope can see, and holds its angle while the pointer is still. The shaft is drawn along the approach. A burr of 3 mm or more in the recess gets a hint that it is too wide.
+- Skip to an open facial recess, under the exercise goal, starts the cochleostomy or electrode insertion exercise with the posterior tympanotomy widened, leaving thin bone over the facial nerve and chorda tympani.
+- The cochleostomy exercise now opens with a view down the facial recess at the round window and cochleostomy site.
+
+**Version 1.3.0** (2 January 2027) added cochlear implant electrode insertion to the temporal bone simulator:
 
 - A seventh exercise: insert the electrode through the facial recess by the round window, an extended round window or a cochleostomy, with straight lateral wall or precurved arrays (on a stylet, using advance-off-stylet, or in a sheath) of representative published dimensions, under generic names.
 - The array slides through the scala tympani traced from the specimen. A cochlear view shows its angular depth and contacts beside a live force trace, and the facial recess limits the insertion angle.
@@ -38,7 +44,7 @@ Each simulator is a single self-contained HTML file with its anatomical volume e
 
 ## How to cite
 
-> Hasan Z. Browser-based ENT surgical simulators (version 1.3.0) [software]. 2027. Available from: https://github.com/ent-surgical-simulators/ent-simulators
+> Hasan Z. Browser-based ENT surgical simulators (version 1.4.0) [software]. 2027. Available from: https://github.com/ent-surgical-simulators/ent-simulators
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff).
 
