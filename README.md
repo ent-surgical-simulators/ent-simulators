@@ -7,9 +7,20 @@ Two free surgical training simulators that run in an ordinary web browser, built
 | Endoscopic sinus surgery | https://ent-surgical-simulators.github.io/ent-simulators/sinus/ | [`sinus/index.html`](sinus/index.html) |
 | Temporal bone drilling | https://ent-surgical-simulators.github.io/ent-simulators/temporal-bone/ | [`temporal-bone/index.html`](temporal-bone/index.html) |
 
-**Version 1.1.0** (1 January 2027) adds realistic rendering to the temporal bone simulator: lighting with soft shadows, bone colour and surface texture, and tan air-cell walls. It is on by default and can be switched off with the Realistic box. Anatomy, drilling, exercises and scoring are unchanged, and the sinus simulator is unchanged.
+**Version 1.2.0** (2 January 2027) adds custom anatomy to both simulators and settles on one realistic look:
 
-**Version 1.0.0** (24 December 2026), the exact version described in the manuscripts below, is kept unchanged in [`v1.0.0/`](v1.0.0/) (online at https://ent-surgical-simulators.github.io/ent-simulators/v1.0.0/) and as the v1.0.0 release.
+- Custom anatomy. Each simulator has a Customise panel: fix any common anatomical variant, leave it on Random to draw it at roughly its published frequency, or load a teaching preset. The settings go into a link, so one exact anatomy can be shared, and each case gets a 1–5 difficulty rating.
+  - Sinus: septal deviation (side, size, bow or spur), concha bullosa, frontal sinus size, agger nasi and frontal recess cells, olfactory fossa depth (Keros), a low anterior ethmoid artery, sphenoid pneumatisation, Onodi cell, a protruding or dehiscent carotid or optic nerve, Haller cell and maxillary sinus size, set for each side.
+  - Temporal bone: pneumatisation (sclerotic, diploic, pneumatised, hyperpneumatised), Körner's septum, sigmoid sinus 2 or 4 mm forward, tegmen 2 or 4 mm low, a narrow or wide facial recess, tympanic facial nerve dehiscence, a high jugular bulb and bulb dehiscence. The specimen is reshaped around the facial nerve, labyrinth, cochlea, ossicles and ear canal, which never move; the guide, scoring and warnings follow the moved structures.
+- One realistic look, matched to surgical video. The Realistic control is removed. Temporal bone: cream cortex, pink drilled bone with bleeding points, pink mucosa in the air cells and coaxial microscope lighting. Sinus: salmon mucosa, fine red vessels and a broad wet sheen.
+- Sinus base model: the caudal septum now sits 1.5 mm left of the bony midline and a small low ridge to the right is removed, for easier access on the right.
+
+**Version 1.1.0** (1 January 2027) added realistic rendering to both simulators:
+
+- Temporal bone: lighting with soft shadows, bone colour and surface texture, and tan air-cell walls. Anatomy, drilling, exercises and scoring are unchanged.
+- Sinus: deeper red mucosa with a vessel network, wet highlights, darker and redder depths, and brushed-steel instruments. Decongestion is slightly stronger, which opens the meati; instruments and cutting are otherwise unchanged.
+
+**Version 1.0.0** (24 December 2026), the exact version described in the manuscripts below, is kept unchanged in [`v1.0.0/`](v1.0.0/) (online at https://ent-surgical-simulators.github.io/ent-simulators/v1.0.0/) and as the v1.0.0 release. Later versions are in the repository history and releases.
 
 Each simulator is a single self-contained HTML file with its anatomical volume embedded. It runs in any browser with WebGL 2 on a computer or tablet and works offline once loaded: download the file and open it, or use the links above.
 
@@ -20,7 +31,7 @@ Each simulator is a single self-contained HTML file with its anatomical volume e
 
 ## How to cite
 
-> Hasan Z. Browser-based ENT surgical simulators (version 1.1.0) [software]. 2027. Available from: https://github.com/ent-surgical-simulators/ent-simulators
+> Hasan Z. Browser-based ENT surgical simulators (version 1.2.0) [software]. 2027. Available from: https://github.com/ent-surgical-simulators/ent-simulators
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff).
 
@@ -33,7 +44,7 @@ The anatomical source data remain under their own terms.
 
 ## Disclaimer
 
-For education and research only. These simulators are not medical devices, do not give medical advice, and must not be used to plan or guide the treatment of any patient. The anatomy is that of single donors with simulated variation, and tissue and instrument behaviour is simplified. Validation studies are planned and will be reported separately.
+For education and research only. These simulators are not medical devices, do not give medical advice, and must not be used to plan or guide the treatment of any patient. The anatomy is that of single donors, reshaped to simulate variation, and tissue and instrument behaviour is simplified. Validation studies are planned and will be reported separately.
 
 ## Use of artificial intelligence
 
